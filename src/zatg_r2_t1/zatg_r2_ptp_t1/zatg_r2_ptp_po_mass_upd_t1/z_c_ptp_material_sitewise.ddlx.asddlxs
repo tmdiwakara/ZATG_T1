@@ -1,0 +1,68 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_C_PTP_MATERIAL_SITEWISE.ddlx  -----------------------------*
+*CDS Description : Material Site-Wise Update UI Annotations -------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251116     | DS4K905788        --*
+*Description : UI annotations for Material Site-Wise update view --------*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material Site-Wise',
+    typeNamePlural: 'Material Site-Wise Updates',
+    title: { type: #STANDARD, value: 'VariantMaterial' }
+  },
+  presentationVariant: [{
+    sortOrder: [
+      { by: 'VariantMaterial', direction: #ASC },
+      { by: 'Plant', direction: #ASC }
+    ],
+    visualizations: [{type: #AS_LINEITEM}]
+  }]
+}
+
+annotate view Z_C_PTP_MATERIAL_SITEWISE with
+{
+  @EndUserText.label: 'Variant Material'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'I_ProductStdVH',
+      element: 'Product'
+    }
+  }]
+  VariantMaterial;
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'I_Plant',
+      element: 'Plant'
+    }
+  }]
+  Plant;
+
+  @EndUserText.label: 'MRP Controller'
+  @UI.lineItem: [{ position: 30 }]
+  MRPController;
+
+  @EndUserText.label: 'Country of Origin'
+  @UI.lineItem: [{ position: 40 }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'I_Country',
+      element: 'Country'
+    }
+  }]
+  CountryOfOrigin;
+
+  @EndUserText.label: 'Rounding Profile'
+  @UI.lineItem: [{ position: 50 }]
+  RoundingProfile;
+}

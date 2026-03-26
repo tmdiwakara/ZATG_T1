@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Replenishment Varient'
+define service Z_UI_OTC_REPLENISHMENT_VARIENT {
+  expose Z_C_OTC_REPLENI_EORD as ReplenishmentVarient;
+}

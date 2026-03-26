@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_refx_contractoffer unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_CONTRACTOFFER alias ContractOffer
+with unmanaged save
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+ //create;
+ // update;
+ // delete;
+  field ( readonly : update )     InternalKeyofREObject   ;
+ static action CreateContractOffer deep parameter Z_A_REFX_CONTRACTOFFER result [0..*] Z_A_REFX_CONTRACTOFFEROUT;
+}

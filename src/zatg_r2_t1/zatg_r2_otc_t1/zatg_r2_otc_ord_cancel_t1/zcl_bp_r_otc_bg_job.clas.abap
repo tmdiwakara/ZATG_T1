@@ -1,0 +1,5 @@
+CLASS zcl_bp_r_otc_bg_job DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_bg_job.
+ENDCLASS.
+
+CLASS zcl_bp_r_otc_bg_job IMPLEMENTATION.
+ENDCLASS.

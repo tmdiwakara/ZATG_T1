@@ -1,0 +1,15 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for z_a_refx_noteditem_formin with control //alias <alias_name>
+{
+  association FormData;
+}
+
+define behavior for z_a_refx_noteditem_params with control //alias <alias_name>
+{
+
+  association Form;
+
+ }

@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event Binding for Cloud Packing App Order Details",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P025D6C7E27F5BF2A00E62660CD71B020",
+  "producerVersion": "0001",
+  "boName": "ZCLOUDPACKINGORDER",
+  "boOperation": "UPDATE",
+  "producerType": "com.atg.event.ZCLOUDPACKINGORDER.UPDATE.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_CLOUDPACKING_ECOMORDER",
+      "entityEventName": "ORDERCHANGED"
+    }
+  ]
+}

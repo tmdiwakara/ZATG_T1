@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_CA_PARAMETERTABLE {
+  grant select on Z_C_CA_PARAMETERTABLE
+  where INHERITING CONDITIONS FROM ENTITY Z_I_CA_PARAMETERTABLE;
+}

@@ -1,0 +1,78 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo:{
+    typeName: 'Price - Sales',
+    typeNamePlural: 'Price - Sales',
+    title:{
+        type: #STANDARD,
+        value: 'ConditionRecord'
+    },
+    description:{
+        value: 'BrandName'
+    }
+}
+annotate entity Z_C_RET_DISPLAYSALESPRICES with
+{
+  @UI.facet: [
+  {
+    id: 'header',
+    purpose: #HEADER,
+    type: #DATAPOINT_REFERENCE,
+    position: 10,
+    targetQualifier: 'headerData'
+  },
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'General Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },
+    {
+    id: 'AdminInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Administrative Information',
+    position: 10,
+    targetQualifier: 'AdminGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.dataPoint:{ qualifier: 'headerData', title: 'Brand' }
+  Brand;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  SalesOrganization;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  DistributionChannel;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @EndUserText.label: 'Price'
+  ConditionRateValue;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  Material;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60 }]
+  @EndUserText.label: 'Purchase Price'
+  PurchPrice;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 70 }]
+  @EndUserText.label: 'Markup Price'
+  MKPAmount;
+
+  @UI.fieldGroup: [{ qualifier: 'AdminGroup', position: 10 }]
+  CreatedByUser;
+
+  @EndUserText.label: 'Changed On'
+  @UI.fieldGroup: [{ qualifier: 'AdminGroup', position: 20 }]
+  LastChangeDateTime;
+}

@@ -1,0 +1,142 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Customer Noted Items',
+    typeNamePlural: 'Customer Noted Items' }
+}
+
+annotate entity Z_C_REFX_CUST_NOTED_ITEM
+    with 
+{
+
+//Company Code
+  @UI.identification: [ {
+  position: 10 ,
+  label: 'Company Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Company Code',
+    position: 10 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 10}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Company Code', entity: {   name: 'Z_I_RTR_CUST_CC_VH' ,   element: 'CompanyCode'  }    
+  }]
+
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Company Code'
+  CompanyCode;
+
+//Account Number
+  @UI.identification: [ {
+  position: 20 ,
+  label: 'Account Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Account Number',
+    position: 20 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 20}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Account Number', entity: {   name: 'Z_I_RTR_CUST_CUST_VH' ,   element: 'Customer'  }    
+  }]
+  
+  @Consumption.filter.selectionType: #SINGLE
+  @EndUserText.label: 'Account Number'
+  @Consumption.filter.mandatory: true
+  AccountNumber;
+ 
+//Dcoument Number 
+  @UI.identification: [ {
+  position: 30 ,
+  label: 'Document Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Document Number',
+    position: 30 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 30}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Document Number', entity: {   name: 'Z_I_RTR_CUST_DOC_VH' ,   element: 'DocumentNumber'  }    
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Document Number'
+  DocumentNumber; 
+     
+     
+//Fiscal Year
+  @UI.identification: [ {
+  position: 40 ,
+  label: 'Fiscal Year'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Fiscal Year',
+    position: 40 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 40}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Fiscal Year', entity: {   name: 'Z_I_RTR_CUST_FISCAL_VH' ,   element: 'FiscalYear'  }    
+    }]
+
+ @Consumption.filter.multipleSelections: true
+ @EndUserText.label: 'Fiscal Year'
+  FiscalYear;
+  
+//Due Date
+  @UI.identification: [ {
+  position: 50 ,
+  label: 'Due Date'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Due Date',
+    position: 50 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 50}]
+  @Consumption.filter: { mandatory: true, selectionType: #SINGLE, multipleSelections: true }
+  @EndUserText.label: 'Due Date'
+  DueDate; 
+
+//Assignment
+  @UI.identification: [ {
+  position: 60 ,
+  label: 'Cheque Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Cheque Number',
+    position: 60 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 60}]
+  @Consumption.valueHelpDefinition:
+  [{ distinctValues: true , label: 'Cheque Number', entity: { name: 'Z_I_REFX_CHQNUM_VH' , element: 'ChequeNumber' }    
+  }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Cheque Number'
+  Assignment; 
+    
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Amount',
+    position: 70 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Transaction Amount'
+  Amount;
+  
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [ { position: 80 } ]
+  Item;     
+}

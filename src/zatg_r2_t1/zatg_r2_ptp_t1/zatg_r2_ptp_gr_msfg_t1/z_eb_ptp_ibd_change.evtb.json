@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "EB for Delivery status change",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P28010D8BAA3E0CCA1DD206E580F586F0",
+  "producerVersion": "0001",
+  "boName": "zibddocument",
+  "boOperation": "Changed",
+  "producerType": "com.atg.event.zibddocument.Changed.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PTP_IBDDOCUMENT",
+      "entityEventName": "CHANGED"
+    }
+  ]
+}

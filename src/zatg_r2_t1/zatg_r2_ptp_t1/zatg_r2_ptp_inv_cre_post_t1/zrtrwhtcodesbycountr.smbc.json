@@ -1,0 +1,34 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain RTR WHT Codes by Country",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_RTR_WHT_CODES_O4",
+    "serviceName": "Z_UI_RTR_WHT_CODES_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "RtrWhtCodesByCouAll",
+    "name": "RTR WHT Codes by Country",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "RtrWhtCodesByCouAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "RtrWhtCodesByCountr",
+        "tableType": "gridTable",
+        "creationModeName": "creationRow",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

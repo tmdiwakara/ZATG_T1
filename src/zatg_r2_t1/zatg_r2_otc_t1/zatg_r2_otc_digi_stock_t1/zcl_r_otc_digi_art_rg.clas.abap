@@ -1,0 +1,5 @@
+CLASS zcl_r_otc_digi_art_rg DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_digi_art_rg.
+ENDCLASS.
+
+CLASS zcl_r_otc_digi_art_rg IMPLEMENTATION.
+ENDCLASS.

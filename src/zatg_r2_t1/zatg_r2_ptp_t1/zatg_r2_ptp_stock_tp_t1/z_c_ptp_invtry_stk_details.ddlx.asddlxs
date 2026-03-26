@@ -1,0 +1,292 @@
+/*-----------------------------------------------------------*
+*CDS-View Change Tracking------------------------------------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_RTR_CUST_CORRESPONDENCE----------------------*
+*CDS Description : Annotation CDS used in RAP based Fiori App*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Zuber Khan (TM6533) 20250408--------DS4K901387--------------*
+*Description : Initial Development --------------------------*
+*------------------------------------------------------------*/
+
+
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Stock Inventory',
+    typeNamePlural: 'Stock Inventory'
+  }
+}
+@UI.presentationVariant: [{ requestAtLeast: [ 'Material' ] }]
+
+annotate entity Z_C_PTP_INVTRY_STK_DETAILS with
+{
+  @UI.identification: [ {
+  position: 10 ,
+  label: 'Material'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Material',
+    position: 10 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 10}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Material', entity: {   name: 'Z_I_PTP_MATERIAL_VH' ,   element: 'Material'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Material'
+  Material;
+
+  @UI.identification: [ {
+  position: 20 ,
+  label: 'Plant'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Plant',
+    position: 20 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 20}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true, label: 'Plant', entity: {   name: 'Z_I_PTP_PLANTS_VH' ,   element: 'Plant'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Plant'
+  Plant;
+
+  @UI.identification: [ {
+  position: 30 ,
+  label: 'Vendor/Supplier'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Vendor/Supplier',
+    position: 30 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 30}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Vendor/Supplier', entity: {   name: 'Z_I_PTP_VENDOR_VH' ,   element: 'Supplier'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption.filter.mandatory: false
+  @EndUserText.label: 'Vendor/Supplier'
+  Vendor;
+
+  @UI.identification: [ {
+  position: 40 ,
+  label: 'Base Unit'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Base Unit',
+    position: 40 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Base Unit'
+  MaterialBaseUnit;
+
+  @UI.identification: [ {
+  position: 50 ,
+  label: 'In Transit Qty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'InTransitQty',
+    position: 50 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'InTransitQty'
+  InTransitQty;
+
+  @UI.identification: [ {
+  position: 60 ,
+  label: 'Threshold Qty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'ThresholdQty',
+    position: 60 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'ThresholdQty'
+  ThresholdQty;
+
+  @UI.identification: [ {
+  position: 70 ,
+  label: 'PutAway Stock'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'PutAway Stock',
+    position: 70 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'PutAway Stock'
+  PutAwayStk;
+
+  @UI.identification: [ {
+  position: 80 ,
+  label: 'StockOnHand'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'StockOnHand',
+    position: 80 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'StockOnHand'
+  StockOnHand;
+
+  @UI.identification: [ {
+  position: 90 ,
+  label: 'NonSellableQty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'NonSellableQty',
+    position: 90 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'NonSellableQty'
+  NonSellableQty;
+
+  @UI.identification: [ {
+  position: 100 ,
+  label: 'TsfReservedQty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'TsfReservedQty',
+    position: 100 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'TsfReservedQty'
+  TsfReservedQty;
+
+  @UI.identification: [ {
+  position: 110 ,
+  label: 'TsfExpectedQty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'TsfExpectedQty',
+    position: 110 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'TsfExpectedQty'
+  TsfExpectedQty;
+
+  @UI.identification: [ {
+  position: 120 ,
+  label: 'RtvQty'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'RtvQty',
+    position: 120 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'RtvQty'
+  RtvQty;
+
+  @UI.identification: [ {
+  position: 130 ,
+  label: 'CustomerResv'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'CustomerResv',
+    position: 130 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'CustomerResv'
+  CustomerResv;
+
+  @UI.identification: [ {
+  position: 140 ,
+  label: 'CrossListKuwait'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'CrossListKuwait',
+    position: 140 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'CrossListKuwait'
+  CrossListKuwait;
+
+  @UI.identification: [ {
+   position: 150 ,
+   label: 'CrossListSaudi'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'CrossListSaudi',
+    position: 150 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'CrossListSaudi'
+  CrossListSaudi;
+
+  @UI.identification: [ {
+  position: 160 ,
+  label: 'RefNo1'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'RefNo1',
+    position: 160 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'RefNo1'
+  RefNo1;
+
+  @UI.identification: [ {
+   position: 170 ,
+   label: 'RefNo2'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'RefNo2',
+    position: 170 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'RefNo2'
+  RefNo2;
+
+  @UI.identification: [ {
+  position: 180 ,
+  label: 'LocType'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'LocType',
+    position: 180 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'LocType'
+  LocType;
+
+  @UI.identification: [ {
+   position: 190 ,
+   label: 'MaterialType'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'MaterialType',
+    position: 1990 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'MaterialType'
+  MaterialType;
+
+}

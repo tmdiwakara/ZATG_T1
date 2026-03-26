@@ -1,0 +1,46 @@
+managed implementation in class zbp_r_mda_material_assortment unique;
+strict;
+
+define behavior for Z_R_MDA_MATERIAL_ASSORTMENT //alias <alias_name>
+persistent table ztmda_assort_mat
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  field ( readonly : update )
+  FileType,
+  Material,
+  Assortment,
+  TypeOfListing;
+
+  create;
+  update;
+  //delete;
+
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO;
+  action downloadErrorExcel result [1] $self;
+  action Listing;
+
+  mapping for ztmda_assort_mat
+    {
+      FileType          = file_type;
+      Material          = material;
+      Assortment        = assortment;
+      TypeOfListing     = type_of_listing;
+//      Vendor            = vendor;
+      ExtConceVendorNme = ext_conce_vendor_nme;
+      BrandName         = brand_name;
+      Vendor            = vendor;
+      AssortmentModule  = assortment_module;
+      ModuleDescription = module_description;
+      InventoryCheckBox = inventory_check_box;
+      ListingProcedures = listing_procedures;
+      ValidFrom         = valid_from;
+      ValidTo           = valid_to;
+      ProcessingStatus  = processing_status;
+      ProcessingTime    = processing_time;
+      ProcessingDate    = processing_date;
+      UserId            = user_id;
+    }
+}

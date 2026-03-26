@@ -1,0 +1,80 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'RtrMarkupPercentage', 
+    typeNamePlural: 'RtrMarkupPercentages', 
+    title: {
+      type: #STANDARD, 
+      label: 'RTR Markup Percentages', 
+      value: 'FromDate'
+    }
+  }
+}
+annotate view Z_C_RTR_MARKUP_PER with
+{
+  @UI.identification: [ {
+    position: 1 , 
+    label: 'FromDate'
+  } ]
+  @UI.lineItem: [ {
+    position: 1 , 
+    label: 'FromDate'
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_RTR_MARKUP_PER', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'RTR Markup Percentages', 
+    position: 1 
+  } ]
+  FromDate;
+  
+  @UI.identification: [ {
+    position: 2 , 
+    label: 'ToDate'
+  } ]
+  @UI.lineItem: [ {
+    position: 2 , 
+    label: 'ToDate'
+  } ]
+  ToDate;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  FromRegion;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  ToRegion;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  @UI.lineItem: [ {
+    position: 5 
+  } ]
+  MarkupPer;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 8 
+  } ]
+  LocalLastChangedAt;
+}

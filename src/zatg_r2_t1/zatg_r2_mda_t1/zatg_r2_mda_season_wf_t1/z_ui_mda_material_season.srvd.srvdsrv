@@ -1,0 +1,7 @@
+@EndUserText.label: 'Service Def For Material Season'
+define service Z_UI_MDA_MATERIAL_SEASON {
+  expose Z_C_MDA_Material_Season      as MaterialSeason;
+  expose Z_C_MDA_SEASON_UPLOADID      as SeasonStockSummary;
+  expose Z_C_MDA_SEASON_STOCK_SUMMARY as SeasonStockSummaryDetail;
+  expose Z_C_PTP_PinnacleReadyToOrder as MaterialVariantsTree;
+}

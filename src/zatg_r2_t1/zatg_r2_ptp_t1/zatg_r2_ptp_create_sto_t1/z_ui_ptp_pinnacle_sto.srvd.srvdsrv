@@ -1,0 +1,9 @@
+@EndUserText.label: 'Service Def For Pinnacle STO'
+define service Z_UI_PTP_Pinnacle_STO {
+  expose Z_C_PTP_PinnacleStkTransOrder as PinnacleSTO;
+  expose Z_C_PTP_PinnacleReadyToOrder  as PinnacleRTO;
+  expose Z_C_PTP_STUDIOSITES           as StudioSites;
+  expose Z_C_PTP_READYTOORDERMATERIALS as ReadyToOrderMaterials;
+  expose Z_C_PTP_EMAIL_RECIPIENT       as EmailRecipient;
+  expose Z_R_PTP_PinnaclePurchOrder    as PinnaclePO;
+}

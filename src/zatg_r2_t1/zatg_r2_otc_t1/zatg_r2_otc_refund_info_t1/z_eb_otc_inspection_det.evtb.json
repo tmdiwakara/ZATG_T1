@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for material inspection data",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P8AB69A02C82E84DB1E2F37B064147898",
+  "producerVersion": "0001",
+  "boName": "ZINSPECTIONDATA",
+  "boOperation": "RetInspectionData",
+  "producerType": "com.atg.event.ZINSPECTIONDATA.RetInspectionData.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_INSPECTION_DET",
+      "entityEventName": "RETINSPECTIONDATA"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for price condition",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "PD86D51F402E60593B77652509F5AC98A",
+  "producerVersion": "0001",
+  "boName": "ZPRICECONDITION",
+  "boOperation": "CondRecordChange",
+  "producerType": "com.atg.event.ZPRICECONDITION.CondRecordChange.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_RTL_PRICE_COND",
+      "entityEventName": "CONDRECORDCHANGE"
+    }
+  ]
+}

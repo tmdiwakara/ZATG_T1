@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Physical Inventory Count'
+define service Z_UI_RTL_PHY_INV_COUNT {
+  expose Z_C_RTL_PHY_INV_COUNT as PhysicalInventories;
+}

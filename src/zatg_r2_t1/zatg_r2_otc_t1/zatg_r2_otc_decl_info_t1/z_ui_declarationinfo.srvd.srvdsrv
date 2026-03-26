@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For Declaration Info'
+define service Z_UI_DECLARATIONINFO {
+  expose Z_C_OTC_DECL_INFO;
+}

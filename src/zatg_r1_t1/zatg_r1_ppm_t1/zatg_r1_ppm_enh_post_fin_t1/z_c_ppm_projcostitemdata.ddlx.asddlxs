@@ -1,0 +1,50 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_ProjCostItemData
+    with 
+{
+@EndUserText.label: 'WBS Level 2'
+  WBSLevel2Descr;
+  @EndUserText.label: 'WBS Level 3'
+  WBSLevel3Descr;
+  @EndUserText.label: 'WBS Level 4'
+  WBSLevel4Descr;
+  @EndUserText.label: 'Tender Cost'
+  TenderCost;
+  @EndUserText.label: 'Revised Budget'
+  RevisedBudget;
+  @EndUserText.label: 'Potential Final Cost'
+  PotentialFinalAccountCost;
+  @EndUserText.label: 'Actual Cost(PO)'
+  ActualCostPO;
+  @EndUserText.label: 'Actual Cost(SO)'
+  ActualCostSO;
+  @EndUserText.label: 'Commited Cost(PO)'
+  CommitedCostPO;
+  @EndUserText.label: 'Total PO Cost'
+  TotalPOCost;
+  @EndUserText.label: 'Cost To Complete'
+  CostToComplete;
+  @EndUserText.label: 'Projected Final Cost'
+  ProjectedFinalCost;
+  @EndUserText.label: 'Variance'
+  Variance;
+  @EndUserText.label: 'Remarks'
+  Remarks;
+  @EndUserText.label: 'Item'
+  Item;
+  @EndUserText.label: 'Item Text'
+  ItemText;
+  @EndUserText.label: 'PO Number'
+  PONumber;
+  @EndUserText.label: 'PO Value'
+  POValue;
+  @EndUserText.label: 'Under Cost'
+  UnderCost;
+  @EndUserText.label: 'Over Cost'
+   OverCost;
+   @EndUserText.label: 'Previous Total Liability'
+   PreviousTotalLiability;
+   @EndUserText.label: 'Months Movement'
+   MonthsMovement;
+      
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service def. for digital Article region'
+define service Z_UI_OTC_DIGI_ART_RG {
+  expose Z_C_OTC_DIGI_ART_RG as MaterialMapping;
+}

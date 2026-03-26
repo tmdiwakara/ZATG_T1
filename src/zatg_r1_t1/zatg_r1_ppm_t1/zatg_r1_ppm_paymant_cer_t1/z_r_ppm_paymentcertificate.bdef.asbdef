@@ -1,0 +1,277 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Root View for Payment certificate ---------------*
+*------------------------------------------------------------*
+*CDS Name :Z_R_PPM_PAYMENTCERTIFICATE -----------------------*
+*CDS Description :Behv Root View for Payment certificate ----*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+managed implementation in class ZCL_BP_R_PPM_PAY_CERT unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_PPM_PAYMENTCERTIFICATE alias PaymentCertificate
+persistent table zppm_pc
+with additional save
+//draft table ZPPM_PC_D
+etag master LastChangedAt
+lock master
+authorization master ( global )
+early numbering
+{
+  //  field (  :  )
+  //  PcNumber,
+  //  Project,
+  //  Wbselement,
+  //  Purchaseorder,
+  //  Purchaseorderitem,
+  //  PCStatus;
+
+  field ( mandatory : create )
+  PCMonth, PCType, PCText, PCStatus;
+
+  field ( readonly : update )
+  Project, WbsElement, PurchaseOrder, PurchaseOrderItem, PCNumber, PCCrtd,
+  //PCStatus,
+  //  Project,
+  //  ProjectDescription,
+  //  Supplier,
+  //  SupplierName,
+  CreatedDate,
+  CreatedBy,
+  LocalLastChangedAt,
+  ChangedBy,
+  LastChangedAt,
+  LastChangedBy
+
+  //PCStatus,
+
+  //  WorkInProgress,
+  //  VariationsAddition,
+  //  VarrationsOmission,
+  //  MaterialOnsite,
+  //  MaterialOnsiteRecovered,
+  //  TotalWorkCmpleted,
+  //  AdvancePayment,
+  //  AdvancePaymentRecovery,
+  //  RetentionHeldToDate,
+  //  ReleaseRetention,
+  //  ContraCharges,
+  //  NetAmountCertified,
+  //  VAT,
+  //  TotalPayable,
+  //  PaymentDetails,
+  //  OriginalContract,
+  //  PreviousCumulative,
+  //  CumulativeToDate,
+  //  Cvrrent,
+  //  Remarks;
+  //
+  //  field ( readonly : update )
+  //  //PcNumber,
+  //  //Project,
+  //  Wbselement,
+  //  Purchaseorder,
+  //  Purchaseorderitem
+  ;
+
+  action DownloadFormPdf result [1] Z_A_PPM_FormOut;
+  action TriggerWorkflow;
+  static action CreateBulkPayCert parameter Z_A_PPM_BulkPayCertIn;
+
+  validation validateOrigContractValues on save { create; update; }
+  validation validateStatus on save { create; update; }
+  validation validateApprovedChanges on save {create; update; }
+
+  determination setPCSatatus on save { create; update; }
+
+  create;
+  update;
+  delete;
+
+  mapping for zppm_pc
+    {
+      PcNumber                    = pc_number;
+      Project                     = project;
+      Wbselement                  = wbselement;
+      Purchaseorder               = purchaseorder;
+      Purchaseorderitem           = purchaseorderitem;
+      Supplier                    = supplier;
+      PcText                      = pc_text;
+      Projectdescription          = projectdescription;
+      Wbsdescription              = wbsdescription;
+      Purchaseorderitemtext       = purchaseorderitemtext;
+      PcMonth                     = pc_month;
+      PcType                      = pc_type;
+      PcOgval                     = pc_ogval;
+      PcVarad                     = pc_varad;
+      PcVarom                     = pc_varom;
+      PcTotval                    = pc_totval;
+      PcWipam                     = pc_wipam;
+      PcVarad1                    = pc_varad1;
+      PcVarom1                    = pc_varom1;
+      PcMatons                    = pc_matons;
+      PcMatrec                    = pc_matrec;
+      PcTotcomp                   = pc_totcomp;
+      PcAdvpym                    = pc_advpym;
+      PcAdvpymrec                 = pc_advpymrec;
+      PcLessret                   = pc_lessret;
+      PcRevret                    = pc_revret;
+      PcContded                   = pc_contded;
+      PcNetcer                    = pc_netcer;
+      PcTax                       = pc_tax;
+      PcTotpay                    = pc_totpay;
+      PcVarno                     = pc_varno;
+      PcPayterm                   = pc_payterm;
+      PcCrtpl                     = pc_crtpl;
+      PcWrkcpm                    = pc_wrkcpm;
+      PcPaysec                    = pc_paysec;
+      PcAdvpaychq                 = pc_advpaychq;
+      PcAdvpaybng                 = pc_advpaybng;
+      PcQc                        = pc_qc;
+      PcPerbnk                    = pc_perbnk;
+      PcPoc                       = pc_poc;
+      PcStatus                    = pc_status;
+      PcCrtd                      = pc_crtd;
+      PcAmndpayterm               = pc_amndpayterm;
+      PcPaymenb2b                 = pc_paymenb2b;
+      PcPaymenurg                 = pc_paymenurg;
+      PcPcogwip                   = pc_pcogwip;
+      PcPcogvad                   = pc_pcogvad;
+      PcPcogvom                   = pc_pcogvom;
+      PcPcogmton                  = pc_pcogmton;
+      PcPcogmtrec                 = pc_pcogmtrec;
+      PcPcogadvpy                 = pc_pcogadvpy;
+      PcPcogadvrec                = pc_pcogadvrec;
+      PcPctxtwip                  = pc_pctxtwip;
+      PcPctxtvad                  = pc_pctxtvad;
+      PcPctxtvom                  = pc_pctxtvom;
+      PcPctxtmton                 = pc_pctxtmton;
+      PcPctxtmtrec                = pc_pctxtmtrec;
+      PcPctxtadvpy                = pc_pctxtadvpy;
+      PcPctxtadvrec               = pc_pctxtadvrec;
+      PcCtrins                    = pc_ctrins;
+      PcPaysecd                   = pc_paysecd;
+      PcAdvpaybngd                = pc_advpaybngd;
+      PcCdwipam                   = pc_cdwipam;
+      PcCdvarad1                  = pc_cdvarad1;
+      PcCdvarom1                  = pc_cdvarom1;
+      PcCdmatons                  = pc_cdmatons;
+      PcCdmatrec                  = pc_cdmatrec;
+      PcCdtotcomp                 = pc_cdtotcomp;
+      PcCdadvpym                  = pc_cdadvpym;
+      PcCdadvpymrec               = pc_cdadvpymrec;
+      PcCdlessret                 = pc_cdlessret;
+      PcCdrevret                  = pc_cdrevret;
+      PcCdcontded                 = pc_cdcontded;
+      PcCdnetcer                  = pc_cdnetcer;
+      PcCdtax                     = pc_cdtax;
+      PcCdtotpay                  = pc_cdtotpay;
+      Documentcurrency            = documentcurrency;
+      CreatedBy                   = created_by;
+      CreatedDate                 = created_date;
+      ChangedBy                   = changed_by;
+      ChangedDate                 = changed_date;
+      LastChangedBy               = last_changed_by;
+      LastChangedAt               = last_changed_at;
+      LocalLastChangedAt          = local_last_changed_at;
+      PerformancePeriodStartDate  = performanceperiodstartdate;
+      PerformancePeriodEndDate    = performanceperiodenddate;
+      PCAddr                      = pc_addr;
+      PCDueDate                   = pc_due_date;
+      ATSSubconNo                 = ats_subcon_no;
+      ProfessionalIndemnity       = prof_indem;
+      WorkmenCompExpiryDate       = workmen_comp_expiry_date;
+      ProfessionalIndemExpiryDate = prof_indem_expiry_date;
+      ChequeExpiryDate            = cheque_expiry_date;
+      BankGuaranteeExpiryDate     = bank_guarantee_expiry_date;
+    }
+
+  mapping for z_i_ppm_paycertexcelformat
+    {
+
+      //      Project                    = Project;
+      Wbselement                 = WBSElement;
+      Purchaseorder              = PurchaseOrder;
+      Purchaseorderitem          = PurchaseOrderItem;
+      Supplier                   = Supplier;
+      PcText                     = PaymentCertificateNotes;
+      Projectdescription         = ProjectName;
+      Wbsdescription             = WBSDescription;
+      Purchaseorderitemtext      = ShortText;
+      PcMonth                    = PaymentCertificateMonthYear;
+      PcType                     = PaymentCertificateType;
+      PcOgval                    = POOriginalContractValue;
+      PcVarad                    = POVariationAddition;
+      PcVarom                    = POVariationOmission;
+      PcTotval                   = FinalContractValue;
+      PcWipam                    = WorkInProgress;
+      PcVarad1                   = VariationAddition;
+      PcVarom1                   = VariationOmission;
+      PcMatons                   = MaterialOnsite;
+      PcMatrec                   = MaterialsRecovered;
+      PcTotcomp                  = TotalWorkCompleted;
+      PcAdvpym                   = AdvancePayment;
+      PcAdvpymrec                = AdvPaymentRecovery;
+      PcLessret                  = LessRetention;
+      PcRevret                   = RetentionReversal;
+      PcContded                  = ContraDeductions;
+      PcNetcer                   = NetAmountCertified;
+      PcTax                      = Tax;
+      PcTotpay                   = TotalPayable;
+      PcVarno                    = VariationOrderNumber;
+      PcPayterm                  = PaymentTerms;
+      PcCrtpl                    = ContractorsAllRisksAndTPL;
+      PcWrkcpm                   = WorkmensCompensation;
+      PcPaysec                   = AdvancePaymentSecurity;
+      PcAdvpaychq                = Cheque;
+      PcAdvpaybng                = BankGuarantee;
+      PcQc                       = ProjectQS;
+      PcPerbnk                   = BankGuaranteeAmount;
+      PcPoc                      = PercentageOfCompletion;
+      PcStatus                   = PaymentCertificateStatus;
+      PcCrtd                     = Creationdate;
+      PcAmndpayterm              = AmendedPaymentTerms;
+      PcPaymenb2b                = PaymentTermsBacktoBack;
+      PcPaymenurg                = PaymentTermsUrgent;
+      PcPcogwip                  = OrigContractWIP;
+      PcPcogvad                  = OrigContractVariationAddition;
+      PcPcogvom                  = OrigContractVariationOmission;
+      PcPcogmton                 = OrigContractMaterialOnsite;
+      PcPcogmtrec                = OrigContractMaterialRecovered;
+      PcPcogadvpy                = OrigContractAdvancePayment;
+      PcPcogadvrec               = OrigContractAdvancePayRecovery;
+      PcPctxtwip                 = TextWinProgress;
+      PcPctxtvad                 = TextVariationAddition;
+      PcPctxtvom                 = TextVariationOmission;
+      PcPctxtmton                = TextMaterialOnsite;
+      PcPctxtmtrec               = TextMaterialRecovered;
+      PcPctxtadvpy               = TextAdvancePayment;
+      PcPctxtadvrec              = TextAdvancePaymentRecovery;
+      PcCtrins                   = ContractInsurances;
+      PcPaysecd                  = AdvancepaymentsecurityDate;
+      PcAdvpaybngd               = AdvPaymentBankguaranteeDate;
+      PcCdwipam                  = CumToDateWorkInProgressAmount;
+      PcCdvarad1                 = CumToDateVariationAddition;
+      PcCdvarom1                 = CumToDateVariationOmission;
+      PcCdmatons                 = CumToDateMaterialOnsite;
+      PcCdmatrec                 = CumToDateMaterialsRecovered;
+      PcCdtotcomp                = CumToDateTotalWorkCompleted;
+      PcCdadvpym                 = CumToDateAdvancePayment;
+      PcCdadvpymrec              = CumToDateAdvPaymentRecovery;
+      PcCdlessret                = CumToDateLessRetention;
+      PcCdrevret                 = CumToDateRetentionReversal;
+      PcCdcontded                = CumToDateContractDeduction;
+      PcCdnetcer                 = CumToDateNetAmountCertified;
+      PcCdtax                    = CumToDateTax;
+      PcCdtotpay                 = CumToDateTotalPayable;
+      PcAddr                     = Address;
+      Documentcurrency           = Currency;
+      Remarks                    = Remarks;
+      Performanceperiodstartdate = PerformancePeriodStartDate;
+      Performanceperiodenddate   = PerformancePeriodEndDate;
+    }
+
+
+}

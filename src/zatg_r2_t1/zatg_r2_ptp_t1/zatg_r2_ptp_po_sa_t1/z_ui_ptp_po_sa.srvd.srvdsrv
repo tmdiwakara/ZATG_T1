@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for PO SA'
+define service Z_UI_PTP_PO_SA {
+  expose Z_C_PTP_PO_SA as PurchaseOrders;
+}

@@ -1,0 +1,68 @@
+managed implementation in class ZCL_BP_R_OTC_WAR_CERT_HEAD unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_OTC_WAR_CERT_HEAD alias WarrantyHeader
+persistent table zwarranty_header
+//draft table ZWARRANTY_HEADED
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   WcertNo,
+   Version,
+   DelNo;
+
+  field ( readonly )
+   CreatedDate,
+   CreatedBy,
+   LocalLastChangedAt,
+   ChangedBy,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   WcertNo,
+   Version,
+   DelNo;
+
+
+  create;
+  update;
+  delete;
+
+  determination calculateWCertNo on save {create;}
+
+//  draft action Edit;
+//  draft action Activate optimized;
+//  draft action Discard;
+//  draft action Resume;
+//  draft determine action Prepare;
+
+  mapping for ZWARRANTY_HEADER
+  {
+    WcertNo = wcert_no;
+    DelNo = del_no;
+    Version = version;
+    WcertDate = wcert_date;
+    ProjectName = project_name;
+    Location = location;
+    Consultant = consultant;
+    MainContract = main_contract;
+    SubContract = sub_contract;
+    OurRef = our_ref;
+    RequiredText = req_text;
+    AdditionalText = add_text;
+    CreatedBy = created_by;
+    CreatedDate = created_date;
+    CreatedTime = created_time;
+    ChangedBy = changed_by;
+    ChangedDate = changed_date;
+    ChangedTime = changed_time;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

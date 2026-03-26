@@ -1,0 +1,16 @@
+managed implementation in class zbp_r_otc_ret_delivery unique;
+strict;
+
+define behavior for Z_R_OTC_RET_DELIVERY alias RetOBDelivery
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) DeliveryDocument;
+
+  create;
+  update;
+  delete;
+
+  static action UpdateAwbnoFlag parameter Z_A_OTC_RET_DELIVERY result [1] $self;
+}

@@ -1,0 +1,17 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_EWM_CUSTOM_HEAD alias CustomHead
+{
+  use create;
+  use update;
+  use association _CustomItem { create; }
+  use action UploadExcel;
+  use action UploadCreate;
+  use action DownloadTemplate;
+}
+
+define behavior for Z_C_EWM_CUSTOM_ITEM alias CustomItem
+{
+  use association _CustomHead;
+}

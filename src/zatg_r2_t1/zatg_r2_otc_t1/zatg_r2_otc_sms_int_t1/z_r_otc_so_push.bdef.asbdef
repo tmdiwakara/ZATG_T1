@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_otc_so_push unique;
+strict;
+
+define behavior for Z_R_OTC_SO_PUSH alias sopush
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) SalesDocument;
+
+  static action SendSOInfo parameter Z_A_OTC_SO_INPUT result [0..*] Z_A_OTC_SO_OUTPUT;
+  event sendSO parameter Z_A_OTC_SO_PAYLOAD;
+}

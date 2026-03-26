@@ -1,0 +1,7 @@
+CLASS zcl_bp_mda_prodcost DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_prodcost.
+*
+ENDCLASS.
+
+CLASS zcl_bp_mda_prodcost IMPLEMENTATION.
+*
+ENDCLASS.

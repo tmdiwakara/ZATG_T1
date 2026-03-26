@@ -1,0 +1,77 @@
+managed with additional save implementation in class ZCL_BP_OTC_DOCSTPARA unique;
+strict;
+with draft;
+
+define behavior for Z_R_OTC_DOCSTPARA_S alias ParametersForDocAll
+draft table ZOTC_DOC_ST__D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _ParametersForDocume { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_OTC_DOCSTPARA alias ParametersForDocume
+persistent table ZOTC_DOC_ST_PARA
+draft table ZOTC_DOC_ST_PA_D
+lock dependent by _ParametersForDocAll
+authorization dependent by _ParametersForDocAll
+
+{
+  field ( mandatory : create )
+   BoundApp,
+   DocCategory,
+   Status,
+   Param,
+   SeqNo;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   BoundApp,
+   DocCategory,
+   Status,
+   Param,
+   SeqNo;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyParametersForDocume parameter Z_A_OTC_COPYDOCSTPARA [1];
+
+  mapping for ZOTC_DOC_ST_PARA
+  {
+    BoundApp = BOUND_APP;
+    DocCategory = DOC_CATEGORY;
+    Status = STATUS;
+    Param = PARAM;
+    SeqNo = SEQ_NO;
+    Value = VALUE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+  association _ParametersForDocAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

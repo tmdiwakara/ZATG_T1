@@ -1,0 +1,62 @@
+class ZCL_ATG_RTR_CONSTANTS definition
+  public
+  final
+  create public .
+
+public section.
+
+  constants GC_RTR_E0011 type ZCA_ENHID value 'RTR-E0011' ##NO_TEXT.
+  constants GC_RTR_E0001 type ZCA_ENHID value 'RTR-E0001' ##NO_TEXT.
+  constants GC_RTR_F0001 type ZCA_ENHID value 'RTR-F0001' ##NO_TEXT.
+  constants GC_RTR_F0008 type ZCA_ENHID value 'RTR-F0008' ##NO_TEXT.
+  constants GC_RTR_BTE_EVENT type EVENT_KORR value 'ZATG1' ##NO_TEXT.
+  constants GC_RTR_BTE_KOART type KOART value 'D' ##NO_TEXT.
+  constants GC_TDID type ZCHAR4 value 'TDID' ##NO_TEXT.
+  constants GC_TDOBJECT type ZCHAR8 value 'TDOBJECT' ##NO_TEXT.
+  constants GC_RTR_E0001_TEXT type ZCHAR70 value 'ZTXT_RTR_BTE_2310_MAILBODY' ##NO_TEXT.
+  constants GC_RTR_PRICING_PROCEDURE type ZCA_FLT value 'PRICING_PROCEDURE' ##NO_TEXT.
+  constants GC_RTR_CONDITION_TYPE type ZCA_FLT value 'CONDITION_TYPE' ##NO_TEXT.
+  constants GC_RTR_RECIPIENT_BANK type ZCA_FLT value 'RECIPIENT_BANK' ##NO_TEXT.
+  constants GC_RTR_E0007 type ZCA_ENHID value 'RTR-E0007' ##NO_TEXT.
+  constants GC_GRAPHIC type ZCHAR10 value 'GRAPHICS' ##NO_TEXT.
+  constants GC_BMAP type ZCHAR4 value 'BMAP' ##NO_TEXT.
+  constants GC_BCOL type ZCHAR4 value 'BCOL' ##NO_TEXT.
+  constants GC_ZATG_COMP_1052_LOGO type STRING value 'ZATG_ATE_LOGO' ##NO_TEXT.
+  constants GC_ZATG_COMP_1100_LOGO type STRING value 'ZATG_ALTAYER_LOGO' ##NO_TEXT.
+  constants GC_1052 type BUKRS value '1052' ##NO_TEXT.
+  constants GC_1100 type BUKRS value '1100' ##NO_TEXT.
+  constants GC_RTR_E0011_BILLING_TYPE type Z_I_CA_PARAMETER-PROPNAME1 value 'BILLING_TYPE' ##NO_TEXT.
+  constants GC_VALIDATION type Z_I_CA_PARAMETER-ACTIONCODE value 'VALIDATION' ##NO_TEXT.
+  constants GC_E0011_PARTNER_FUNCTION type ZCHAR2 value 'LF' ##NO_TEXT.
+  constants GC_ACTION_CODE type Z_I_CA_PARAMETER-ACTIONCODE value 'DATA_FETCHING' ##NO_TEXT.
+  constants GC_CORRESPONDENCE_TYPE type Z_I_CA_PARAMETER-PROPNAME1 value 'CORRESPONDENCE_TYPE' ##NO_TEXT.
+  constants GC_CORRESPOND_ZATG1 type EVENT_KORR value 'ZATG1' ##NO_TEXT.
+  constants GC_CORRESPOND_ZATG2 type EVENT_KORR value 'ZATG2' ##NO_TEXT.
+  constants GC_CORRESPOND_ZATG3 type EVENT_KORR value 'ZATG3' ##NO_TEXT.
+  constants GC_CORRESPOND_ZATG4 type EVENT_KORR value 'ZATG4' ##NO_TEXT.
+  constants GC_XVBPA type ZCA_ENHID value '(SAPLV60A)XVBPA' ##NO_TEXT.
+  constants GC_FILE_IN_OUT_FORMAT type Z_I_CA_PARAMETER-PROPNAME1 value 'IN_OUT_FORMAT' ##NO_TEXT.
+  constants GC_FILE_MEDIUM type Z_I_CA_PARAMETER-PROPNAME2 value 'MEDIUM' ##NO_TEXT.
+  constants GC_FILE_CHANNEL type Z_I_CA_PARAMETER-PROPNAME3 value 'CHANNEL' ##NO_TEXT.
+  constants GC_FILE_DELIMITER type Z_I_CA_PARAMETER-PROPNAME1 value 'FILE_DELIMITER' ##NO_TEXT.
+  constants GC_LOGO_ACTIONCODE type Z_I_CA_PARAMETER-ACTIONCODE value 'LOGO' ##NO_TEXT.
+  constants GC_COMPANY_CODE type Z_I_CA_PARAMETER-PROPNAME1 value 'COMPANY_CODE' ##NO_TEXT.
+  constants GC_LOGO_NAME type Z_I_CA_PARAMETER-PROPNAME2 value 'LOGO_NAME' ##NO_TEXT.
+  constants:
+    BEGIN OF   gc_e006_alloc_type ,
+                  head_office TYPE c VALUE 'H' ##NO_TEXT,
+                  retail      TYPE c VALUE 'R' ##NO_TEXT,
+                END OF gc_e006_alloc_type .
+  constants GC_FOOTER_TEXT type Z_I_CA_PARAMETER-PROPNAME3 value 'FOOTER_TEXT' ##NO_TEXT.
+  constants GC_RTR_F0003 type ZCA_ENHID value 'RTR-F0003' ##NO_TEXT.
+  constants GC_DATA_FETCH type ZCA_ACTN_CODE value 'DATA_FETCHING' ##NO_TEXT.
+  constants GC_VALID_DIVISION_COMPCODE type Z_I_CA_PARAMETER-PROPNAME1 value 'DISPLAY_DIVISION_COMPCODE' ##NO_TEXT.
+  constants GC_PAYMETHOD type ZCA_ACTN_CODE value 'PAY_METHOD' ##NO_TEXT.
+  PROTECTED SECTION.
+  PRIVATE SECTION.
+ENDCLASS.
+
+
+
+CLASS ZCL_ATG_RTR_CONSTANTS IMPLEMENTATION.
+ENDCLASS.

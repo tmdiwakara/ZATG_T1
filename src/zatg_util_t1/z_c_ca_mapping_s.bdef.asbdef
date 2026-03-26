@@ -1,0 +1,27 @@
+projection implementation in class zcl_bp_ca_mapping_s unique;
+strict;
+use draft;
+
+define behavior for Z_C_CA_MAPPING_S alias MappingS
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _Mapping { create; with draft; }
+}
+
+define behavior for Z_C_CA_MAPPING alias Mapping
+
+{
+  use update;
+  use delete;
+
+  use action copymapping;
+
+  use association _MappingS { with draft; }
+}

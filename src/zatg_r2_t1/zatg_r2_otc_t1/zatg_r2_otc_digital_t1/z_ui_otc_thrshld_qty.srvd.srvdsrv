@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for threshold qty upd'
+define service Z_UI_OTC_THRSHLD_QTY {
+  expose Z_C_OTC_THRSHLD_QTY as UpdateQty;
+}

@@ -1,0 +1,15 @@
+managed implementation in class zcl_bp_r_otc_billing_doc_push unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_BILLING_DOC_PUSH alias billingdoc
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update )    BillingDocument;
+  event sendBillingDoc parameter Z_A_OTC_BILLINGDOC_PAYLOAD;
+}

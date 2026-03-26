@@ -1,0 +1,25 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_RTR_MARKUP_PER_S alias RtrMarkupPercentAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _RtrMarkupPercentage { create; with draft; }
+}
+
+define behavior for Z_C_RTR_MARKUP_PER alias RtrMarkupPercentage
+
+{
+  use update;
+  use delete;
+
+  use association _RtrMarkupPercentAll { with draft; }
+}

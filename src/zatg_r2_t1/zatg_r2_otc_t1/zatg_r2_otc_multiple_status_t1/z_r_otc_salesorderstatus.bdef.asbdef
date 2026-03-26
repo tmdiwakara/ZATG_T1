@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_salesorderstatus unique;
+strict;
+
+define behavior for Z_R_OTC_SALESORDERSTATUS alias SalesOrderStatus
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SDDocument, SDDocumentItem;
+
+  create;
+  update;
+  delete;
+
+  event SalesOrderStatusChanged parameter Z_A_OTC_ECOMORDERSTATUS;
+}

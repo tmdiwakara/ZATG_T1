@@ -1,0 +1,72 @@
+managed with additional save implementation in class ZCL_BP_I_PPM_PROJCSTRPTSTAT_S unique;
+strict;
+with draft;
+
+define behavior for Z_I_PPM_PROJCSTRPTSTAT_S alias PROJCSTRPTSTATALL
+draft table ZPPM_VRSTATU_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _PROJCSTRPTSTAT { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_PPM_PROJCSTRPTSTAT alias PROJCSTRPTSTAT
+persistent table ZPPM_VRSTATUS
+draft table ZPPM_VRSTATUS_D
+etag master LastChangedAt
+lock dependent by _PROJCSTRPTSTATALL
+authorization dependent by _PROJCSTRPTSTATALL
+
+{
+  field ( mandatory : create )
+   VrStatus;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   VrStatus;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyPROJCSTRPTSTAT parameter ZD_CopyPpmProjectCostReporP [1];
+
+  mapping for ZPPM_VRSTATUS
+  {
+    VrStatus = VR_STATUS;
+    Descr = DESCR;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _PROJCSTRPTSTATALL { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

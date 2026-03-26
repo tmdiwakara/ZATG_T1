@@ -1,0 +1,4 @@
+@EndUserText.label: 'Goods Receipt Message Status'
+define service Z_api_ret_gr_message_status {
+  expose Z_I_RET_GR_MSG_OUTPUT_STATUS;
+}

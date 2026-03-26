@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_ptp_pinnacle_po unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_PinnaclePurchOrder //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+with unmanaged save
+//etag master <field_name>
+{
+  field ( readonly ) PurchaseOrder,PurchaseOrderItem;
+  create;
+
+  action sendReportEmail;
+  static action createSTO parameter Z_A_PTP_Variants result[1..*] Z_A_PTP_STO_STATUS;
+}

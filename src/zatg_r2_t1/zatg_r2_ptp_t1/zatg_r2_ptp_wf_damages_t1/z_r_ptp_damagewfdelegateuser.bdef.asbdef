@@ -1,0 +1,28 @@
+managed implementation in class zcl_bp_ptp_damagewfdelegateuse unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DAMAGEWFDELEGATEUSER //alias <alias_name>
+persistent table zptp_dmg_wf_dele
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) WFType, ResponsiblePerson, WfUrole;
+  field ( readonly ) Createdat, Createdby, Lastchangedat, Lastchangedby;
+  create;
+  update;
+  delete;
+
+  mapping for zptp_dmg_wf_dele
+    {
+      WFType            = wf_type;
+      WfUrole           = wf_urole;
+      ResponsiblePerson = responsible_person;
+      DelegatedPerson   = delegated_person;
+      ValidFrom         = valid_from;
+      ValidTo           = vlaid_to;
+      Createdby         = createdby;
+      Createdat         = createdat;
+      Lastchangedby     = lastchangedby;
+      Lastchangedat     = lastchangedat;
+    }
+}

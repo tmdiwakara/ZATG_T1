@@ -1,0 +1,181 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'WarrantyHeader', 
+    typeNamePlural: 'WarrantyHeaders'
+  }
+}
+annotate view Z_C_OTC_WAR_CERT_HEAD with
+{
+  @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'WarrantyHeader', 
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: 'WcertNo'
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'WcertNo'
+  } ]@UI.selectionField: [{position: 10}]
+  WcertNo;
+  
+  @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: 'DelNo'
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'DelNo'
+  } ]
+  //@UI.selectionField: [{ element: 'DelNo', position: 10}]
+  //@Consumption.filter.selectionType: #RANGE
+  @EndUserText.label: 'Delivery Document'
+  @Consumption.valueHelpDefinition:
+  [{ label: 'Delivery document', entity: {   name: 'Z_I_OTC_Wcert_DelDocVH' ,  element: 'DeliveryDocument'  }
+//  ,
+//    additionalBinding: [
+//  { element: 'Version' , localElement: 'Version' , usage: #FILTER_AND_RESULT }
+// ]
+   }]
+  DelNo;
+  
+  @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: 'Version'
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Version'
+  } ]
+//  @UI.selectionField: [{position: 20}]
+//  @Consumption.valueHelpDefinition:
+//  [{ label: 'Version', entity: {   name: 'Z_I_OTC_Wcert_VersionVH' ,  element: 'Version'  }
+//    ,
+//    additionalBinding: [
+//  { element: 'DelNo' , localElement: 'DelNo' , usage: #FILTER_AND_RESULT }
+// ]
+//     }]
+  //@Consumption.filter.mandatory: true
+  @EndUserText.label: 'Version'
+  Version;
+  
+  @UI.lineItem: [ {
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: 'WcertDate'
+  } ]
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'WcertDate'
+  } ]
+  WcertDate;
+  
+  @UI.lineItem: [ {
+    position: 50 , 
+    importance: #MEDIUM, 
+    label: 'ProjectName'
+  } ]
+  @UI.identification: [ {
+    position: 50 , 
+    label: 'ProjectName'
+  } ]
+  ProjectName;
+  
+  @UI.lineItem: [ {
+    position: 60 , 
+    importance: #MEDIUM, 
+    label: 'Location'
+  } ]
+  @UI.identification: [ {
+    position: 60 , 
+    label: 'Location'
+  } ]
+  Location;
+  
+  @UI.lineItem: [ {
+    position: 70 , 
+    importance: #MEDIUM, 
+    label: 'Consultant'
+  } ]
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'Consultant'
+  } ]
+  Consultant;
+  
+  @UI.lineItem: [ {
+    position: 80 , 
+    importance: #MEDIUM, 
+    label: 'MainContract'
+  } ]
+  @UI.identification: [ {
+    position: 80 , 
+    label: 'MainContract'
+  } ]
+  MainContract;
+  
+  @UI.lineItem: [ {
+    position: 90 , 
+    importance: #MEDIUM, 
+    label: 'SubContract'
+  } ]
+  @UI.identification: [ {
+    position: 90 , 
+    label: 'SubContract'
+  } ]
+  SubContract;
+  
+  @UI.lineItem: [ {
+    position: 100 , 
+    importance: #MEDIUM, 
+    label: 'OurRef'
+  } ]
+  @UI.identification: [ {
+    position: 100 , 
+    label: 'OurRef'
+  } ]
+  OurRef;
+  
+  @UI.lineItem: [ {
+    position: 110 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 110 , 
+    label: ''
+  } ]
+  CreatedTime;
+  
+  @UI.lineItem: [ {
+    position: 120 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 120 , 
+    label: ''
+  } ]
+  ChangedDate;
+  
+  @UI.lineItem: [ {
+    position: 130 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 130 , 
+    label: ''
+  } ]
+  ChangedTime;
+  
+  @UI.hidden: true
+  LastChangedAt;
+}

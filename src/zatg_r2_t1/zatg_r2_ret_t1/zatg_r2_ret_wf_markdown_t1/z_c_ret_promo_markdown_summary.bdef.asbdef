@@ -1,0 +1,15 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_RET_PROMO_MARKDOWN_SUMMARY alias PromoMarkdownSummary
+{
+  //use create;
+  //use update;
+  //use delete;
+
+  use function get_Consoli_Data external 'getConsoliData';
+  use function get_Brand_Data external 'getBrandData';
+  use function get_Season_Data external 'getSeasonData';
+  use function get_Depth_Data external 'getDepthData';
+
+}

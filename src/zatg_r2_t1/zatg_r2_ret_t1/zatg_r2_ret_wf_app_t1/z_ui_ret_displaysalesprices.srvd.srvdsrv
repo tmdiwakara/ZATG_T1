@@ -1,0 +1,4 @@
+@EndUserText.label: 'Display Sales Prices'
+define service Z_UI_RET_DISPLAYSALESPRICES {
+  expose Z_C_RET_DISPLAYSALESPRICES as SalesPrices;
+}

@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_MdaMaterialSeasonTab_S alias MaterialSeasoAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _MaterialSeasonTab { create; with draft; }
+}
+
+define behavior for Z_C_Mda_MaterialSeasonTab alias MaterialSeasonTab
+
+{
+  use update;
+  use delete;
+
+  use action CopyMaterialSeasonTab;
+
+  use association _MaterialSeasoAll { with draft; }
+}

@@ -1,0 +1,45 @@
+managed implementation in class zcl_bp_r_ppm_projcoheaderdata unique;
+strict ( 2 );
+
+define behavior for Z_C_PPM_ProjCostHeaderData //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+with unmanaged save
+//etag master <field_name>
+{
+  field ( readonly : update )
+  ProjectInternalID;
+  create;
+  update;
+  delete;
+  association _HeaderItem { create; }
+  association _Valuation { create; }
+}
+
+define behavior for Z_C_PPM_ProjCostHeaderItemData //alias <alias_name>
+//persistent table <???>
+lock dependent by _Header
+authorization dependent by _Header
+with unmanaged save
+//etag master <field_name>
+{
+  field ( readonly ) ProjectInternalID,WBSElement;
+
+//  update;
+//  delete;
+  association _Header;
+}
+
+define behavior for Z_C_PPM_ProjCostValuationData //alias <alias_name>
+//persistent table <???>
+lock dependent by _Header
+authorization dependent by _Header
+with unmanaged save
+//etag master <field_name>
+{
+  //update;
+  //delete;
+  field ( readonly ) ProjectInternalID,WBSElement;
+  association _Header;
+}

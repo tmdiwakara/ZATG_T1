@@ -1,0 +1,7 @@
+CLASS zcl_bp_mda_prod_reg DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_prod_reg.
+  PUBLIC SECTION.
+    CONSTANTS gc_e0012_wricef TYPE zwricef_name VALUE 'MDA-E-E0012'.
+ENDCLASS.
+
+CLASS zcl_bp_mda_prod_reg IMPLEMENTATION.
+ENDCLASS.

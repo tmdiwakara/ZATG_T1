@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sercive definition for GOODS RECEIPT creation'
+define service Z_UI_PTP_GOODS_RECIEIPT {
+  expose Z_I_PTP_GOODS_RECEIPT as GoodsReceiptDet;
+}

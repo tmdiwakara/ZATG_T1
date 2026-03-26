@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for SFA daily balance'
+define service Z_ui_ptp_sfadailybal {
+  expose z_c_ptp_sfadailybal as SFADailyBalance;
+}

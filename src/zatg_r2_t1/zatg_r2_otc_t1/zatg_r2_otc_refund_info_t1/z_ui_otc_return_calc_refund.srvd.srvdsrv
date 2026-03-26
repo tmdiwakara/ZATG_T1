@@ -1,0 +1,5 @@
+@EndUserText.label: 'Calculate Refund for Return Orders'
+define service Z_UI_OTC_RETURN_CALC_REFUND {
+  expose Z_C_OTC_RETURN_CANCEL_SFCC as returnCancelSFCC;
+  expose Z_C_OTC_RETURN_MAGENTO     as returnMagento;
+}

@@ -1,0 +1,5 @@
+CLASS zcl_bp_decl_info DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_decl_info.
+ENDCLASS.
+
+CLASS zcl_bp_decl_info IMPLEMENTATION.
+ENDCLASS.

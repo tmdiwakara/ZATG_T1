@@ -1,0 +1,20 @@
+managed implementation in class zcl_r_otc_declare_inf unique;
+strict ( 1 );
+
+define behavior for Z_R_OTC_DECLARE_INF //alias <alias_name>
+//persistent table zotc_declare_inf
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+field ( readonly )
+delivery,
+PartnerCode,
+EcomorgCode,
+CipherMsg;
+//  create;
+//  update;
+//  delete;
+}

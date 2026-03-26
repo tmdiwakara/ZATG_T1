@@ -1,0 +1,1011 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_PaymentCertifUpdate
+    with 
+{
+    @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'PaymentCertificate', 
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: 'PcNumber'
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'PcNumber'
+  } ]
+  @EndUserText.label: 'Certificate No'
+  PCNumber;
+  
+  @UI.hidden: true
+  PCNumberEntered;
+  
+  @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: 'Project'
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Project'
+  } ]
+  @EndUserText.label: 'Contract No'
+  Project;
+  
+  @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: 'Wbselement'
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Wbselement'
+  } ]
+  WBSElement;
+  
+  @UI.lineItem: [ {
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 40 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Purchase Order No'
+  PurchaseOrder;
+  
+    
+    @UI.lineItem: [ {
+    position: 45 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 45 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'ATS Subcontractor No'
+  ATSSubconNo;
+  
+  @UI.lineItem: [ {
+    position: 50 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 50 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'PO/Contract Line'
+  PurchaseOrderItem;
+  
+  @UI.lineItem: [ {
+    position: 60 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 60 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Subcontractor Name'
+  Supplier;
+  
+  @UI.lineItem: [ {
+    position: 70 , 
+    importance: #MEDIUM, 
+    label: 'PcText'
+  } ]
+  @UI.identification: [ {
+    position: 70 , 
+    label: 'PcText'
+  } ]
+  @UI.multiLineText: true
+  @EndUserText.label: 'Description'
+  PCText;
+  
+  @UI.lineItem: [ {
+    position: 80 , 
+    importance: #MEDIUM, 
+    label: 'Projectdescription'
+  } ]
+  @UI.identification: [ {
+    position: 80 , 
+    label: 'Projectdescription'
+  } ]
+  @EndUserText.label: 'Contract Name'
+  ProjectDescription;
+  
+  @UI.lineItem: [ {
+    position: 90 , 
+    importance: #MEDIUM, 
+    label: 'Wbsdescription'
+  } ]
+  @UI.identification: [ {
+    position: 90 , 
+    label: 'Wbsdescription'
+  } ]
+  @EndUserText.label: 'WBS Element '
+  WBSDescription;
+  
+  @UI.lineItem: [ {
+    position: 100 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 100 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Subcontracting Works/Services'
+  PurchaseOrderItemText;
+  
+  @UI.lineItem: [ {
+    position: 110 , 
+    importance: #MEDIUM, 
+    label: 'PcMonth'
+  } ]
+  @UI.identification: [ {
+    position: 110 , 
+    label: 'PcMonth'
+  } ]
+  @EndUserText.label: 'Payment Certificate Month'
+  PCMonth;
+  
+  @UI.lineItem: [ {
+    position: 120 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 120 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Payment Certificate Type'
+  @Consumption.valueHelpDefinition:
+  [{ label: 'Type', entity: {   name: 'Z_I_PPM_PCTypeVH' ,  element: 'PCType'  }
+   }]
+  
+  PCType;
+  
+  @UI.lineItem: [ {
+    position: 130 , 
+    importance: #MEDIUM, 
+    label: 'Original Contract Value'
+  } ]
+  @UI.identification: [ {
+    position: 130 , 
+    label: 'Original Contract Value'
+  } ]
+   @EndUserText.label: 'Original Contract Value'
+  PCOgVal;
+  
+  @UI.lineItem: [ {
+    position: 140 , 
+    importance: #MEDIUM, 
+    label: 'PcVarad'
+  } ]
+  @UI.identification: [ {
+    position: 140 , 
+    label: 'PcVarad'
+  } ]
+  @EndUserText.label: 'Variations'
+  PCVarAd;
+  
+  @UI.lineItem: [ {
+    position: 150 , 
+    importance: #MEDIUM, 
+    label: 'PcVarom'
+  } ]
+  @UI.identification: [ {
+    position: 150 , 
+    label: 'PcVarom'
+  } ]
+   @EndUserText.label: 'Variance Omission'
+  PCVarOm;
+  
+  @UI.lineItem: [ {
+    position: 160 , 
+    importance: #MEDIUM, 
+    label: 'PcTotval'
+  } ]
+  @UI.identification: [ {
+    position: 160 , 
+    label: 'PcTotval'
+  } ]
+   @EndUserText.label: 'Revised Contract Value'
+  PCTotVal;
+  
+  @UI.lineItem: [ {
+    position: 170 , 
+    importance: #MEDIUM, 
+    label: 'PcWipam'
+  } ]
+  @UI.identification: [ {
+    position: 170 , 
+    label: 'PcWipam'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCWipAm;
+  
+  @UI.lineItem: [ {
+    position: 180 , 
+    importance: #MEDIUM, 
+    label: 'PcVarad1'
+  } ]
+  @UI.identification: [ {
+    position: 180 , 
+    label: 'PcVarad1'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCVarAd1;
+  
+  @UI.lineItem: [ {
+    position: 190 , 
+    importance: #MEDIUM, 
+    label: 'PcVarom1'
+  } ]
+  @UI.identification: [ {
+    position: 190 , 
+    label: 'PcVarom1'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCVaRom1;
+  
+  @UI.lineItem: [ {
+    position: 200 , 
+    importance: #MEDIUM, 
+    label: 'PcMatons'
+  } ]
+  @UI.identification: [ {
+    position: 200 , 
+    label: 'PcMatons'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCMatOns;
+  
+  @UI.lineItem: [ {
+    position: 210 , 
+    importance: #MEDIUM, 
+    label: 'PcMatrec'
+  } ]
+  @UI.identification: [ {
+    position: 210 , 
+    label: 'PcMatrec'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCMatRec;
+  
+  @UI.lineItem: [ {
+    position: 220 , 
+    importance: #MEDIUM, 
+    label: 'PcTotcomp'
+  } ]
+  @UI.identification: [ {
+    position: 220 , 
+    label: 'PcTotcomp'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCTotComp;
+  
+  @UI.lineItem: [ {
+    position: 230 , 
+    importance: #MEDIUM, 
+    label: 'PcAdvpym'
+  } ]
+  @UI.identification: [ {
+    position: 230 , 
+    label: 'PcAdvpym'
+  } ]
+   @EndUserText.label: 'PC Type'
+  PCAdvPym;
+  
+  @UI.lineItem: [ {
+    position: 240 , 
+    importance: #MEDIUM, 
+    label: 'PcAdvpymrec'
+  } ]
+  @UI.identification: [ {
+    position: 240 , 
+    label: 'PcAdvpymrec'
+  } ]
+   @EndUserText.label: ''
+  PCAdvPymRec;
+  
+  @UI.lineItem: [ {
+    position: 250 , 
+    importance: #MEDIUM, 
+    label: 'PcLessret'
+  } ]
+  @UI.identification: [ {
+    position: 250 , 
+    label: 'PcLessret'
+  } ]
+   @EndUserText.label: ''
+  PCLessRet;
+  
+  @UI.lineItem: [ {
+    position: 260 , 
+    importance: #MEDIUM, 
+    label: 'PcRevret'
+  } ]
+  @UI.identification: [ {
+    position: 260 , 
+    label: 'PcRevret'
+  } ]
+   @EndUserText.label: ''
+  PCRevRet;
+  
+  @UI.lineItem: [ {
+    position: 270 , 
+    importance: #MEDIUM, 
+    label: 'PcContded'
+  } ]
+  @UI.identification: [ {
+    position: 270 , 
+    label: 'PcContded'
+  } ]
+   @EndUserText.label: ''
+  PCContDed;
+  
+  @UI.lineItem: [ {
+    position: 280 , 
+    importance: #MEDIUM, 
+    label: 'PcNetcer'
+  } ]
+  @UI.identification: [ {
+    position: 280 , 
+    label: 'PcNetcer'
+  } ]
+   @EndUserText.label: ''
+  PCNetCer;
+  
+  @UI.lineItem: [ {
+    position: 290 , 
+    importance: #MEDIUM, 
+    label: 'PcTax'
+  } ]
+  @UI.identification: [ {
+    position: 290 , 
+    label: 'PcTax'
+  } ]
+   @EndUserText.label: ''
+  PCTax;
+  
+  @UI.lineItem: [ {
+    position: 300 , 
+    importance: #MEDIUM, 
+    label: 'PcTotpay'
+  } ]
+  @UI.identification: [ {
+    position: 300 , 
+    label: 'PcTotpay'
+  } ]
+   @EndUserText.label: ''
+  PCTotPay;
+  
+  @UI.lineItem: [ {
+    position: 310 , 
+    importance: #MEDIUM, 
+    label: 'PcVarno'
+  } ]
+  @UI.identification: [ {
+    position: 310 , 
+    label: 'PcVarno'
+  } ]
+  @EndUserText.label: 'Variation Order Number'
+  PCVarNo;
+  
+  @UI.lineItem: [ {
+    position: 320 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 320 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Payment Terms'
+  PCPayTerm;
+  
+  @UI.lineItem: [ {
+    position: 330 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 330 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'CAR & TPL'
+  PCCrTpl;
+  
+  @UI.lineItem: [ {
+    position: 340 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 340 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Workmen\'s Compensation'
+  PCWrkCpm;
+  
+  @UI.lineItem: [ {
+    position: 350 , 
+    importance: #MEDIUM, 
+    label: 'PcPaysec'
+  } ]
+  @UI.identification: [ {
+    position: 350 , 
+    label: 'PcPaysec'
+  } ]
+  @EndUserText.label: 'Advance Payment Security'
+  PCPaySec;
+  
+  @UI.lineItem: [ {
+    position: 360 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 360 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Cheque'
+  PCAdvPayChq;
+  
+  @UI.lineItem: [ {
+    position: 370 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 370 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Bank Guarantee'
+  PCAdvPayBng;
+  
+  @UI.lineItem: [ {
+    position: 380 , 
+    importance: #MEDIUM, 
+    label: 'PcQc'
+  } ]
+  @UI.identification: [ {
+    position: 380 , 
+    label: 'PcQc'
+  } ]
+  @EndUserText.label: 'Commercial Lead'
+  PCQc;
+  
+  @UI.lineItem: [ {
+    position: 390 , 
+    importance: #MEDIUM, 
+    label: 'PcPerbnk'
+  } ]
+  @UI.identification: [ {
+    position: 390 , 
+    label: 'PcPerbnk'
+  } ]
+  @EndUserText.label: 'Performance Security'
+  PCPerBnk;
+  
+  @UI.lineItem: [ {
+    position: 400 , 
+    importance: #MEDIUM, 
+    label: 'PcPoc'
+  } ]
+  @UI.identification: [ {
+    position: 400 , 
+    label: 'PcPoc'
+  } ]
+  @EndUserText.label: ''
+  PCPoc;
+  
+  @UI.lineItem: [ {
+    position: 410 , 
+    importance: #MEDIUM, 
+    label: 'PcStatus'
+  } ]
+  @UI.identification: [ {
+    position: 410 , 
+    label: 'PcStatus'
+  } ]
+  @EndUserText.label: 'Status'
+  @Consumption.valueHelpDefinition:
+  [{ label: 'Status', entity: {   name: 'Z_I_PPM_PCSTATUSVH' ,  element: 'PCStatus'  }
+   }]
+  PCStatus;
+  
+  @UI.lineItem: [ {
+    position: 420 , 
+    importance: #MEDIUM, 
+    label: 'PcCrtd'
+  } ]
+  @UI.identification: [ {
+    position: 420 , 
+    label: 'PcCrtd'
+  } ]
+  @EndUserText.label: 'Payment Certificate Created Date'
+  PCCrtd;
+  
+  @UI.lineItem: [ {
+    position: 430 , 
+    importance: #MEDIUM, 
+    label: 'PcAmndpayterm'
+  } ]
+  @UI.identification: [ {
+    position: 430 , 
+    label: 'PcAmndpayterm'
+  } ]
+  @EndUserText.label: 'Amended Payment Terms'
+  PCAmndPayTerm;
+  
+  @UI.lineItem: [ {
+    position: 440 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 440 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Payment Terms Back-to-Back'
+  PCPaymenB2B;
+  
+  @UI.lineItem: [ {
+    position: 450 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 450 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Payment Terms Urgent'
+  PCPaymenUrg;
+  
+  @UI.lineItem: [ {
+    position: 460 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogwip'
+  } ]
+  @UI.identification: [ {
+    position: 460 , 
+    label: 'PcPcogwip'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgWip;
+  
+  @UI.lineItem: [ {
+    position: 470 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogvad'
+  } ]
+  @UI.identification: [ {
+    position: 470 , 
+    label: 'PcPcogvad'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgVad;
+  
+  @UI.lineItem: [ {
+    position: 480 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogvom'
+  } ]
+  @UI.identification: [ {
+    position: 480 , 
+    label: 'PcPcogvom'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgVom;
+  
+  @UI.lineItem: [ {
+    position: 490 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogmton'
+  } ]
+  @UI.identification: [ {
+    position: 490 , 
+    label: 'PcPcogmton'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgMtOn;
+  
+  @UI.lineItem: [ {
+    position: 500 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogmtrec'
+  } ]
+  @UI.identification: [ {
+    position: 500 , 
+    label: 'PcPcogmtrec'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgMtRec;
+  
+  @UI.lineItem: [ {
+    position: 510 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogadvpy'
+  } ]
+  @UI.identification: [ {
+    position: 510 , 
+    label: 'PcPcogadvpy'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgAdvPy;
+  
+  @UI.lineItem: [ {
+    position: 520 , 
+    importance: #MEDIUM, 
+    label: 'PcPcogadvrec'
+  } ]
+  @UI.identification: [ {
+    position: 520 , 
+    label: 'PcPcogadvrec'
+  } ]
+  @EndUserText.label: ''
+  PCPcOgAdvRec;
+  
+  @UI.lineItem: [ {
+    position: 530 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtwip'
+  } ]
+  @UI.identification: [ {
+    position: 530 , 
+    label: 'PcPctxtwip'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtWip;
+  
+  @UI.lineItem: [ {
+    position: 540 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtvad'
+  } ]
+  @UI.identification: [ {
+    position: 540 , 
+    label: 'PcPctxtvad'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtVad;
+  
+  @UI.lineItem: [ {
+    position: 550 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtvom'
+  } ]
+  @UI.identification: [ {
+    position: 550 , 
+    label: 'PcPctxtvom'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtVom;
+  
+  @UI.lineItem: [ {
+    position: 560 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtmton'
+  } ]
+  @UI.identification: [ {
+    position: 560 , 
+    label: 'PcPctxtmton'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtMtOn;
+  
+  @UI.lineItem: [ {
+    position: 570 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtmtrec'
+  } ]
+  @UI.identification: [ {
+    position: 570 , 
+    label: 'PcPctxtmtrec'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtMtRec;
+  
+  @UI.lineItem: [ {
+    position: 580 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtadvpy'
+  } ]
+  @UI.identification: [ {
+    position: 580 , 
+    label: 'PcPctxtadvpy'
+  } ]
+  @EndUserText.label: ''
+  PCPctxtAdvPy;
+  
+  @UI.lineItem: [ {
+    position: 590 , 
+    importance: #MEDIUM, 
+    label: 'PcPctxtadvrec'
+  } ]
+  @UI.identification: [ {
+    position: 590 , 
+    label: 'PcPctxtadvrec'
+  } ]
+  @EndUserText.label: ''
+  PCPcTxtAdvRec;
+  
+  @UI.lineItem: [ {
+    position: 600 , 
+    importance: #MEDIUM, 
+    label: 'PcCtrins'
+  } ]
+  @UI.identification: [ {
+    position: 600 , 
+    label: 'PcCtrins'
+  } ]
+  @EndUserText.label: 'Contract Insurance'
+  PCCtrIns;
+  
+  @UI.lineItem: [ {
+    position: 610 , 
+    importance: #MEDIUM, 
+    label: 'PcPaysecd'
+  } ]
+  @UI.identification: [ {
+    position: 610 , 
+    label: 'PcPaysecd'
+  } ]
+  @EndUserText.label: 'PS Expiry Date'
+  PCPaySecD;
+  
+  @UI.lineItem: [ {
+    position: 620 , 
+    importance: #MEDIUM, 
+    label: 'PcAdvpaybngd'
+  } ]
+  @UI.identification: [ {
+    position: 620 , 
+    label: 'PcAdvpaybngd'
+  } ]
+  @EndUserText.label: 'Adv Expiry Date'
+  PCAdvPayBngD;
+  
+  @UI.lineItem: [ {
+    position: 630 , 
+    importance: #MEDIUM, 
+    label: 'PcCdwipam'
+  } ]
+  @UI.identification: [ {
+    position: 630 , 
+    label: 'PcCdwipam'
+  } ]
+  @EndUserText.label: ''
+  PCCdWipAm;
+  
+  @UI.lineItem: [ {
+    position: 640 , 
+    importance: #MEDIUM, 
+    label: 'PcCdvarad1'
+  } ]
+  @UI.identification: [ {
+    position: 640 , 
+    label: 'PcCdvarad1'
+  } ]
+  @EndUserText.label: ''
+  PCCdVarAd1;
+  
+  @UI.lineItem: [ {
+    position: 650 , 
+    importance: #MEDIUM, 
+    label: 'PcCdvarom1'
+  } ]
+  @UI.identification: [ {
+    position: 650 , 
+    label: 'PcCdvarom1'
+  } ]
+  @EndUserText.label: ''
+  PCCdVarOm1;
+  
+  @UI.lineItem: [ {
+    position: 660 , 
+    importance: #MEDIUM, 
+    label: 'PcCdmatons'
+  } ]
+  @UI.identification: [ {
+    position: 660 , 
+    label: 'PcCdmatons'
+  } ]
+  @EndUserText.label: ''
+  PCCdmatOns;
+  
+  @UI.lineItem: [ {
+    position: 670 , 
+    importance: #MEDIUM, 
+    label: 'PcCdmatrec'
+  } ]
+  @UI.identification: [ {
+    position: 670 , 
+    label: 'PcCdmatrec'
+  } ]
+  @EndUserText.label: ''
+  PCCdMatRec;
+  
+  @UI.lineItem: [ {
+    position: 680 , 
+    importance: #MEDIUM, 
+    label: 'PcCdtotcomp'
+  } ]
+  @UI.identification: [ {
+    position: 680 , 
+    label: 'PcCdtotcomp'
+  } ]
+  @EndUserText.label: ''
+  PCCdTotComp;
+  
+  @UI.lineItem: [ {
+    position: 690 , 
+    importance: #MEDIUM, 
+    label: 'PcCdadvpym'
+  } ]
+  @UI.identification: [ {
+    position: 690 , 
+    label: 'PcCdadvpym'
+  } ]
+  @EndUserText.label: ''
+  PCCdAdvPym;
+  
+  @UI.lineItem: [ {
+    position: 700 , 
+    importance: #MEDIUM, 
+    label: 'PcCdadvpymrec'
+  } ]
+  @UI.identification: [ {
+    position: 700 , 
+    label: 'PcCdadvpymrec'
+  } ]
+  @EndUserText.label: ''
+  PCCdAdvPymRec;
+  
+  @UI.lineItem: [ {
+    position: 710 , 
+    importance: #MEDIUM, 
+    label: 'PcCdlessret'
+  } ]
+  @UI.identification: [ {
+    position: 710 , 
+    label: 'PcCdlessret'
+  } ]
+  @EndUserText.label: ''
+  PCCdLessRet;
+  
+  @UI.lineItem: [ {
+    position: 720 , 
+    importance: #MEDIUM, 
+    label: 'PcCdrevret'
+  } ]
+  @UI.identification: [ {
+    position: 720 , 
+    label: 'PcCdrevret'
+  } ]
+  @EndUserText.label: ''
+  PCCdRevRet;
+  
+  @UI.lineItem: [ {
+    position: 730 , 
+    importance: #MEDIUM, 
+    label: 'PcCdcontded'
+  } ]
+  @UI.identification: [ {
+    position: 730 , 
+    label: 'PcCdcontded'
+  } ]
+  @EndUserText.label: ''
+  PCCdContDed;
+  
+  @UI.lineItem: [ {
+    position: 740 , 
+    importance: #MEDIUM, 
+    label: 'PcCdnetcer'
+  } ]
+  @UI.identification: [ {
+    position: 740 , 
+    label: 'PcCdnetcer'
+  } ]
+  @EndUserText.label: ''
+  PCCdNetCer;
+  
+  @UI.lineItem: [ {
+    position: 750 , 
+    importance: #MEDIUM, 
+    label: 'PcCdtax'
+  } ]
+  @UI.identification: [ {
+    position: 750 , 
+    label: 'PcCdtax'
+  } ]
+  @EndUserText.label: ''
+  PCCdTax;
+  
+  @UI.lineItem: [ {
+    position: 760 , 
+    importance: #MEDIUM, 
+    label: 'PcCdtotpay'
+  } ]
+  @UI.identification: [ {
+    position: 760 , 
+    label: 'PcCdtotpay'
+  } ]
+  @EndUserText.label: ''
+  PCCdTotPay;
+  @UI.lineItem: [ {
+    position: 765 , 
+    importance: #MEDIUM, 
+    label: 'PcAddr'
+  } ]
+  @UI.identification: [ {
+    position: 765 , 
+    label: 'PcAddr'
+  } ]
+  @EndUserText.label: 'Subcontractor Address,Contact No and Email'  
+  PCAddr;
+  
+  @UI.lineItem: [ {
+    position: 770 , 
+    importance: #MEDIUM, 
+    label: 'Documentcurrency'
+  } ]
+  @UI.identification: [ {
+    position: 770 , 
+    label: 'Documentcurrency'
+  } ]
+  @EndUserText.label: 'Currency'
+  //@UI.hidden: true
+  DocumentCurrency;
+  @EndUserText.label: 'Subcontractor Name'  
+  SupplierName;
+    @UI.lineItem: [ {
+    position: 790 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 790 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Commencement Date'  
+  PerformancePeriodStartDate;
+  
+    
+  @UI.lineItem: [ {
+    position: 800 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 800 , 
+    label: ''
+  } ]
+  @EndUserText.label: 'Completion Date'  
+  PerformancePeriodEndDate;
+  
+  @EndUserText.label: 'Due Date'
+  PCDueDate;
+  
+    @EndUserText.label: 'Professional Indemnity'
+  @UI.lineItem: [ {
+    position: 820 , 
+    importance: #MEDIUM, 
+    label: 'Professional Indemnity'
+  } ]
+     @UI.identification: [ {
+        position: 820 , 
+        label: 'Professional Indemnity'
+    } ]
+  ProfessionalIndemnity;
+    
+}

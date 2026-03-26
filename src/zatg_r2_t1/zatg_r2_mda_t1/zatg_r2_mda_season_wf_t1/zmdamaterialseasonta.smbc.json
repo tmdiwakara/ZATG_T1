@@ -1,0 +1,33 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain MDA Material Season Table",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_MDA_MAT_SSN_TAB_O4",
+    "serviceName": "Z_UI_MDA_MAT_SSN_TAB_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "MaterialSeasoAll",
+    "name": "Material Season Table",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "MaterialSeasoAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "MaterialSeasonTab",
+        "selectionMode": "single",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

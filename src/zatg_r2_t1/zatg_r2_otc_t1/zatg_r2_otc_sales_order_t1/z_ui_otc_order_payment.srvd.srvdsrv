@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for order payment'
+define service Z_UI_OTC_ORDER_PAYMENT {
+  expose Z_C_OTC_ORDER_PAYMENT  as orderPayment;
+  expose Z_C_OTC_ORDER_PAY_ITEM as orderPaymentItem;
+}

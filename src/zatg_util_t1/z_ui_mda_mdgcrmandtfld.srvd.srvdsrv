@@ -1,0 +1,4 @@
+define service Z_UI_MDA_MDGCRMANDTFLD {
+  expose Z_C_MDA_MDGCRMANDTFLD_S as MdgCrMandatoryFiAll;
+  expose Z_C_MDA_MDGCRMANDTFLD as MdgCrMandatoryField;
+}

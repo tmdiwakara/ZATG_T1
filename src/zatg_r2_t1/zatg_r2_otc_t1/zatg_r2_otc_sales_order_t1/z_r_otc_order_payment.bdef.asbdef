@@ -1,0 +1,79 @@
+managed implementation in class zcl_bp_r_otc_order_payment unique;
+strict;
+
+define behavior for Z_R_OTC_ORDER_PAYMENT alias PayHeader
+persistent table zotc_ordpaymnt with additional save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  association _payitem { create; }
+  field ( readonly ) CreatedAt, CreatedBy, ChangedAt, ChangedBy;
+  field ( readonly : update ) SalesOrder, EcomOrderNumber, OrderType, SalesOrg, TranscnType, PaymentSeq, PaymentType;
+
+  mapping for zotc_ordpaymnt
+    {
+      SalesOrder      = sales_order;
+      EcomOrderNumber = ecom_order_number;
+      OrderType       = order_type;
+      SalesOrg        = sales_org;
+      TranscnType     = transcn_type;
+      PaymentSeq      = payment_seq;
+      PaymentType     = payment_type;
+      CancellationID  = zz1_cancelation_id;
+      CardType        = card_type;
+      Amount          = amount;
+      CurrencyCode    = currency_code;
+      PayMethodid     = pay_methodid;
+      TranscnId       = transcn_id;
+      AuthDate        = auth_date;
+      AuthTime        = auth_time;
+      PmntInstrmntId  = pmnt_instrmnt_id;
+      //Commented as requested in FUT_748_1
+      //      FidocpostStatus = fidocpost_status;
+      //      FiDocnumber     = fi_docnumber;
+      //      FiPostingmsg    = fi_postingmsg;
+      InvOpTriggerd   = inv_op_triggerd;
+      CreatedAt       = createdat;
+      CreatedBy       = createdby;
+      ChangedAt       = changedat;
+      ChangedBy       = changedby;
+    }
+
+
+}
+
+define behavior for Z_I_OTC_ORDER_PAY_ITEM alias PayItem
+persistent table zotc_ordpayitm
+lock dependent by _PayHeader
+authorization dependent by _PayHeader
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) CreatedAt, CreatedBy, ChangedAt, ChangedBy;
+  field ( readonly : update ) SalesOrder, EcomOrderNumber, OrderType, SalesOrg, TranscnType, PaymentSeq, PaymentType, CancellationID, SeqNo;
+  association _PayHeader;
+  mapping for zotc_ordpayitm
+    {
+      SalesOrder      = sales_order;
+      EcomOrderNumber = ecom_order_number;
+      OrderType       = order_type;
+      SalesOrg        = sales_org;
+      TranscnType     = transcn_type;
+      PaymentSeq      = payment_seq;
+      PaymentType     = payment_type;
+      CardType        = card_type;
+      CancellationID  = zz1_cancelation_id;
+      SeqNo           = seq_no;
+      TranscnFname    = transcn_fname;
+      TranscnFval     = transcn_fval;
+      CreatedAt       = createdat;
+      CreatedBy       = createdby;
+      ChangedAt       = changedat;
+      ChangedBy       = changedby;
+    }
+}

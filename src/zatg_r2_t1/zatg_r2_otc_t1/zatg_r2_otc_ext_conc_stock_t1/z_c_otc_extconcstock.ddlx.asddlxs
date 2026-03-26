@@ -1,0 +1,31 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Stock Entry',
+    typeNamePlural: 'Stock Entries'
+  }
+}
+annotate view Z_C_OTC_EXTCONCSTOCK with
+{ 
+
+ @UI:{ selectionField: [{ position: 10  }],
+        lineItem: [{ position: 10  } ],
+        identification: [{ label: 'Barcode' }],
+        lineItem: [{importance: #HIGH  }] }
+        @EndUserText.label: 'Barcode'
+SKU;
+
+ @UI:{ selectionField: [{ position: 20  }],
+        lineItem: [{ position: 20  } ],
+        identification: [{ label: 'Vendor' }],
+        lineItem: [{importance: #HIGH  }] }
+        @EndUserText.label: 'Vendor'
+Vendor;
+
+ @UI:{ selectionField: [{ position: 30  }],
+        lineItem: [{ position: 30  } ],
+        identification: [{ label: 'Article' }],
+        lineItem: [{importance: #HIGH  }] }
+        @EndUserText.label: 'Article'
+Article;
+}

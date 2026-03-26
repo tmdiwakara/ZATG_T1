@@ -1,0 +1,5 @@
+define service Z_UI_REFX_APPROVALMATRIX {
+  expose Z_C_REFX_APPROVALMATRIX_S    as ApprovalMatrixAll;
+  expose Z_C_REFX_APPROVALMATRIX      as ApprovalMatrix;
+  expose Z_C_REFX_APPROVALMATRIX_FAPP as ApprovalMatrixFApp;
+}

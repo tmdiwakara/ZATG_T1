@@ -1,0 +1,28 @@
+managed implementation in class zbp_r_refx_leasecontapprmatrx unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_LEASECONTAPPRMATRX alias ApprMatrx
+persistent table zre_leasein_wf
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) CompanyCode, ContractType, Function, ApprovalLevel;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+  create;
+  update;
+  delete;
+
+  mapping for zre_leasein_wf
+    {
+      CompanyCode   = bukrs;
+      ContractType  = contract_type;
+      Function      = function;
+      ApprovalLevel = appr_level;
+      Approver      = users;
+      Postion       = zposition;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+    }
+}

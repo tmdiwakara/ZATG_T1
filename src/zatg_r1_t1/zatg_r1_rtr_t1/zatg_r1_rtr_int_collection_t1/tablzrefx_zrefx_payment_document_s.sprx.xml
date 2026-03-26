@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SPRX" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <PROXY_HEADER>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME>
+     <OBJECT_M>TABL</OBJECT_M>
+     <OBJ_NAME_M>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME_M>
+     <HASH_ID>1B81B045C18AC0B5DE852957FA6630334BE9D5CF</HASH_ID>
+     <ID>&lt;type&gt; ZREFX_PAYMENT_DOCUMENT_ST urn:altayer.com:refx:outbound urn:altayer.com:refx:outbound</ID>
+     <IFR_GLOBAL>X</IFR_GLOBAL>
+     <IFR_TYPE>type</IFR_TYPE>
+     <IFR_NAME>ZREFX_PAYMENT_DOCUMENT_ST</IFR_NAME>
+     <IFR_NSPCE>urn:altayer.com:refx:outbound</IFR_NSPCE>
+     <IFR_GNSPCE>urn:altayer.com:refx:outbound</IFR_GNSPCE>
+     <GEN_VERS>0001</GEN_VERS>
+     <PREFIX>ZREFX_</PREFIX>
+     <CATEGORY>ifmtypedef</CATEGORY>
+     <GEN_APPL>BACKENDMDR</GEN_APPL>
+     <X-ML_NSPCE>urn:altayer.com:refx:outbound</X-ML_NSPCE>
+     <X-ML_NAME>ZREFX_PAYMENT_DOCUMENT_ST</X-ML_NAME>
+    </item>
+   </PROXY_HEADER>
+   <PROXY_DATA>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME>
+     <OBJECT1>FIEL</OBJECT1>
+     <OBJ_NAME1>INVOICE_DETAILS</OBJ_NAME1>
+     <OBJECT2>FIEL</OBJECT2>
+     <OBJ_NAME2>INVOICE_DETAILS</OBJ_NAME2>
+     <OBJECT_R>TTYP</OBJECT_R>
+     <OBJ_NAME_R>ZREFX_ZREFX_PAYMENT_DOCUME_TAB</OBJ_NAME_R>
+     <ID>&lt;element&gt; INVOICE_DETAILS &lt;type&gt; ZREFX_PAYMENT_DOCUMENT_ST urn:altayer.com:refx:outbound urn:altayer.com:refx:outbound</ID>
+     <IFR_TYPE>element</IFR_TYPE>
+     <IFR_NAME>INVOICE_DETAILS</IFR_NAME>
+     <IFR_TAGTYP>L</IFR_TAGTYP>
+     <IFR_MAXOCC>65535</IFR_MAXOCC>
+     <IFR_OPTNL>X</IFR_OPTNL>
+     <IFR_SCALE>-2</IFR_SCALE>
+     <R3_TYPE>FIEL</R3_TYPE>
+     <R3_NAME>INVOICE_DETAILS</R3_NAME>
+     <R3_SEQNUM>000001</R3_SEQNUM>
+    </item>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME>
+     <OBJECT1>TABL</OBJECT1>
+     <OBJ_NAME1>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME1>
+     <OBJECT2>TABL</OBJECT2>
+     <OBJ_NAME2>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</OBJ_NAME2>
+     <ID>&lt;type&gt; ZREFX_PAYMENT_DOCUMENT_ST urn:altayer.com:refx:outbound urn:altayer.com:refx:outbound</ID>
+     <IFR_TYPE>type</IFR_TYPE>
+     <IFR_NAME>ZREFX_PAYMENT_DOCUMENT_ST</IFR_NAME>
+     <IFR_SCALE>-2</IFR_SCALE>
+     <R3_TYPE>TABL</R3_TYPE>
+     <R3_NAME>ZREFX_ZREFX_PAYMENT_DOCUMENT_S</R3_NAME>
+     <CATEGORY>ifmtypedef</CATEGORY>
+    </item>
+   </PROXY_DATA>
+  </asx:values>
+ </asx:abap>
+</abapGit>

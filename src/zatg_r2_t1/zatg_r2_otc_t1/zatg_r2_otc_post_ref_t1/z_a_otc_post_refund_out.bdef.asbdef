@@ -1,0 +1,19 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_OTC_POST_REFUND_OUT
+{
+    association  GL;
+}
+
+define behavior for Z_A_OTC_POST_REFUND_GL
+{
+    association  _PostRefundOut;
+    association  Mapping;
+}
+
+define behavior for Z_A_OTC_POST_REFUND_MAPPING
+{
+    association  _GLMain;
+}

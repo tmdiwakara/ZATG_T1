@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_MDA_PRODREGSTATUS_S alias ProdRegStatusAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _ProdRegStatus { create; with draft; }
+}
+
+define behavior for Z_C_MDA_PRODREGSTATUS alias ProdRegStatus
+
+{
+  use update;
+  use delete;
+
+  use action CopyProdRegStatus;
+
+  use association _ProdRegStatusAll { with draft; }
+}

@@ -1,0 +1,124 @@
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Partner Address',
+        typeNamePlural: 'Partner Address',
+        title: {
+            type: #STANDARD, value: 'SalesDocument'
+        },
+        description: { value: 'PartnerFunction' }
+    }
+ }
+annotate entity Z_C_OTC_PARNR_ADDRS_UPD
+    with 
+{
+  @UI.facet: [
+       {
+           id: 'Partner Address',
+           purpose: #HEADER,
+           type: #HEADERINFO_REFERENCE,
+           position: 10,
+           targetQualifier: 'SalesDocument'
+       },
+
+       {
+            label: 'Record Information',
+            id: 'GeneralInfo',
+            type: #COLLECTION,
+            position: 10
+       },
+
+       {
+  //            label: 'General',
+            id: 'SalesDocument',
+            type: #IDENTIFICATION_REFERENCE,
+            purpose: #STANDARD,
+            parentId: 'GeneralInfo',
+            position: 10
+        } ]
+    
+  @EndUserText.label: 'Return Order'
+  @UI.identification: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Return Order', importance: #HIGH  }]
+  SalesDocument;
+  
+  @EndUserText.label: 'Partner Function'
+  @UI.identification: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, label: 'Partner Function', importance: #HIGH  }]
+  PartnerFunction;
+  
+  @EndUserText.label: 'Customer'
+  @UI.identification: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, label: 'Customer', importance: #HIGH  }]  
+  Customer;
+  
+  @EndUserText.label: 'Email Address'
+  @UI.identification: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40, label: 'Email Address', importance: #HIGH  }]  
+  EmailAddress;
+  
+  @EndUserText.label: 'City Name'
+  @UI.identification: [{ position: 50 }]
+  @UI.lineItem: [{ position: 50, label: 'City Name', importance: #HIGH  }]
+  CityName;  
+  
+  @EndUserText.label: 'Country'
+  @UI.identification: [{ position: 60 }]
+  @UI.lineItem: [{ position: 60, label: 'Country', importance: #HIGH  }]  
+  Country;
+  
+  @EndUserText.label: 'District Name'
+  @UI.identification: [{ position: 70 }]
+  @UI.lineItem: [{ position: 70, label: 'District Name', importance: #HIGH  }]
+  DistrictName;  
+  
+  @EndUserText.label: 'Region'
+  @UI.identification: [{ position: 80 }]
+  @UI.lineItem: [{ position: 80, label: 'Region', importance: #HIGH  }]  
+  Region;
+  
+  @EndUserText.label: 'Street Name'
+  @UI.identification: [{ position: 90 }]
+  @UI.lineItem: [{ position: 90, label: 'Street Name', importance: #HIGH  }]  
+  StreetName;
+  
+  @EndUserText.label: 'Street Prefix Name1'
+  @UI.identification: [{ position: 100 }]
+  @UI.lineItem: [{ position: 100, label: 'Street Prefix Name1', importance: #HIGH  }]  
+  StreetPrefixName1;
+  
+  @EndUserText.label: 'Street Prefix Name2'
+  @UI.identification: [{ position: 110 }]
+  @UI.lineItem: [{ position: 110, label: 'Street Prefix Name2', importance: #HIGH  }]  
+  StreetPrefixName2;
+  
+  @EndUserText.label: 'Street Suffix Name1'
+  @UI.identification: [{ position: 120 }]
+  @UI.lineItem: [{ position: 120, label: 'Street Suffix Name1', importance: #HIGH  }]  
+  StreetSuffixName1;  
+  
+  @EndUserText.label: 'Street Suffix Name2'
+  @UI.identification: [{ position: 130 }]
+  @UI.lineItem: [{ position: 130, label: 'Street Suffix Name2', importance: #HIGH  }] 
+  StreetSuffixName2; 
+  
+  @EndUserText.label: 'Address FullName'
+  @UI.identification: [{ position: 140 }]
+  @UI.lineItem: [{ position: 140, label: 'Address FullName', importance: #HIGH  }]  
+  AddresseeFullName;
+  
+  @EndUserText.label: 'Organization Name1'
+  @UI.identification: [{ position: 150 }]
+  @UI.lineItem: [{ position: 150, label: 'Organization Name1', importance: #HIGH  }]  
+  OrganizationName1;
+  
+  @EndUserText.label: 'Organization Name2'
+  @UI.identification: [{ position: 160 }]
+  @UI.lineItem: [{ position: 160, label: 'Organization Name2', importance: #HIGH  }]  
+  OrganizationName2;
+  
+  @EndUserText.label: 'Phone Number'
+  @UI.identification: [{ position: 170 }]
+  @UI.lineItem: [{ position: 170, label: 'Phone Number', importance: #HIGH  }] 
+  PhoneNumber;
+}

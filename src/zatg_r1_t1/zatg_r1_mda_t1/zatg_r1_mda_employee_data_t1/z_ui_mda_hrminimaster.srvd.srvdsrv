@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for HR MiniMaster'
+define service Z_UI_MDA_HRMiniMaster {
+  expose Z_C_MDA_HRMiniMaster as MiniMaster;
+}

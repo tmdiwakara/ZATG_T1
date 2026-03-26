@@ -1,0 +1,15 @@
+managed implementation in class zbp_r_otc_declaration_upd unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_DECLARATION_UPD alias DeclarationUpdate
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+// create;
+// update;
+// delete;
+field (readonly : update) DeliveryDocument;
+static action UpdateDeclaration parameter Z_A_OTC_DECLARATION_IN  result [0..*] Z_A_OTC_DECLARATION_OUT;
+}

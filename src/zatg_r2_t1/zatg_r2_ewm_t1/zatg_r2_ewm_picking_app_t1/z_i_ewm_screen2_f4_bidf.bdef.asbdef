@@ -1,0 +1,20 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_I_EWM_SCREEN2_F4_BIDF alias ExceptionBIDF
+{
+  association _WoTask;
+  association _WoOrdimtt;
+
+}
+
+define behavior for Z_I_EWM_CONFIRM_WO_TASK alias WoTask
+{
+
+}
+
+define behavior for Z_I_EWM_SCREEN2_BIDF_ORDIM_CNF alias OrderConfirm
+{
+
+}

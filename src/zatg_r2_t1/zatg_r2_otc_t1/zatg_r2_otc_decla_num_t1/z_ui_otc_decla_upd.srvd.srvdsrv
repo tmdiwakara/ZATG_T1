@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Declaration Update from Dubai Customs'
+define service Z_UI_OTC_DECLA_UPD {
+  expose Z_R_OTC_DECLARATION_UPD as DeclarationUpdate;
+}

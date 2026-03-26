@@ -1,0 +1,33 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain Parameter Table",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_CA_PARAMETER_TM_O4",
+    "serviceName": "Z_UI_CA_PARAMETER_TM_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "ParameterTableAll",
+    "name": "Parameter Table",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "ParameterTableAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "ParameterTable",
+        "selectionMode": "single",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

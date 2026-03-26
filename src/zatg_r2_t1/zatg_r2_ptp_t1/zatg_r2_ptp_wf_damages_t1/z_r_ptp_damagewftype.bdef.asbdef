@@ -1,0 +1,26 @@
+managed implementation in class zcl_bp_ptp_damagewftype unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DAMAGEWFTYPE alias WFType
+persistent table zptp_dmg_wftype
+lock master
+authorization master ( instance )
+{
+  field ( readonly ) Createdat, Createdby, Lastchangedat, Lastchangedby;
+
+  field ( readonly : update ) WFType;
+  create ( precheck );
+  update;
+  delete;
+
+  mapping for zptp_dmg_wftype
+    {
+      WFType        = wf_type;
+      WFTypeDesc    = wf_type_desc;
+      Inactive      = inactive;
+      Createdby     = createdby;
+      Createdat     = createdat;
+      Lastchangedby = lastchangedby;
+      Lastchangedat = lastchangedat;
+    }
+}

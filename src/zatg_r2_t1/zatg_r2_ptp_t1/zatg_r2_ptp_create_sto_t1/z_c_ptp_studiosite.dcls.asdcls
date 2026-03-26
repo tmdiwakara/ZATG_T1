@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_PTP_StudioSite {
+  grant select on Z_C_PTP_StudioSite
+  where INHERITING CONDITIONS FROM ENTITY Z_I_PTP_StudioSite;
+}

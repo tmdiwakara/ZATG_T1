@@ -1,0 +1,131 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Digital stock sharing calculation',
+    typeNamePlural: 'Digital stock sharing calculations',
+    title: {
+      type: #STANDARD,
+      value: 'Website'
+    }
+  }
+}
+annotate entity Z_C_OTC_DIGI_SS_CALC with
+{
+  @UI.facet: [ {
+    id: 'idIdentification',
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Calculation Details',
+    position: 10
+  } ]
+
+  @UI: {
+    lineItem: [ { position: 10, importance: #HIGH, label: 'Website' } ],
+    identification: [ { position: 10, label: 'Website' } ],
+    selectionField: [ { position: 10 } ]
+    }
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_R_OTC_DIGI_PSITES', element: 'Website'} }]
+  Website;
+
+  @UI: {
+    lineItem: [ { position: 20, importance: #HIGH, label: 'Digital Trading Loc' } ],
+    identification: [ { position: 20, label: 'Digital Trading Loc' } ],
+    selectionField: [ { position: 20 } ]
+  }
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANTSTDVH', element: 'Plant'} }]
+
+  DigitalLocation;
+
+  @UI: {
+    lineItem: [ { position: 30, importance: #MEDIUM, label: 'Physical Location' } ],
+    identification: [ { position: 30, label: 'Physical Location' } ],
+    selectionField: [ { position: 30 } ]
+  }
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANTSTDVH', element: 'Plant'} }]
+  PhysicalLocation;
+
+  @UI: {
+    lineItem: [ { position: 40, importance: #HIGH, label: 'Material' } ],
+    identification: [ { position: 40, label: 'Material' } ],
+    selectionField: [ { position: 40 } ]
+  }
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVH', element: 'Product'} }]
+  Material;
+
+  @UI: {
+    lineItem: [ { position: 50, importance: #MEDIUM, label: 'Weeks Sale Parameter' } ],
+    identification: [ { position: 50, label: 'Weeks Sale Parameter' } ]
+  }
+  WeeksSaleParam;
+
+  @UI: {
+    lineItem: [ {
+      position: 60,
+      importance: #HIGH,
+      label: 'Weeks Sale Quantity'
+    } ],
+    identification: [ {
+      position: 60,
+      label: 'Weeks Sale Quantity'
+    } ]
+  }
+  WeeksSaleQty;
+
+  @UI: {
+    lineItem: [ {
+      position: 70,
+      importance: #HIGH,
+      label: 'Total Sale Quantity'
+    } ],
+    identification: [ {
+      position: 70,
+      label: 'Total Sale Quantity'
+    } ]
+  }
+  TotalSaleQty;
+
+  @UI: {
+    lineItem: [ {
+      position: 80,
+      importance: #MEDIUM,
+      label: 'Website Regional %'
+    } ],
+    identification: [ {
+      position: 80,
+      label: 'Website Regional %'
+    } ]
+  }
+  WebsiteRegionalPct;
+
+  //  @UI: {
+  //    lineItem: [ {
+  //      position: 90,
+  //      importance: #MEDIUM,
+  //      label: 'Stock Sharing %'
+  //    } ],
+  //    identification: [ {
+  //      position: 90,
+  //      label: 'Stock Sharing %'
+  //    } ]
+  //  }
+  @UI.hidden: true
+  StockSharingPct;
+
+  //  @UI: {
+  //   lineItem: [ {
+  //     position: 110,
+  //     importance: #LOW,
+  //     label: 'Last Changed Date'
+  //   } ],
+  //   identification: [ {
+  //     position: 110,
+  //     label: 'Last Changed Date'
+  //   } ]
+  //  }
+  @UI.hidden: true
+  LastChangedDate;
+
+}

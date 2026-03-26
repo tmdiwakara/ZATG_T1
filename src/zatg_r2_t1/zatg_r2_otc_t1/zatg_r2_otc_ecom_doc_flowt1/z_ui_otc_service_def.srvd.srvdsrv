@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definetion of Sales Document'
+define service Z_UI_OTC_SERVICE_DEF {
+  expose Z_C_OTC_ECOM_ORDERS_P   as EcomOrders;
+  expose Z_C_OTC_ECOM_RETURNS_P  as ReturnOrders;
+  expose Z_C_OTC_HOME_DELEVERY_P as HomeDeliveryOrders;
+}

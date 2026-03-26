@@ -1,0 +1,31 @@
+/*&-------------------------------------------------------------------------------------*
+*& Interface - Price Outbound from S4 to Kiehl's                                        *
+*&--------------------------------------------------------------------------------------*
+*& Title        :  Behaviour definition of Root View for Sales Price Cond Custom Event  *
+*& Item Ref     :  RTL-OB-I0017                                                         *
+*& Date         :  09/07/2025                                                           *
+*& Author       :  Madhavi Kuruppu/TM6383                                               *
+*&--------------------------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                                      *
+*&--------------------------------------------------------------------------------------*
+*& Date         Programmer         Request #            Description                     *
+*&--------------------------------------------------------------------------------------*
+*&09/07/2025    Madhavi Kuruppu    DS4K902237     Initial Development                   *
+*&----------------------------------------------------------------------------------- --*/
+managed implementation in class zcl_bp_r_rtl_price_cond unique;
+strict ( 2 );
+
+define behavior for Z_R_RTL_PRICE_COND alias PriceConditionRecord
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) ConditionRecord;
+  create;
+  update;
+  delete;
+
+  action CondRecordChange_Action;
+
+  event CondRecordChange parameter Z_A_RTL_PRICE_COND_PAY_LOAD;
+}

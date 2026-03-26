@@ -1,0 +1,155 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Mapping',
+    typeNamePlural: 'Mappings',
+    title: {
+      type: #STANDARD,
+      label: 'ATG   Mapping Table V2',
+      value: 'Boundaryapp'
+    }
+  }
+}
+annotate view Z_C_CA_MAPPING with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+    id: 'ParamValInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Mapping Key/Value',
+    position: 20,
+    targetQualifier: 'KeyValGroup'
+  }, {
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [ {    position: 1  },  {    type: #FOR_ACTION,   dataAction: 'CopyMapping',    label: 'Copy Selected Entry',    invocationGrouping: #CHANGE_SET  } ]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 1 }]
+  Boundaryapp;
+
+  @UI.lineItem: [ {    position: 2  } ]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 2 }]
+  Businessobject;
+
+  @UI.lineItem: [{ position: 3 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 3 }]
+  PropSeqNo;
+
+  @UI.lineItem: [ {    position: 10  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 1 }]
+  @EndUserText.label: 'Boundary Key 1'
+  Boundaryappkey1;
+
+  @UI.lineItem: [ {    position: 20  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 2 }]
+  @EndUserText.label: 'Boundary Value 1'
+  Boundaryappvalue1;
+
+  @UI.lineItem: [ {    position: 30  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position:  3 }]
+  @EndUserText.label: 'SAP Key 1'
+  Sapkey1;
+
+  @UI.lineItem: [ {    position: 40  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 4 }]
+  @EndUserText.label: 'SAP Value 1'
+  Sapvalue1;
+
+  @UI.lineItem: [ {    position: 50  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 5 }]
+  @EndUserText.label: 'Boundary Key 2'
+  Boundaryappkey2;
+
+  @UI.lineItem: [ {    position: 60  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 6 }]
+  @EndUserText.label: 'Boundary Value 2'
+  Boundaryappvalue2;
+
+  @UI.lineItem: [ {    position: 70  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 7 }]
+  @EndUserText.label: 'SAP Key 2'
+  Sapkey2;
+
+  @UI.lineItem: [ {    position: 80  } ]
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 8 }]
+  @EndUserText.label: 'SAP Value 2'
+  Sapvalue2;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 9 }]
+  @EndUserText.label: 'Boundary Key 3'
+  Boundaryappkey3;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 10 }]
+  @EndUserText.label: 'Boundary Value 3'
+  Boundaryappvalue3;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 11 }]
+  @EndUserText.label: 'SAP Key 3'
+  Sapkey3;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 12 }]
+  @EndUserText.label: 'SAP Value 3'
+  Sapvalue3;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 13 }]
+  @EndUserText.label: 'Boundary Key 4'
+  Boundaryappkey4;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 14 }]
+  @EndUserText.label: 'Boundary Value 4'
+  Boundaryappvalue4;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 15 }]
+  @EndUserText.label: 'SAP Key 4'
+  Sapkey4;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 16 }]
+  @EndUserText.label: 'SAP Value 4'
+  Sapvalue4;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 17 }]
+  @EndUserText.label: 'Boundary Key 5'
+  Boundaryappkey5;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 18 }]
+  @EndUserText.label: 'Boundary Value 5'
+  Boundaryappvalue5;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 19 }]
+  @EndUserText.label: 'SAP Key 5'
+  Sapkey5;
+
+  @UI.fieldGroup: [{ qualifier: 'KeyValGroup', position: 20 }]
+  @EndUserText.label: 'SAP Value 5'
+  Sapvalue5;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 1 }]
+  @EndUserText.label: 'Created By'
+  Createdby;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 2 }]
+  @EndUserText.label: 'Created At'
+  Createdat;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 3 }]
+  @EndUserText.label: 'Last Changed By'
+  Lastchangedby;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 4 }]
+  @EndUserText.label: 'Last Changed At'
+  Lastchangedat;
+}

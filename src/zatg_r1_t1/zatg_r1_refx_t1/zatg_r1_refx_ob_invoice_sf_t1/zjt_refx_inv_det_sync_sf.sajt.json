@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Invoice Details Sync to Sales Force",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZJCAT_REFX_INV_DET_SYNC_SFC"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PDATE",
+        "value": ""
+      }
+    ]
+  }
+}

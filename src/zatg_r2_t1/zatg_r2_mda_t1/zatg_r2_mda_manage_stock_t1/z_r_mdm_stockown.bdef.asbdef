@@ -1,0 +1,48 @@
+managed implementation in class zbp_r_mdm_stockown unique;
+strict;
+
+define behavior for Z_R_MDM_STOCKOWN //alias <alias_name>
+persistent table zmda_stockown
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly )
+  HierarchyLevel6Code,
+  HierarchyTopNode,
+  BrandID,
+  VendorNumber,
+  StockOwnershipType;
+
+
+  create;
+  update;
+  delete;
+
+
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO result [0..*] Z_A_MDM_PRODREG_DNLD_RSLT;
+  action StockOwn;
+
+  mapping for zmda_stockown
+    {
+      HierarchyLevel6Code = zmathierlevl6;
+      HierarchyTopNode    = zhiertopnode;
+      BrandID             = zbrandid;
+      VendorNumber        = zvendor;
+      StockOwnershipType  = zz1_stown_plt;
+      //      HierarchyLevel6Desc = zhierlev6desc;
+      //      BrandName           = zbrandname;
+      BrandType           = zbrandtype;
+      Location            = zlocation;
+      //      VendorName          = zvendorname;
+      ClusterMapping      = zcluster;
+      FloorMapping        = zfloormap;
+      RowIdentifier       = zidentifier;
+      UserID              = zusername;
+      CreatedDate         = zdate;
+      validfrom           = zvalidfrom;
+      validto             = zvalidto;
+      ChangedDate         = zchgdate;
+      ChangedUser         = zchguser;
+    }
+}

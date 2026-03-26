@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_cloudpacking_order unique;
+strict;
+
+define behavior for Z_R_OTC_CLOUDPACKING_ECOMORDER alias CloudPackingOrder
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SalesDocument, DeliveryDocument;
+
+  create;
+  update;
+  delete;
+
+  event OrderChanged parameter Z_A_OTC_CLOUDPACKING_ORDER;
+}

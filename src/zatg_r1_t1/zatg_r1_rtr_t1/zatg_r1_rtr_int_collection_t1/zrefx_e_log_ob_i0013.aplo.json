@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Error Log Object of REFX-RE-OB-I0013",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "subobjects": [
+    {
+      "name": "ZREFX_SUB_I0013",
+      "description": "Sub Object for Payment Status REFX-RE-OB-I0013"
+    }
+  ]
+}

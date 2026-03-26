@@ -1,0 +1,4 @@
+@EndUserText.label: 'Srv Def for Customer Noted Items'
+define service Z_UI_REFX_CUST_NOTED_ITEMS {
+  expose Z_C_REFX_CUST_NOTED_ITEM as NotedItems;
+}

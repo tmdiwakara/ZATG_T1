@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Consition Type Tax'
+define service Z_UI_REFX_TAXCODE {
+  expose Z_C_REFX_TAXCODE as TaxCodes;
+}

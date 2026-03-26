@@ -1,0 +1,4 @@
+define service Z_UI_MDA_MAT_SSN_TAB {
+  expose Z_C_MDAMATERIALSEASONTAB_S as MaterialSeasoAll;
+  expose Z_C_MDA_MATERIALSEASONTAB as MaterialSeasonTab;
+}

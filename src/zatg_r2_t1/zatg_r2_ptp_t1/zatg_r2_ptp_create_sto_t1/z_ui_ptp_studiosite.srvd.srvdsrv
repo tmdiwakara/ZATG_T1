@@ -1,0 +1,4 @@
+define service Z_UI_PTP_STUDIOSITE {
+  expose Z_C_PTP_STUDIOSITE_S as PtpStudioSitesAll;
+  expose Z_C_PTP_STUDIOSITE as PtpStudioSites;
+}

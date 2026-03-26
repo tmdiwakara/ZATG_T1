@@ -1,0 +1,9 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_REPLENI_EORD alias _VarientOverview//aalias <alias_name>
+{
+  use create;
+  use update;
+  use delete;
+}

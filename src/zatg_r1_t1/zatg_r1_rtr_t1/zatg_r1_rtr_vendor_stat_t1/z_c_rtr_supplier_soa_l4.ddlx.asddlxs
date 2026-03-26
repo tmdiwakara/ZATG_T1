@@ -1,0 +1,183 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Create Correspondence',
+    typeNamePlural: 'Create Correspondence'
+  }
+}
+@UI.presentationVariant: [{ requestAtLeast: [ 'CompanyCode', 'Supplier', 'FiscalYear', 'DocumentNumber', 'WBSElementInternalID' ] }]
+annotate entity Z_C_RTR_SUPPLIER_SOA_L4 with
+{
+  @UI.identification: [ {
+  position: 10 ,
+  label: 'Company Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Company Code',
+    position: 10 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 10}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Company Code', entity: {   name: 'Z_I_RTR_CUST_CC_VH' ,   element: 'CompanyCode'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Company Code'
+
+  CompanyCode;
+
+  @UI.identification: [ {
+  position: 20 ,
+  label: 'Correspondence'
+  } ]
+  @UI.lineItem: [ {
+  exclude: true,
+  cssDefault.width: '15%',
+  label: 'Correspondence',
+    position: 20 ,
+    importance: #MEDIUM
+    } ]
+  @UI.selectionField: [{position: 20}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Correspondence', entity: {   name: 'Z_I_RTR_CUST_COR_VH' ,   element: 'Correspondence'  }
+  }]
+  @EndUserText.label: 'Correspondence'
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+
+  Correspondence;
+
+
+  @UI.identification: [ {
+  position: 30 ,
+  label: 'Account Type'
+  } ]
+  @UI.selectionField: [{position: 30}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Account Type', entity: {   name: 'Z_I_RTR_CUST_ACC_TYPE_VH' ,   element: 'AccountType'  }
+  }]
+
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Account Type'
+  @Consumption.filter.selectionType: #SINGLE
+  accounttype;
+
+  @UI.identification: [ {
+  position: 40 ,
+  label: 'Account Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Account Number',
+    position: 40 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 40}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Account Number', entity: {   name: 'Z_I_RTR_SUPPLER_VH' ,   element: 'Supplier'  }
+  }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Account Number'
+  @Consumption.filter.mandatory: true
+
+  Supplier;
+
+  @UI.identification: [ {
+  position: 50 ,
+  label: 'Fiscal Year'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Fiscal Year',
+    position: 50 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 50}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Fiscal Year', entity: {   name: 'Z_I_RTR_CUST_FISCAL_VH' ,   element: 'FiscalYear'  }
+    }]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Fiscal Year'
+  FiscalYear;
+
+
+
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'PostingDate'
+    } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '18%',
+  label: 'Posting Date',
+    position: 60 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 60}]
+  @Consumption.filter:{selectionType: #RANGE, multipleSelections:false }
+  @EndUserText.label: 'PostingDate'
+  PostingDate;
+
+  @UI.identification: [ {
+  position: 70 ,
+  label: 'Document Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '18%',
+  label: 'Document Number',
+    position: 70 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 70}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Document Number', entity: {   name: 'Z_I_RTR_SUP_DOC_VH' ,   element: 'DocumentNumber'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Document Number'
+
+  DocumentNumber;
+
+  @UI.identification: [ {
+  position: 80 ,
+  label: 'Project Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '18%',
+  label: 'Project code',
+    position: 80 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Project code'
+  WBSElement;
+
+  @UI.identification: [ {
+  position: 90 ,
+  label: 'Project Name'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '18%',
+  label: 'Project Name',
+    position: 90 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Project Name'
+  WBSDescription;
+
+  @UI.lineItem: [ {
+  cssDefault.width: '20%',
+  label: 'Amount',
+  position: 150 ,
+  importance: #MEDIUM
+   } ]
+  @EndUserText.label: 'Transaction_Amount'
+  functional_amount;
+  
+  @UI.hidden: true
+  WBSElementInternalID;
+
+
+}

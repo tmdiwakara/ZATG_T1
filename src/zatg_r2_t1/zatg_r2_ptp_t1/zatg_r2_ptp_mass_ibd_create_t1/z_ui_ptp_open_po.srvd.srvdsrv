@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Open PO'
+define service Z_UI_PTP_OPEN_PO {
+  expose Z_C_PTP_OPEN_PO as OpenPO;
+}

@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for PO Approval Safe Arrival",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P935AFEC83ECCFF56DBCCD5618C912BF2",
+  "producerVersion": "0001",
+  "boName": "zpo",
+  "boOperation": "approved",
+  "producerType": "com.atg.event.zpo.approved.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PTP_PO_SA",
+      "entityEventName": "APPROVED"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Root Entity : Z_I_PTP_COND_CONTRACT                                     *
+*Behavior Class : ZCL_BP_I_PTP_COND_CONTRACT                             *
+*Description : Condition Contract behavior providing Excel upload/download*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251026     | DS4K905788        --*
+*Description : Root behavior for Condition Contract Price Upload/Download*
+*------------------------------------------------------------------------*/
+unmanaged implementation in class zcl_bp_i_ptp_cond_contract unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_COND_CONTRACT alias ConditionContract
+lock master
+authorization master ( global )
+{
+  // Read-only exposure of Condition Contract data
+  field ( readonly ) ConditionContract,
+                      Supplier,
+                      CndnContrValidFrom,
+                      CndnContrValidTo,
+                      PurchasingOrganization,
+                      PurchasingGroup,
+                      CompanyCode,
+                      CndnContrType,
+                      Customer,
+                      CndnContrCurrency,
+                      CndnContrIsInactive,
+                      CreatedByUser,
+                      CreationDate,
+                      LastChangedByUser,
+                      LastChangedDate;
+
+  // Static action for Excel upload processing
+  static action ProcessCondContractExcel
+    parameter Z_A_PTP_CONDCON_PARAM
+    result [0..*] Z_A_PTP_CONDCON_RESULT;
+
+  // Static action for template download
+  static action DownloadCondContractTemplate
+    parameter Z_A_PTP_CONDCON_DNLD_PARAM
+    result [0..*] Z_A_PTP_CONDCON_DNLD_RSLT;
+}

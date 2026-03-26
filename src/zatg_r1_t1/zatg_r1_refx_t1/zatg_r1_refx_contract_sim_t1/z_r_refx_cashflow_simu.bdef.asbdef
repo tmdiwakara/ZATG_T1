@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_refx_cashflow_simu unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_CASHFLOW_SIMU alias CashFlow
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//create;
+//update;
+//delete;
+field (readonly : update) CompanyCode,ContractOfferNumber;
+static action GetCashFlow deep parameter Z_A_REFX_CASHFLOW_SIMU_IN deep result [0..*] Z_A_REFX_CASHFLOW_SIMU_OUT ;
+static action TerminateContract deep parameter Z_A_REFX_TERMINATION_IN deep result [0..*] Z_A_REFX_CASHFLOW_SIMU_OUT ;
+}

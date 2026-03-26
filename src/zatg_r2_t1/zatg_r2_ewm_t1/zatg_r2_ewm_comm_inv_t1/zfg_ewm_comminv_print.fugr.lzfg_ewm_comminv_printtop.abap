@@ -1,0 +1,3 @@
+FUNCTION-POOL ZFG_EWM_COMMINV_PRINT.        "MESSAGE-ID ..
+
+* INCLUDE LZFG_EWM_COMMINV_PRINTD...         " Local class definition

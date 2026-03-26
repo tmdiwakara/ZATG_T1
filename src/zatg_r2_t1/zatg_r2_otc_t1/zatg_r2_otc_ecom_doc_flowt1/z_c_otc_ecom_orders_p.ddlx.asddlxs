@@ -1,0 +1,503 @@
+@Metadata.layer: #CUSTOMER
+@Consumption.semanticObject: 'ZOTCSalesOrderDocFlow'
+annotate entity Z_C_OTC_ECOM_ORDERS_P with
+{
+  @UI.lineItem: [{position: 10, type: #WITH_INTENT_BASED_NAVIGATION, semanticObject: 'SalesOrder', semanticObjectAction: 'displayFactSheet' , semanticObjectBinding: [{element: 'VBAK-VBELN'}]}]
+  @EndUserText.label: 'Sales Order'
+  @Consumption.valueHelpDefinition: [ { entity:  { name:    'I_SalesOrderStdVH', element: 'SalesOrder' }}]
+  @Consumption.semanticObject: 'SalesOrder'
+  SalesOrder;
+
+  @UI.lineItem: [{ position: 20 }]
+  @EndUserText.label: 'Item No.'
+  ItemNo;
+
+  @UI.lineItem: [{ position: 30 }]
+  @EndUserText.label: 'Item Category'
+  @UI.selectionField: [{ position: 100 }]
+  @UI.textArrangement: #TEXT_LAST
+  ItemCategory;
+
+  @UI.hidden: true
+  ItemCategoryName;
+
+  @UI.lineItem: [{ position: 40 }]
+  @EndUserText.label: 'Document Date'
+  @Consumption.filter : { selectionType: #RANGE }
+  @Consumption.filter.multipleSelections: false
+  DocumentDate;
+
+  @UI.lineItem: [{ position: 50 }]
+  @EndUserText.label: 'Customer PO Number'
+  CustomerPONumber;
+
+  @UI.lineItem: [{ position: 60 }]
+  @EndUserText.label: 'Sales Document Type'
+  @UI.textArrangement: #TEXT_LAST
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.multipleSelections: false
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_ECOM_SALES_TYPE', element: 'OrderType' }}
+  ]
+  @Consumption.filter.mandatory: true
+  SalesDocumentType;
+
+  @UI.hidden: true
+  SalesDocumentTypeName;
+
+  @UI.lineItem: [{ position: 70 }]
+  @EndUserText.label: 'Sub-Order Type (PO Type)'
+  @UI.textArrangement: #TEXT_LAST
+  @UI.selectionField: [{ position: 70 }]
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_OTC_POTYPEVH', element: 'PurchaseOrderType' }}
+  ]
+  SubOrderType;
+
+  @UI.hidden: true
+  SubOrderTypeDesc;
+
+  @UI.lineItem: [{ position: 80 }]
+  @EndUserText.label: 'Sold to party'
+  SoldToParty;
+
+  @UI.lineItem: [{ position: 90 }]
+  @EndUserText.label: 'Sold to party Name'
+  SoldToPartyName;
+
+  @UI.lineItem: [{ position: 100 }]
+  @EndUserText.label: 'Sold to party Address'
+  SoldToPartyAddress;
+
+  @UI.lineItem: [{ position: 110 }]
+  @EndUserText.label: 'Mobile Number'
+  SoldToMobile;
+
+  @UI.lineItem: [{ position: 120 }]
+  @EndUserText.label: 'Email'
+  SoldToEmail;
+
+  @UI.lineItem: [{ position: 130 }]
+  @EndUserText.label: 'Ship to party'
+  ShipToParty;
+
+  @UI.lineItem: [{ position: 140 }]
+  @EndUserText.label: 'Ship to party Name'
+  ShipToPartyName;
+
+  @UI.lineItem: [{ position: 150 }]
+  @EndUserText.label: 'Ship to party Address'
+  ShipToPartyAddress;
+
+  @UI.lineItem: [{ position: 160 }]
+  @EndUserText.label: 'Mobile Number'
+  ShipToMobile;
+
+  @UI.lineItem: [{ position: 170 }]
+  @EndUserText.label: 'Email'
+  ShipToEmail;
+
+  @UI.lineItem: [{ position: 180 }]
+  @EndUserText.label: 'Created on'
+  CreatedOn;
+
+  @UI.lineItem: [{ position: 190 }]
+  @EndUserText.label: 'Created by'
+  @UI.textArrangement: #TEXT_LAST
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedbyName;
+
+  @UI.lineItem: [{ position: 200 }]
+  @EndUserText.label: 'Sales Organization'
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_OTC_SALESORGVH', element: 'SalesOrganization' }}
+  ]
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.multipleSelections: false
+  @Consumption.filter.mandatory: true
+  @UI.textArrangement: #TEXT_LAST
+  @Search.defaultSearchElement: true
+  SalesOrganization;
+  @UI.hidden: true
+  SalesOrganizationName;
+
+  @UI.lineItem: [{ position: 210 }]
+  @EndUserText.label: 'Dist Channel'
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_OTC_DISTRIBU_CVH', element: 'DistributionChannel' }}
+  ]
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.multipleSelections: false
+  @Consumption.filter.mandatory: true
+  @UI.textArrangement: #TEXT_LAST
+  DistributionChannel;
+  @UI.hidden: true
+  DistributionChannelName;
+
+  @EndUserText.label: 'Partial Cancellation'
+  @UI.lineItem: [{ position: 211 }]
+  PartialCancellation;
+  
+   @EndUserText.label: 'Customer ID'
+  @UI.lineItem: [{ position: 212 }]
+  CustomerID;
+
+  @EndUserText.label: 'Payment Mode'
+  @UI.lineItem: [{ position: 213 }]
+  Payment_Mode;
+
+  @EndUserText.label: 'Pickup Task Flag'
+  @UI.lineItem: [{ position: 214 }]
+  PickupTaskFlag;
+
+  @EndUserText.label: 'Special Instruction'
+  @UI.lineItem: [{ position: 215 }]
+  SpecialInstruction;
+
+  @EndUserText.label: 'Immediate Refund'
+  @UI.lineItem: [{ position: 216 }]
+  ImmediateRefund;
+
+
+  @UI.lineItem: [{ position: 220 }]
+  @EndUserText.label: 'Article Code'
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_OTC_PRODUCTVH', element: 'Product' }}
+  ]
+  ArticleCode;
+
+  @UI.lineItem: [{ position: 230 }]
+  @EndUserText.label: 'Article Name'
+  ArticleName;
+
+  @UI.lineItem: [{ position: 240 }]
+  @EndUserText.label: 'Article Description'
+  ArticleDescription;
+
+  @UI.lineItem: [{ position: 250 }]
+  @EndUserText.label: 'Brand'
+  @UI.textArrangement: #TEXT_LAST
+  @Consumption.valueHelpDefinition: [
+      { entity:  { name:    'Z_I_OTC_BRANDVH', element: 'Brand' }}
+  ]
+  Brand;
+
+  @UI.hidden: true
+  BrandName;
+  @UI.lineItem: [{ position: 251 }]
+  @UI.textArrangement: #TEXT_LAST
+  @EndUserText.label: 'Material Group Code'
+  MaterialGroupCode;
+  @UI.hidden: true
+  ProductGroupName;
+  @UI.hidden: true
+  SalesUnit;
+
+  @UI.lineItem: [{ position: 260 }]
+  @EndUserText.label: 'SO QTY'
+  SOQty;
+
+  @UI.lineItem: [{ position: 270 }]
+  @EndUserText.label: 'Delivered Qty'
+  DeliveredQty;
+
+  @UI.lineItem: [{ position: 280 }]
+  @EndUserText.label: 'Available Qty'
+  AvailableQty;
+
+  @UI.lineItem: [{ position: 290 }]
+  @EndUserText.label: 'UOM'
+  UoM;
+
+  @UI.lineItem: [{ position: 300 }]
+  @EndUserText.label: 'Site'
+  @UI.textArrangement: #TEXT_LAST
+   @Consumption.valueHelpDefinition: [
+      { entity:  { name: 'Z_I_OTC_PLANTVH', element: 'Plant' }}
+  ]
+  @Consumption.filter.selectionType: #SINGLE
+  @Consumption.filter.multipleSelections: false
+  @Consumption.filter.mandatory: true
+  @UI.selectionField: [{ position: 41 }]
+  Site;
+
+  @UI.hidden : true
+  PlantName;
+
+  @UI.lineItem: [{ position: 310 }]
+  @EndUserText.label: 'Shipping Point'
+  @UI.textArrangement: #TEXT_LAST
+  ShippingPoint;
+  @UI.hidden: true
+  ShippingPointName;
+
+  @UI.lineItem: [{ position: 320 }]
+  @EndUserText.label: 'Currency'
+  Currency;
+
+  @UI.lineItem: [{ position: 330 }]
+  @EndUserText.label: 'Gross Amount'
+  GrossAmount;
+
+  @UI.lineItem: [{ position: 340 }]
+  @EndUserText.label: 'Disc. Amount'
+  DiscountAmount;
+
+  @UI.lineItem: [{ position: 350 }]
+  @EndUserText.label: 'Net Amount'
+  NetAmount;
+
+  @UI.lineItem: [{ position: 360 }]
+  @EndUserText.label: 'Tax Amt'
+  TaxAmount;
+
+  @UI.lineItem: [{ position: 370 }]
+  @EndUserText.label: 'Total Amount With Tax'
+  TotalAmountWithTax;
+
+  @UI.lineItem: [{ position: 380 }]
+  @EndUserText.label: 'Reason for Rejection code'
+  @UI.textArrangement: #TEXT_LAST
+  ReasonForRejection;
+  
+  @UI.hidden: true
+  ReturnReasonName;
+
+  @UI.lineItem: [{ position: 390 }]
+  @EndUserText.label: 'Requirement Segment'
+  RequirementSegment;
+
+  @EndUserText.label: 'Delivery Time'
+  @UI.lineItem: [{ position: 391 }]
+  DeliveryTime;
+
+  @EndUserText.label: 'Gift Wrap ID'
+  @UI.lineItem: [{ position: 392 }]
+  GiftWrapID;
+
+  @EndUserText.label: 'Bonus Product'
+  @UI.lineItem: [{ position: 393 }]
+  BonusProduct;
+
+  @EndUserText.label: 'Gift Item'
+  @UI.lineItem: [{ position: 394 }]
+  GiftItem;
+
+  @EndUserText.label: 'Strict QC'
+  @UI.lineItem: [{ position: 395 }]
+  StrictQC;
+  
+  @EndUserText.label: 'Digital location'
+  @UI.lineItem: [{ position: 396 }]
+  @UI.textArrangement: #TEXT_LAST
+  Digitallocation;
+  @UI.hidden: true
+  DigitallocationDesc;
+
+  @EndUserText.label: 'Store Vendor'
+  @UI.lineItem: [{ position: 397 }]
+  StoreVendor;
+
+  @EndUserText.label: 'Promotion ID'
+  @UI.lineItem: [{ position: 398 }]
+  PromotionID;
+
+  @EndUserText.label: 'Package Type'
+  @UI.lineItem: [{ position: 399 }]
+  PackageType;
+
+  @EndUserText.label: 'Shipment ID'
+  @UI.lineItem: [{ position: 400 }]
+  ShipmentID;
+
+  @EndUserText.label: 'Customer Group In'
+  @UI.lineItem: [{ position: 401 }]
+  CustomerGroupIn;
+
+
+  @UI.lineItem: [{ position: 402 }]
+  @EndUserText.label: 'Delivery Block'
+  @UI.textArrangement: #TEXT_LAST
+  DeliveryBlock;
+
+  @UI.lineItem: [{ position: 410 }]
+  @EndUserText.label: 'Billing Block'
+  @UI.textArrangement: #TEXT_LAST
+  BillingBlock;
+  @UI.hidden: true
+  BillingBlockReasonDescription;
+  
+  @UI.hidden: true
+  DeliveryBlockReasonText;
+
+  @UI.lineItem: [{ position: 420 }]
+  @EndUserText.label: 'OverallCredStat'
+  @UI.textArrangement: #TEXT_LAST
+  OverallCredStat;
+  @UI.hidden: true
+  OverallCredStatDesc;
+
+  @UI.lineItem: [{ position: 430 }]
+  @EndUserText.label: 'Overall Status'
+  @UI.textArrangement: #TEXT_LAST
+  OverallStatus;
+  @UI.hidden: true
+  OverallStatusDesc;
+
+  //@UI.lineItem: [{ position: 440,type: #WITH_INTENT_BASED_NAVIGATION, semanticObject: 'OutboundDelivery', semanticObjectAction: 'displayInWebGUI'}]
+  @UI.lineItem: [{ position: 440,type: #WITH_INTENT_BASED_NAVIGATION, semanticObject: 'OutboundDelivery', semanticObjectAction: 'displayInWebGUI' , semanticObjectBinding: [{element: 'LIKP-VBELN'}]}]
+  //@UI.lineItem: [{ position: 440}]
+  @EndUserText.label: 'Delivery Doc Num'
+  @Consumption.semanticObject: 'OutboundDelivery'
+  OutboundDelivery;
+
+  @UI.lineItem: [{ position: 451 }]
+  @EndUserText.label: 'Delivery Item Num'
+  DeliveryItemNum;
+
+  @UI.lineItem: [{ position: 460 }]
+  @EndUserText.label: 'Delivery Picking Status'
+  @UI.textArrangement: #TEXT_LAST
+  DeliveryPickingStatus;
+  @UI.hidden: true
+  DeliveryPickingStatusDesc;
+
+  @UI.lineItem: [{ position: 470 }]
+  @EndUserText.label: 'Delivery PGI Status'
+  @UI.textArrangement: #TEXT_LAST
+  DeliveryPGIStatus;
+@UI.hidden: true
+DeliveryPGIStatusDesc;
+  @UI.lineItem: [{ position: 480 }]
+  @EndUserText.label: 'PGI Doc Number'
+  PGIDocNumber;
+
+  @UI.lineItem: [{ position: 490 }]
+  @EndUserText.label: 'Actual PGI Date'
+  ActualPGIDate;
+
+  @UI.lineItem: [{ position: 500 }]
+  @EndUserText.label: 'POD Status'
+  @UI.textArrangement: #TEXT_LAST
+  PODStatus;
+  @UI.hidden: true
+  PODStatusDesc;
+
+  @UI.lineItem: [{ position: 510 }]
+  @EndUserText.label: 'POD Doc'
+  PODDoc;
+
+  @UI.lineItem: [{ position: 520 }]
+  @EndUserText.label: 'POD Date'
+  PODDate;
+
+  @EndUserText.label: 'AWB Number'
+  @UI.lineItem: [{ position: 521 }]
+  AWBNumber;
+
+  @EndUserText.label: 'Custom Return AWB'
+  @UI.lineItem: [{ position: 522 }]
+  CustomReturnAWB;
+
+  @EndUserText.label: 'Declaration Number'
+  @UI.lineItem: [{ position: 523 }]
+  DeclarationNo;
+
+  @EndUserText.label: 'PLT Trading'
+  @UI.lineItem: [{ position: 524 }]
+  PLTTrading;
+
+  @EndUserText.label: 'Zone'
+  @UI.lineItem: [{ position: 525 }]
+  ZZone;
+
+
+  @UI.lineItem: [{ position: 530 }]
+  @EndUserText.label: 'Purchase Requisition'
+  PurchaseRequisition;
+
+  @UI.lineItem: [{ position: 540 }]
+  @EndUserText.label: 'Purchase Order'
+  PurchaseOrder;
+
+  @UI.lineItem: [{ position: 550 }]
+  @EndUserText.label: 'Goods Receipt'
+  GoodsReceipt;
+
+  @UI.lineItem: [{ position: 560 }]
+  @EndUserText.label: 'GR Posting Date'
+  GRPostingDate;
+
+  @UI.lineItem: [{ position: 570 }]
+  @EndUserText.label: 'AP Inv Posting Date'
+  APInvPostingDate;
+
+  @EndUserText.label: 'Container Quantity'
+  @UI.lineItem: [{ position: 571 }]
+  ContainerQty;
+
+  @EndUserText.label: 'Packer Name'
+  @UI.lineItem: [{ position: 572 }]
+  PackerName;
+
+  @EndUserText.label: 'Packer ID'
+  @UI.lineItem: [{ position: 573 }]
+  PackerID;
+
+  @EndUserText.label: 'Packing End Date'
+  @UI.lineItem: [{ position: 574 }]
+  PackingEndDate;
+
+  @EndUserText.label: 'Packing Time'
+  @UI.lineItem: [{ position: 575 }]
+  PackingTime;
+
+  @EndUserText.label: 'Pack Station'
+  @UI.lineItem: [{ position: 576 }]
+  PackStation;
+
+  @EndUserText.label: 'Packing End Time'
+  @UI.lineItem: [{ position: 577 }]
+  PackingEndTime;
+
+  @EndUserText.label: 'Packing Date'
+  @UI.lineItem: [{ position: 578 }]
+  PackingDate;
+
+  @EndUserText.label: 'Container ID'
+  @UI.lineItem: [{ position: 579 }]
+  ContainerID;
+
+
+  @UI.lineItem: [{ position: 580 }]
+  @EndUserText.label: 'Cust Inv Number'
+  CustInvNumber;
+
+  @UI.lineItem: [{ position: 590 }]
+  @EndUserText.label: 'Billing Date'
+  BillingDate;
+
+  @UI.lineItem: [{ position: 600 }]
+  @EndUserText.label: 'Inv Cancel Status'
+  InvCancelStatus;
+
+  @UI.lineItem: [{ position: 610 }]
+  @EndUserText.label: 'Cancelled Invoice Number'
+  CancelledInvoiceNumber;
+
+  @UI.lineItem: [{ position: 620 }]
+  @EndUserText.label: 'Acc.Release Status'
+  AccReleaseStatus;
+
+  @UI.lineItem: [{ position: 630 }]
+  @EndUserText.label: 'Fulfillmet ID'
+  FulfillmentID;
+
+  @UI.lineItem: [{ position: 640 }]
+  @EndUserText.label: 'FAREYE Status'
+  FareyeStatus;
+
+  // Continue this pattern for all remaining fields in your block...
+}

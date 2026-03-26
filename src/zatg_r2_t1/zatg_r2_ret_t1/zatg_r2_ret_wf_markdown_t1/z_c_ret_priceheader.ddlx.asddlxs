@@ -1,0 +1,72 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_RET_PRICEHEADER with
+{
+  @UI.facet: [
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Price Plan Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  },
+   {
+    id: '_association_consoli_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Consolidate Report',
+    position: 50,
+    targetElement: '_association_consoli_im'
+   },
+  {
+    id: '_association_brand_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Brand Report',
+    position: 20,
+    targetElement: '_association_brand_im'
+   },
+   {
+    id: '_association_season_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Season Report',
+    position: 30,
+    targetElement: '_association_season_im'
+   },
+   {
+    id: '_association_depth_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Depth Report',
+    position: 40,
+    targetElement: '_association_depth_im'
+   }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_RET_PRICEPLAN_VH', element: 'PricePlanId' }}]
+  @UI.lineItem: [{ criticality: 'PricePlanId' }]
+  PricePlanId;
+
+  //  @UI.lineItem: [{ position: 20 }]
+  //  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  //  @EndUserText.label: 'Price Planning Type'
+  //  PricePlanningType;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  PricePlanType;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  priceplantext;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 40 }]
+  validfrom;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 50 }]
+  validto;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 60 }]
+  createdby;
+
+}

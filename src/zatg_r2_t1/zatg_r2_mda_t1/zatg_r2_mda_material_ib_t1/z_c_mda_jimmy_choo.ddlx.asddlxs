@@ -1,0 +1,279 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Jimmy Choo Material Data',
+    typeNamePlural: 'Jimmy Choo Material Data'
+  }
+}
+annotate view Z_C_MDA_JIMMY_CHOO with
+{
+  @UI.facet: [
+  {
+    id: 'headerInfo1',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'General Information',
+    position: 10,
+    targetQualifier: 'genInfo'
+  },
+   {
+  id: 'SysInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'System Information',
+  position: 20,
+  targetQualifier: 'SysGroup'
+  }]
+
+  @UI: { lineItem: [{ position: 10 }],
+          identification: [{ position: 10 }],
+          selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'File Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_FILENMVH', element: 'FileName' }}]
+  @UI.lineItem: [{ criticality: 'FileName' }]
+  FileName;
+
+  @UI: { lineItem: [{ position: 20 }],
+         identification: [{ position: 20 }]}
+  @EndUserText.label: 'Line ID'
+  LineID;
+
+  @EndUserText.label: 'Barcode'
+  @UI.fieldGroup: [{ qualifier: 'genInfo', position: 10 }]
+  Barcode;
+
+  @UI: { lineItem: [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Department ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_DEPTIDVH', element: 'DepartmentID' }}]
+  @UI.lineItem: [{ criticality: 'CritiDepartmentID' }]
+  DepartmentID;
+
+  @UI: { lineItem: [{ position: 40 }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Class ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_CLSIDVH', element: 'ClassID' }}]
+  @UI.lineItem: [{ criticality: 'CritiClassID' }]
+  ClassID;
+
+  @UI: { lineItem: [{ position: 50 }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Subclass ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_SUBCLSIDVH', element: 'SubclassID' }}]
+  @UI.lineItem: [{ criticality: 'CritiSubclassID' }]
+  SubclassID;
+
+  @UI: { lineItem: [{ position: 60 }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 50 }] }
+  @EndUserText.label: 'VPN'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_VPNVH', element: 'VPN' }}]
+  @UI.lineItem: [{ criticality: 'CritiVPN' }]
+  VPN;
+
+  @UI: { lineItem: [{ position: 70 }],
+         identification: [{ position: 70 }],
+         selectionField: [{ position: 60 }] }
+  @EndUserText.label: 'Color Group'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_COLRGRPVH', element: 'ColorGroup' }}]
+  @UI.lineItem: [{ criticality: 'CritiColorGroup' }]
+  ColorGroup;
+
+  @UI: { lineItem: [{ position: 80 }],
+         identification: [{ position: 80 }],
+         selectionField: [{ position: 70 }] }
+  @EndUserText.label: 'Size Group'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_SIZEGRPVH', element: 'SizeGroup' }}]
+  @UI.lineItem: [{ criticality: 'CritiSizeGroup' }]
+  SizeGroup;
+
+  @UI: { lineItem: [{ position: 90 }],
+         identification: [{ position: 90 }],
+         selectionField: [{ position: 80 }] }
+  @EndUserText.label: 'Color ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_COLRIDVH', element: 'ColorID' }}]
+  @UI.lineItem: [{ criticality: 'CritiColorID' }]
+  ColorID;
+
+  @UI: { lineItem: [{ position: 100 }],
+         identification: [{ position: 100 }],
+         selectionField: [{ position: 90 }] }
+  @EndUserText.label: 'Size ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_SIZEIDVH', element: 'SizeID' }}]
+  @UI.lineItem: [{ criticality: 'CritiSizeID' }]
+  SizeID;
+
+  @UI: { lineItem: [{ position: 110 }],
+         identification: [{ position: 110 }],
+         selectionField: [{ position: 100 }] }
+  @EndUserText.label: 'Vendor Fabric'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_VENFABVH', element: 'VendorFabric' }}]
+  @UI.lineItem: [{ criticality: 'CritiVendorFabric' }]
+  VendorFabric;
+
+  @UI: { lineItem: [{ position: 120 }],
+         identification: [{ position: 120 }],
+         selectionField: [{ position: 110 }] }
+  @EndUserText.label: 'Vendor Color'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_VENCLRVH', element: 'VendorColor' }}]
+  @UI.lineItem: [{ criticality: 'CritiVendorColor' }]
+  VendorColor;
+
+  @UI: { lineItem: [{ position: 130 }],
+         identification: [{ position: 130 }],
+         selectionField: [{ position: 120 }] }
+  @EndUserText.label: 'Ticket Type ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_TIKIDVH', element: 'TicketTypeID' }}]
+  @UI.lineItem: [{ criticality: 'CritiTicketTypeID' }]
+  TicketTypeID;
+
+  @UI: { lineItem: [{ position: 140 }],
+         identification: [{ position: 140 }],
+         selectionField: [{ position: 130 }] }
+  @EndUserText.label: 'Location ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_LOCIDVH', element: 'LocationID' }}]
+  @UI.lineItem: [{ criticality: 'CritiLocationID' }]
+  LocationID;
+
+  @UI: { lineItem: [{ position: 150 }],
+         identification: [{ position: 150 }]}
+  @EndUserText.label: 'Jimmy Choo Collection'
+  JimmyChooCollection;
+
+  @UI: { lineItem: [{ position: 160 }],
+         identification: [{ position: 160 }]}
+  @EndUserText.label: 'Jimmy Choo Classification'
+  JimmyChooClassification;
+
+  @UI: { lineItem: [{ position: 170 }],
+         identification: [{ position: 170 }],
+         selectionField: [{ position: 140 }] }
+  @EndUserText.label: 'Style'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_STYLEVH', element: 'Style' }}]
+  @UI.lineItem: [{ criticality: 'CritiStyle' }]
+  Style;
+
+  @UI: { lineItem: [{ position: 180 }],
+         identification: [{ position: 180 }],
+         selectionField: [{ position: 150 }] }
+  @EndUserText.label: 'Material ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_MATIDVH', element: 'MaterialID' }}]
+  @UI.lineItem: [{ criticality: 'CritiMaterialID' }]
+  MaterialID;
+
+  @UI: { lineItem: [{ position: 190 }],
+         identification: [{ position: 190 }],
+         selectionField: [{ position: 160 }] }
+  @EndUserText.label: 'Category Type'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_CATTYPEVH', element: 'CategoryType' }}]
+  @UI.lineItem: [{ criticality: 'CritiCategoryType' }]
+  CategoryType;
+
+  @UI: { lineItem: [{ position: 200 }],
+         identification: [{ position: 200 }],
+         selectionField: [{ position: 170 }] }
+  @EndUserText.label: 'Size Country'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_JIMMY_SIZCOTRYVH', element: 'SizeCountry' }}]
+  @UI.lineItem: [{ criticality: 'CritiSizeCountry' }]
+  SizeCountry;
+
+  @UI: { lineItem: [{ position: 210 }],
+         identification: [{ position: 210 }]}
+  @EndUserText.label: 'Designer'
+  Designer;
+
+  @UI: { lineItem: [{ position: 220 }],
+         identification: [{ position: 220 }]}
+  @EndUserText.label: 'Heel Height'
+  HeelHeight;
+
+  @UI: { lineItem: [{ position: 230 }],
+         identification: [{ position: 230 }]}
+  @EndUserText.label: 'Heel Style'
+  HeelStyle;
+
+  @UI.hidden: true
+  Mandatory;
+
+  @UI.hidden: true
+  ChangeRequestNumber;
+
+  @UI.hidden: true
+  ChangeRequestStatus;
+
+  @UI.hidden: true
+  ProcessingType;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  LastChangedAt;
+
+  @UI.hidden: true
+  LocalLastChangedAt;
+
+  @UI.hidden: true
+  CritiDepartmentID;
+
+  @UI.hidden: true
+  CritiClassID;
+
+  @UI.hidden: true
+  CritiSubclassID;
+
+  @UI.hidden: true
+  CritiVPN;
+
+  @UI.hidden: true
+  CritiColorGroup;
+
+  @UI.hidden: true
+  CritiSizeGroup;
+
+  @UI.hidden: true
+  CritiColorID;
+
+  @UI.hidden: true
+  CritiSizeID;
+
+  @UI.hidden: true
+  CritiVendorFabric;
+
+  @UI.hidden: true
+  CritiVendorColor;
+
+  @UI.hidden: true
+  CritiTicketTypeID;
+
+  @UI.hidden: true
+  CritiLocationID;
+
+  @UI.hidden: true
+  CritiStyle;
+
+  @UI.hidden: true
+  CritiMaterialID;
+
+  @UI.hidden: true
+  CritiCategoryType;
+
+  @UI.hidden: true
+  CritiSizeCountry;
+
+  @UI.hidden: true
+  CreatedByName;
+
+  @UI.hidden: true
+  LastChangedByName;
+
+}

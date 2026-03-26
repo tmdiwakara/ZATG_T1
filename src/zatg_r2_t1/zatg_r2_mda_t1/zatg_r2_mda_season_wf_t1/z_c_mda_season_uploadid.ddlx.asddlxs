@@ -1,0 +1,26 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_MDA_SEASON_UPLOADID
+    with 
+{
+    @UI.facet: [ {
+    id: 'UploadID',
+    type: #COLLECTION,
+//    label: 'Season Stock Details',
+    position: 10
+  },
+   { id:'StockSummary',
+   purpose:         #STANDARD,
+   type:            #LINEITEM_REFERENCE,
+//   label:           'Stock Summary',
+   position:        20,
+   targetElement:   '_SeasonStockSummary'}
+   ]
+
+  @UI.lineItem: [ {
+    position: 10,
+    importance: #HIGH,
+    label: 'Upload ID'
+  } ]
+  UploadID;
+    
+}

@@ -1,0 +1,68 @@
+managed with additional save implementation in class ZCL_BP_CA_MAPPING unique;
+strict;
+with draft;
+
+define behavior for Z_I_CA_MAPPING_S alias MappingS
+draft table zca_mappingt_d_s
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master ( global )
+
+{
+  field ( readonly )
+  SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  event SyncChanges parameter Z_A_CA_MAPPINGINFO;
+  association _Mapping { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_CA_MAPPING alias
+mapping persistent table zca_mappingtab draft table zca_mappingtab_d etag master lastchangedat lock dependent by _mappings authorization dependent by _mappings { field ( mandatory : create ) boundaryapp , businessobject , propseqno ; field ( readonly )
+singletonid , createdby , createdat , lastchangedby , lastchangedat ; field ( readonly : update ) boundaryapp , businessobject , propseqno ; update ( features : global ) ; delete ( features : global ) ; factory action ( features : instance ) copymapping
+parameter zd_copyatgmappingtablev2p [1] ; mapping for zca_mappingtab
+  {
+              Boundaryapp               = BOUNDARYAPP;
+              Businessobject            = BUSINESSOBJECT;
+              PropSeqNo                 = prop_seq;
+              Boundaryappkey1           = BOUNDARYAPPKEY1;
+              Boundaryappvalue1         = BOUNDARYAPPVALUE1;
+              Sapkey1                   = SAPKEY1;
+              Sapvalue1                 = SAPVALUE1;
+              Boundaryappkey2           = BOUNDARYAPPKEY2;
+              Boundaryappvalue2         = BOUNDARYAPPVALUE2;
+              Sapkey2                   = SAPKEY2;
+              Sapvalue2                 = SAPVALUE2;
+              Boundaryappkey3           = BOUNDARYAPPKEY3;
+              Boundaryappvalue3         = BOUNDARYAPPVALUE3;
+              Sapkey3                   = SAPKEY3;
+              Sapvalue3                 = SAPVALUE3;
+              Boundaryappkey4           = BOUNDARYAPPKEY4;
+              Boundaryappvalue4         = BOUNDARYAPPVALUE4;
+              Sapkey4                   = SAPKEY4;
+              Sapvalue4                 = SAPVALUE4;
+              Boundaryappkey5           = BOUNDARYAPPKEY5;
+              Boundaryappvalue5         = BOUNDARYAPPVALUE5;
+              Sapkey5                   = SAPKEY5;
+              Sapvalue5                 = SAPVALUE5;
+              Createdby                 = CREATEDBY;
+              Createdat                 = CREATEDAT;
+              Lastchangedby             = LASTCHANGEDBY;
+              Lastchangedat             = LASTCHANGEDAT;
+  }
+
+association _MappingS { with draft; }
+
+validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

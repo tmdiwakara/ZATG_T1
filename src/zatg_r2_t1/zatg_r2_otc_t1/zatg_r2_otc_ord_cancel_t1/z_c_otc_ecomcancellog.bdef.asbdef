@@ -1,0 +1,9 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_ECOMCANCELLOG alias CancelLog
+{
+  use create;
+  use update;
+  use delete;
+}

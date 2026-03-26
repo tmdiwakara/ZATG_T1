@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Job Template for sending data to GAP",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_RET_SEND_GAP"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_CTRY",
+        "value": ""
+      }
+    ]
+  }
+}

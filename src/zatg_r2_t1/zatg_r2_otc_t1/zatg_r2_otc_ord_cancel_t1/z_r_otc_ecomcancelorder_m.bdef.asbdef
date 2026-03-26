@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_ecomcancelorder_m unique;
+strict;
+
+define behavior for Z_R_OTC_ECOMCANCELORDER_M alias ManualCancel
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SalesOrder, SalesOrderLineItem, OutboundDeliveryNumber;
+
+  create;
+  update;
+  delete;
+
+  action resumeManualCancel;
+}

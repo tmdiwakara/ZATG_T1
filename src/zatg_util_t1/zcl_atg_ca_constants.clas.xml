@@ -1,0 +1,63 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_ATG_CA_CONSTANTS</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>ATG: CA Constants Utility</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>5</UNICODE>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_EVENT_CHANGED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 7</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_EVENT_CREATED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 7</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_EVENT_GISTATUSCHANGED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_EVENT_PACKGSTATUSCHANGED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_EVENT_PKNGSTATUSCHANGED</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_OBJTYPE_BUS2032</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_OBJTYPE_LIKP</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field, length 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_OBJTYPE_ORDERCANCELLATION</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Char 32</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_TYPEID</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Type of Objects in Persistent Object References</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

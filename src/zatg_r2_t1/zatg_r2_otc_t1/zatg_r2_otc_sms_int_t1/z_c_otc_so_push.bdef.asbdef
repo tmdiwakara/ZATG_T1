@@ -1,0 +1,11 @@
+projection;
+strict ;
+
+define behavior for Z_C_OTC_SO_PUSH alias sopush
+{
+  use create;
+  use update;
+  use delete;
+
+  use action SendSOInfo;
+}

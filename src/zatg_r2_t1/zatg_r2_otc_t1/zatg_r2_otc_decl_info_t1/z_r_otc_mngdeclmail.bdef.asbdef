@@ -1,0 +1,34 @@
+managed implementation in class zcl_bp_otc_mngdeclmail unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_MNGDECLMAIL alias MaintDecEMail
+persistent table zotcdeclemail
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+ field ( readonly  ) CreatedBy, CreatedAt, LastChangedAt, LastChangedBy;
+
+
+ field ( readonly : update ) Carrier ,CaName,Email;
+
+  create;
+  update;
+  delete;
+
+// action CopyEmail parameter  Z_A_COPYMNGDECLMAIL result [1] $self;
+//static default factory action MyDefaultActionForCreate parameter Z_A_COPYMNGDECLMAIL [1];
+
+  mapping for zotcdeclemail
+    {
+      Carrier       = CARRIER;
+      CaName        = CA_NAME;
+      Email         = EMAIL;
+      CreatedBy     = CREATED_BY;
+      CreatedAt     = CREATED_AT;
+      LastChangedBy = LAST_CHANGED_BY;
+      LastChangedAt = LAST_CHANGED_AT;
+      Active        = ACTIVE;
+    }
+}

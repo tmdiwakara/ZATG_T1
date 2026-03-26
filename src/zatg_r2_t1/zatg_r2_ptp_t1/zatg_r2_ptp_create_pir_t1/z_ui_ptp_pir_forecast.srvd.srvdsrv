@@ -1,0 +1,4 @@
+@EndUserText.label: 'Forecast data from SAP CAR'
+define service Z_UI_PTP_PIR_FORECAST {
+  expose Z_C_PTP_PIR_FORECAST as PIRForecast;
+}

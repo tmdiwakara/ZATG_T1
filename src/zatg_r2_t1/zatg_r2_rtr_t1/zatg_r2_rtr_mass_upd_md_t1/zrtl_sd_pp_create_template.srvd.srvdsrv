@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defination for Create'
+define service ZRTL_SD_PP_CREATE_TEMPLATE {
+  expose ZRTL_I_PP_Create_Template as Create_Template;
+}

@@ -1,0 +1,23 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Template for PIR creation",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_PTP_PIR_CREATION_BG"
+  },
+  "parameters": {
+    "valueRangesParameters": [
+      {
+        "name": "P_MATNR",
+        "valueRanges": []
+      },
+      {
+        "name": "P_WERKS",
+        "valueRanges": []
+      }
+    ]
+  }
+}

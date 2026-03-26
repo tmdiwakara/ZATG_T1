@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_OTC_BILLING_DOC_PUSH alias billingdoc
+{
+  use create;
+  use update;
+  use delete;
+}

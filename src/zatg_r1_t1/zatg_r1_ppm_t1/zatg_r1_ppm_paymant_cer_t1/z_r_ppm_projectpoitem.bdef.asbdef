@@ -1,0 +1,41 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Root View for Project PO Item--------------------*
+*------------------------------------------------------------*
+*CDS Name :Z_R_PPM_ProjectPOItem ----------------------------*
+*CDS Description :Behv Root View for Project PO Item --------*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+managed implementation in class zcl_bp_r_ppm_projectpoitem unique;
+strict ( 2 );
+
+define behavior for Z_R_PPM_ProjectPOItem //alias <alias_name>
+//persistent table <???>
+lock master
+authorization master ( instance )
+with unmanaged save
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly )
+  Project, WbsElement, PO, POItem;
+  association _SubContractorPayCert { create; }
+}
+
+define behavior for Z_I_PPM_SubContractorPayCert //alias <alias_name>
+//persistent table zppm_pc
+lock dependent by _ProjectPOItem
+authorization dependent by _ProjectPOItem
+with unmanaged save
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly )
+  Project, WbsElement, PO, POItem, PCNumber;
+  association _ProjectPOItem;
+  action myaction;
+}

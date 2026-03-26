@@ -1,0 +1,18 @@
+@EndUserText.label: 'Service Def For Project Cost Report'
+define service Z_UI_PPM_ProjectCostRpt {
+  expose Z_C_PPM_ProjectCostRptHeader   as ProjectCostRept;
+  expose Z_C_PPM_ProjCostHeaderData     as ProjCostHeaderData;
+  expose Z_C_PPM_ProjCostHeaderItemData as ProjCostHeaderItemData;
+  expose Z_C_PPM_ProjCostValuationData  as ProjCostValuationData;
+  expose Z_C_PPM_ProjCostDetailData     as ProjectCostSummaryData;
+  expose Z_C_PPM_ProjCostItemData       as ProjectCostItemData;
+  expose Z_C_PPM_ProjectCostHeaderItem  as ProjectCostHeaderItem;
+  expose Z_C_PPM_ProjectCostValuation   as ProjectCostValuation;
+  expose Z_C_PPM_ProjectCostDetail      as ProjectCostDetail;
+  expose Z_C_PPM_ProjectCostItem        as ProjectCostItem;
+  expose Z_I_PPM_P_ACT_COST_PO          as ActualCostPO;
+  expose Z_I_PPM_P_ACT_COST             as ActualCost;
+  expose Z_I_PPM_P_ACT_COST_ITEM        as ActualCostItem;
+  expose Z_C_PPM_RPTCOSTDETAILDATA_P    as P_RptCostDetailData;
+  expose Z_C_PPM_RPTPROJECTCOSTDETAIL_P as P_RptProjectCostDetail;
+}

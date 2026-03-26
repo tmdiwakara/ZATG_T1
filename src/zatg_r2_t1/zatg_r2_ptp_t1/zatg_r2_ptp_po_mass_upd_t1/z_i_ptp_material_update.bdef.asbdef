@@ -1,0 +1,29 @@
+/*-----------------------------------------------------------------------*
+*                       Behavior Definition Change Tracking              *
+*------------------------------------------------------------------------*
+*Behavior Name : Z_I_PTP_MATERIAL_UPDATE --------------------------------*
+*Description : Material Update - Behavior Definition (8 actions) --------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251031     | DS4K905788        --*
+*Description : Defines 4 download + 4 upload actions for material update *
+*------------------------------------------------------------------------*/
+unmanaged implementation in class ZCL_BP_I_PTP_MATERIAL_UPDATE unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_MATERIAL_UPDATE alias MaterialUpdate
+lock master
+authorization master ( global )
+{
+  // Download actions (4) - No parameters, same result structure
+  action downloadglobal result [1] Z_A_PTP_MAT_DNLD_RSLT;
+  action downloadsitewise result [1] Z_A_PTP_MAT_DNLD_RSLT;
+  action downloadchar result [1] Z_A_PTP_MAT_DNLD_RSLT;
+  action downloadpos result [1] Z_A_PTP_MAT_DNLD_RSLT;
+
+  // Upload actions (4) - Same parameter, same result structure
+  action processglobal parameter Z_A_PTP_MAT_UPLOAD_PARAM result [0..*] Z_A_PTP_MAT_RESULT;
+  action processsitewise parameter Z_A_PTP_MAT_UPLOAD_PARAM result [0..*] Z_A_PTP_MAT_RESULT;
+  action processchar parameter Z_A_PTP_MAT_UPLOAD_PARAM result [0..*] Z_A_PTP_MAT_RESULT;
+  action processpos parameter Z_A_PTP_MAT_UPLOAD_PARAM result [0..*] Z_A_PTP_MAT_RESULT;
+}

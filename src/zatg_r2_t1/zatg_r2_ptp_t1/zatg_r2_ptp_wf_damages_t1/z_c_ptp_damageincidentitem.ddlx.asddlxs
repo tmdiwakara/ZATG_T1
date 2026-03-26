@@ -1,0 +1,186 @@
+@Metadata.layer: #CUSTOMER
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'ItemNo', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }],
+    requestAtLeast: [ 'AttachmentID', 'IncidentStatus', 'AttachmentMode' ]
+}]
+annotate entity Z_C_PTP_DAMAGEINCIDENTITEM with
+{
+  // Facet for Object Page
+  @UI.facet: [
+  {
+    id: 'headerInfo1',
+    purpose: #HEADER,
+    type: #FIELDGROUP_REFERENCE,
+    position: 10,
+    targetQualifier: 'headerInfo1'
+  },
+  {
+      id: 'ItemDetails',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Basic Information',
+      position: 10,
+      targetQualifier: 'ItemGroup'
+    },
+    {
+      id: 'AddInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Additional Information',
+      position: 20,
+      targetQualifier: 'AddInfo'
+    },
+    {
+      id: 'SysGroup',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Admin Information',
+      position: 100,
+      targetQualifier: 'SysGroup'
+    }
+  ]
+
+  // Line Items for List Report
+  @EndUserText.label: 'Incident ID'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 10 }]
+  IncidentID;
+
+  @UI.lineItem: [{ position: 10 }, { position: 10, type: #FOR_ACTION, label: 'Delete', dataAction: 'itemDelete' }]
+  @EndUserText.label: 'Item No'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 20 }]
+  ItemNo;
+
+  @UI.lineItem: [{ position: 20 }]
+  @EndUserText.label: 'Material'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_PRODUCTDMGVH', element: 'Product'}, additionalBinding: [
+    { element: 'Product_Text', localElement: 'MaterialDesc', usage: #RESULT },
+    { element: 'Brand', localElement: 'Brand', usage: #RESULT },
+    { element: 'BrandName', localElement: 'BrandName', usage: #RESULT }
+  ] }]
+  Material;
+
+  @UI.lineItem: [{ position: 30 }]
+  @EndUserText.label: 'Description'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 50 }]
+  MaterialDesc;
+
+  @UI.lineItem: [{ position: 40 }]
+  @EndUserText.label: 'Handling Unit'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 120 }]
+  HUId;
+
+  @UI.lineItem: [{ position: 50 }]
+  @EndUserText.label: 'Quantity'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 100 }]
+  QtyDamaged;
+
+  @UI.lineItem: [{ position: 300 }]
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 300 }]
+  IsDeleted;
+
+  @EndUserText.label: 'Brand'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 60 }]
+  Brand;
+
+  @UI.hidden: true
+  BrandName;
+
+  @EndUserText.label: 'Color'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 70 }]
+  Color;
+
+  @EndUserText.label: 'Size'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 80 }]
+  ProductSize;
+
+  @EndUserText.label: 'UoM'
+  @UI.hidden: true
+  UoM;
+
+  @EndUserText.label: 'Batch'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 110 }]
+  Batch;
+
+  @EndUserText.label: 'External HU'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 130 }]
+  VendorMatNo;
+
+  @EndUserText.label: 'Damage Code'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 140 }]
+  DamageCode;
+
+  @EndUserText.label: 'Nature of Damage'
+  @UI.fieldGroup: [{ qualifier: 'ItemGroup', position: 150 }]
+  DamageDesc;
+
+  @EndUserText.label: 'Attachment Ref'
+  @UI.hidden: true
+  AttachmentID;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 10 }]
+  PurchaseOrder;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 20 }]
+  PurchaseOrderItem;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 30 }]
+  SalesOrder;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 40 }]
+  SalesOrderItem;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 50 }]
+  DeliveryDocument;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 60 }]
+  DeliveryDocumentItem;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 70 }]
+  @EndUserText.label: 'Material Document'
+  MaterialDocument;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 80 }]
+  MaterialDocumentYear;
+
+  @UI.fieldGroup: [{ qualifier: 'AddInfo', position: 90 }]
+  @EndUserText.label: 'Material Document Item'
+  MaterialDocumentItem;
+
+  @UI.hidden: true
+  IncidentStatus;
+
+  @UI.hidden: true
+  AttachmentMode;
+
+  @UI.lineItem: [{ position: 200 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Createdby;
+
+  @UI.lineItem: [{ position: 210 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Createdat;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Lastchangedby;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Lastchangedat;
+
+  @UI.hidden: true
+  CreatedbyName;
+
+  @UI.hidden: true
+  LastchangedbyName;
+}

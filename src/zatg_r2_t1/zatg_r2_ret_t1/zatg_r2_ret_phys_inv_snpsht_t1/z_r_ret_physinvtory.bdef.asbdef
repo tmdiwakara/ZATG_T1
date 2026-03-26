@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_ret_physinvtory unique;
+strict;
+
+define behavior for Z_R_RET_PHYSINVTORY alias InvSnapshot
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) PhysicalInventoryDocument, FiscalYear;
+
+  create;
+  update;
+  delete;
+
+  static action CreateSnapshot external 'CreateSnapshot' deep parameter Z_A_RET_PHYSINVTORY;
+}

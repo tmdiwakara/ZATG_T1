@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_crmemorequeststatus unique;
+strict;
+
+define behavior for Z_R_OTC_CRMEMOREQUESTSTATUS alias CrMemoRequestStatus
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SDDocument, SDDocumentItem;
+
+  create;
+  update;
+  delete;
+
+  event CrMemoRequestStatusChanged parameter Z_A_OTC_ECOMORDERSTATUS;
+}

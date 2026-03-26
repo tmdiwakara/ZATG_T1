@@ -1,0 +1,11 @@
+projection;
+strict;
+
+define behavior for Z_C_REFX_Occupancy_History alias OccupancyHistory
+{
+  use create;
+  use update;
+  use delete;
+
+  use action createOccupancyHistory;
+}

@@ -1,0 +1,7 @@
+@EndUserText.label: 'Return Log'
+define service Z_UI_OTC_RETORD_ERRLOG {
+  expose Z_C_OTC_MASSRETUPLOAD      as ErrorLog;
+  expose Z_I_OTC_RETORD_EXCEL       as ReturnOrderUpload;
+  expose Z_I_OTC_ERRORLOG           as ErrorLogExcel;
+  expose Z_I_OTC_MASSRETUPLOADFILES as MassUploadFiles;
+}

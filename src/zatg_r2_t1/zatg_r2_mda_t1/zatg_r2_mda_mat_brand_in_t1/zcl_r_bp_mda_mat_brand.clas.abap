@@ -1,0 +1,5 @@
+CLASS zcl_r_bp_mda_mat_brand DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_mat_brand.
+ENDCLASS.
+
+CLASS zcl_r_bp_mda_mat_brand IMPLEMENTATION.
+ENDCLASS.

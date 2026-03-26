@@ -1,0 +1,94 @@
+@Metadata.layer: #CUSTOMER
+@UI:{
+    headerInfo:{
+        typeName: 'Approval Matrix',
+        typeNamePlural: 'Approval Matrix',
+        title:{
+            type: #STANDARD,
+            value: 'ContractType'
+        },
+        description:{
+            value: 'Function'
+        }
+    }
+}
+
+annotate entity Z_C_REFX_LEASECONTAPPRMATRX with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Company Code'
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_CompanyCode', element: 'CompanyCode'}, useForValidation: true }]
+  CompanyCode;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @EndUserText.label: 'Contract Type'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_REFX_LEASECONTTYPEVH', element: 'REContractType' }, useForValidation: true }]
+  ContractType;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @EndUserText.label: 'Function'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_LEASECONTFUNCVH', element: 'Function' }, useForValidation: true }]
+  Function;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @EndUserText.label: 'Approval Level'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_LEASECONTLEVELVH', element: 'Levels' }, useForValidation: true }]
+  ApprovalLevel;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  @EndUserText.label: 'Approver'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_USERVH', element: 'UserID' }, useForValidation: true }]
+  @Consumption.semanticObject: 'BusinessUser'
+  Approver;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60 }]
+  @EndUserText.label: 'Position'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_LEASECONTPOSITIONVH', element: 'Postion' }, useForValidation: true }]
+  Postion;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+}

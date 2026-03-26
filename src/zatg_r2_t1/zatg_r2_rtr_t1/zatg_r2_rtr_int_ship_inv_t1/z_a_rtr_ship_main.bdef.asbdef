@@ -1,0 +1,14 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_RTR_SHIP_MAIN   //alias <alias_name>
+{
+association  ItemDetail;
+}
+
+define behavior for Z_A_RTR_SHIP_ITEM_DETAIL //alias <alias_name>
+{
+ association  _Main ;
+
+}

@@ -1,0 +1,29 @@
+unmanaged implementation in class zcl_bp_r_mda_brandcode unique ;
+strict ( 2 );
+
+define behavior for Z_R_MDA_BrandCode  //alias <alias_name>
+//with unmanaged save
+lock master
+authorization master( global )
+late numbering
+{
+ field(readonly:update)
+ BrandCode,
+ BrandDesc,
+ ChangeType;
+
+
+ field(readonly)
+  Status,
+  StatusId ;
+
+// field(mandatory : create)
+// BrandDesc,
+// ChangeType;
+
+  create;
+  //update;
+  //delete;
+
+//determination setStatus on save { create; field StatusInd;}
+}

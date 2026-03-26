@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_OTC_RETURNPICKUP_S alias ReturnPickupAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _ReturnPickup { create; with draft; }
+}
+
+define behavior for Z_C_OTC_RETURNPICKUP alias ReturnPickup
+
+{
+  use update;
+  use delete;
+
+  use action CopyReturnPickup;
+
+  use association _ReturnPickupAll { with draft; }
+}

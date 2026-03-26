@@ -1,0 +1,51 @@
+managed implementation in class Zcl_BP_r_REFX_BANKDETAIL unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z_R_REFX_BANKDETAIL alias BuildingBankDetails
+persistent table zrefx_bankdetail
+draft table zrefx_bankdetaid
+etag master LastChangedAt
+lock master total etag LocalLastChangedAt
+authorization master ( global )
+
+{
+  field ( mandatory : create )
+  CompanyCode;
+
+  field ( readonly )
+  CreatedDate,
+  CreatedBy,
+  LocalLastChangedAt,
+  LastChangedAt,
+  LastChangedBy;
+
+  field ( readonly : update )
+  BuildingNo,
+  CompanyCode;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for zrefx_bankdetail
+    {
+      CompanyCode        = company_code;
+      BuildingNo         = building_no;
+      IbanNo             = iban_no;
+      ArabicAddr         = arabic_addr;
+      EnglishAddr        = english_addr;
+      CreatedBy          = created_by;
+      CreatedDate        = created_date;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

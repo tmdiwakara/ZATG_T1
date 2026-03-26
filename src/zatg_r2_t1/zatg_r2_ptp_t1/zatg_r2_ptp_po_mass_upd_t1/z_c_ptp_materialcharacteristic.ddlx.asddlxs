@@ -1,0 +1,41 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_C_PTP_MATERIALCHARACTERISTIC.ddlx  -----------------------*
+*CDS Description : Material Characteristic UI Annotations ---------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251116     | DS4K905788        --*
+*Description : UI annotations for Material Characteristics view ---------*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material Characteristic',
+    typeNamePlural: 'Material Characteristics',
+    title: { type: #STANDARD, value: 'CharacteristicInternalID' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'CharacteristicInternalID', direction: #ASC }],
+    visualizations: [{type: #AS_LINEITEM}]
+  }]
+}
+
+annotate view Z_C_PTP_MaterialCharacteristic with
+{
+  @EndUserText.label: 'Characteristic'
+  @UI.selectionField: [{ position: 10 }]
+  CharacteristicInternalID;
+  @EndUserText.label: 'Language'
+  @UI.lineItem: [{ position: 20 }]
+  Language;
+
+  @EndUserText.label: 'WRF CHAR Value'
+  @UI.lineItem: [{ position: 30 }]
+  RetailCharacteristicValue;
+
+  @EndUserText.label: 'WRF CHAR Value Description'
+  @UI.lineItem: [{ position: 40 }]
+  RetailCharacteristicValueDesc;
+
+}

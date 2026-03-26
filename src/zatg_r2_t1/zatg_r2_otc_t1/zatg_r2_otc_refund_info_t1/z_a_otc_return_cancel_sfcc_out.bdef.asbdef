@@ -1,0 +1,23 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_OTC_RETURN_CANCEL_SFCC_OUT with control //alias <alias_name>
+{
+association ProductItems;
+association ShippingItems;
+}
+
+
+
+define behavior for z_a_otc_product_item  with control//alias <alias_name>
+{
+ association  _SFCCOut;
+
+}
+
+define behavior for z_a_otc_shipping_item  with control//alias <alias_name>
+{
+ association  _SFCCOut;
+
+}

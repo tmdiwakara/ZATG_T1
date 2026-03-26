@@ -1,0 +1,5 @@
+CLASS zbp_r_ret_priceheader DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_ret_priceheader.
+ENDCLASS.
+
+CLASS zbp_r_ret_priceheader IMPLEMENTATION.
+ENDCLASS.

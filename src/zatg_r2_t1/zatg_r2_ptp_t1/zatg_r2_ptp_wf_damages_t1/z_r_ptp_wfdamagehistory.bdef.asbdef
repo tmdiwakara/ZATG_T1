@@ -1,0 +1,38 @@
+managed implementation in class zcl_bp_ptp_wfdamagehistory unique;
+strict;
+
+define behavior for Z_R_PTP_WFDAMAGEHISTORY alias History
+persistent table zptp_wf_dmg_hist
+lock master
+authorization master ( instance )
+late numbering
+{
+  field ( readonly : update ) IncidentID, WorkflowStepNumber;
+
+  create;
+  //update;
+  delete;
+
+  mapping for zptp_wf_dmg_hist
+    {
+      IncidentID          = incident_id;
+      WorkflowStepNumber  = item_no;
+      IncidentTitle       = inc_title;
+      Resolution          = resolution;
+      RespTeam            = respteam;
+      RespPerson          = respperson;
+      ActionBy            = action_by;
+      ActionDate          = action_date;
+      ActionTime          = action_time;
+      ActionType          = action_type;
+      IncidentDetails     = inc_details;
+      FromRole            = from_role;
+      ToRole              = to_role;
+      DecisionNote        = decision_note;
+      DelegatedTo         = delegated_to;
+      Createdby           = createdby;
+      Createdat           = createdat;
+      Lastchangedby       = lastchangedby;
+      Lastchangedat       = lastchangedat;
+    }
+}

@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_MDA_HTSCODES alias HtsCodes
+{
+//  use create;
+//  use update;
+//  use delete;
+use action SyncInfoAction;
+}

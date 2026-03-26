@@ -1,0 +1,9 @@
+projection;
+strict ( 1 );
+
+define behavior for Z_C_OTC_THRSHLD_QTY alias qty_update
+{
+  use create;
+  use update;
+  use action LoadExcelContent;
+}

@@ -1,0 +1,107 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'ApprovalMatrix',
+    typeNamePlural: 'Approval Matrixs',
+    title: {
+      type: #STANDARD,
+      label: 'Approval Matrix',
+      value: 'Bukrs'
+    },
+    description:{ value: 'ContractType' }
+  }
+}
+annotate view Z_C_REFX_APPROVALMATRIX_FAPP with
+{
+  @UI.facet: [ {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },
+  {
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.lineItem: [ {
+    position: 1
+  }   ]
+  @EndUserText.label: 'Company Code'
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_CompanyCode', element: 'CompanyCode'}, useForValidation: true }]
+  @UI.selectionField: [{ position: 10 }]
+  Bukrs;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @UI.lineItem: [ {
+    position: 2
+  } ]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_REFX_RECONTRACTVH', element: 'REContractType'}, useForValidation: true }]
+  @UI.selectionField: [{ position: 20 }]
+  ContractType;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @UI.lineItem: [ {
+    position: 3
+  } ]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_REFX_RECONDITIONTYPEVH', element: 'REConditionType'}, useForValidation: true }]
+  @UI.selectionField: [{ position: 30 }]
+  Condtype;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @UI.lineItem: [ {
+    position: 4
+  } ]
+  ApprLevel;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  @UI.lineItem: [ {
+    position: 5
+  } ]
+  @EndUserText.label: 'Minimum Limt'
+  LimitMin;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60 }]
+  @UI.lineItem: [ {
+    position: 6
+  } ]
+  @EndUserText.label: 'Maximum Limit'
+  LimitMax;
+
+  @Consumption.valueHelpDefinition: [ {
+    entity: {
+      name: 'I_Currency',
+      element: 'Currency'
+    }
+  } ]
+  Localcurr;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 70 }]
+  @UI.lineItem: [ {
+    position: 7
+  } ]
+  @EndUserText.label: 'Approver'
+  User1;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+}

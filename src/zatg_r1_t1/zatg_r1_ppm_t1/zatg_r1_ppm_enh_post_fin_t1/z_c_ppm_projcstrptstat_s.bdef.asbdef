@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_PPM_PROJCSTRPTSTAT_S alias PROJCSTRPTSTATALL
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _PROJCSTRPTSTAT { create; with draft; }
+}
+
+define behavior for Z_C_PPM_PROJCSTRPTSTAT alias PROJCSTRPTSTAT
+
+{
+  use update;
+  use delete;
+
+  use action CopyPROJCSTRPTSTAT;
+
+  use association _PROJCSTRPTSTATALL { with draft; }
+}

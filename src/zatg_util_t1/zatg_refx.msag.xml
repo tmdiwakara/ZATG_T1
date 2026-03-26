@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZATG_REFX</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ATG Message Class for REFX</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>000</MSGNR>
+     <TEXT>Offer Creation - Success</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Offer Creation - Fail</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Offer Update - Success</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Offer Update - Fail</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Commit failed:</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Contract Creation - Success</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Contract Creation - Fail</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Contract Update - Success</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Contract Update - Fail</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_REFX</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>- contract version not updated</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,85 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'ReturnPickup', 
+    typeNamePlural: 'ReturnPickups', 
+    title: {
+      type: #STANDARD, 
+      label: 'Return Pickup', 
+      value: 'Deliverytype'
+    }
+  }
+}
+annotate view Z_C_OTC_RETURNPICKUP with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyReturnPickup', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_OTC_RETURNPICKUP', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Return Pickup', 
+    position: 1 
+  } ]
+  Deliverytype;
+  
+  @UI.identification: [ {
+    position: 2 , 
+    label: 'Merchantcode'
+  } ]
+  @UI.lineItem: [ {
+    position: 2 , 
+    label: 'Merchantcode'
+  } ]
+  Merchantcode;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'Cbjnumber'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'Cbjnumber'
+  } ]
+  Cbjnumber;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'Pickupindicator'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'Pickupindicator'
+  } ]
+  Pickupindicator;
+  
+  @UI.identification: [ {
+    position: 5 , 
+    label: 'Senttofe'
+  } ]
+  @UI.lineItem: [ {
+    position: 5 , 
+    label: 'Senttofe'
+  } ]
+  Senttofe;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  CreatedAt;
+}

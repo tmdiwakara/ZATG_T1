@@ -1,0 +1,5 @@
+CLASS zcl_bp_ca_mapping_s DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_c_ca_mapping_s.
+ENDCLASS.
+
+CLASS zcl_bp_ca_mapping_s IMPLEMENTATION.
+ENDCLASS.

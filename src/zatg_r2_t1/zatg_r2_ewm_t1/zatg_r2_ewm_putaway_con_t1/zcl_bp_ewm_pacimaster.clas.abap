@@ -1,0 +1,7 @@
+CLASS zcl_bp_ewm_pacimaster DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_ewm_pacimaster.
+  PUBLIC SECTION.
+    CONSTANTS gc_e0021_wricef TYPE zwricef_name VALUE 'EWM-E0021'.
+ENDCLASS.
+
+CLASS zcl_bp_ewm_pacimaster IMPLEMENTATION.
+ENDCLASS.

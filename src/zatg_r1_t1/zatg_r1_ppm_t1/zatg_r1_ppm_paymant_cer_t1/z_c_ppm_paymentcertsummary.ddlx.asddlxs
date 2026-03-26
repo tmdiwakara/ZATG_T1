@@ -1,0 +1,88 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_PAYMENTCERTSUMMARY
+    with 
+{
+    @UI.lineItem: [ {
+    position: 1 , 
+    importance: #MEDIUM, 
+    label: 'PAYMENT NO'
+    } ]
+    PCNumber;
+    @UI.hidden: true
+    Project;
+    @UI.hidden: true
+    WBSElement;
+    @UI.hidden: true
+    PurchaseOrder;
+    @UI.hidden: true
+    PurchaseOrderItem;
+    @UI.lineItem: [ {
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: 'DESCRIPTION'
+    } ]
+    PCText;
+    @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: 'ADVANCE PAYMENTS'
+    } ]
+    PCAdvPym;
+    @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: 'WORK COMPLETED FOR THE MONTH'
+    } ]
+    PCWipAm;
+    @UI.lineItem: [ {
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: 'MATERIALS ON SITE'
+    } ]
+    PCMatOns;
+    @UI.lineItem: [ {
+    position: 50 , 
+    importance: #MEDIUM, 
+    label: 'LESS ADVANCE PAYMENT'
+    } ]
+    PCAdvPymRec;
+    @UI.lineItem: [ {
+    position: 60 , 
+    importance: #MEDIUM, 
+    label: 'LESS CONTRA ACCOUNTS'
+    } ]
+    PCContDed;
+    @UI.lineItem: [ {
+    position: 70 , 
+    importance: #MEDIUM, 
+    label: 'LESS RETENTION HELD (10%)'
+    } ]
+    PCLessRet;
+    @UI.lineItem: [ {
+    position: 80 , 
+    importance: #MEDIUM, 
+    label: 'ADD BACK RETENTION PAID'
+    } ]
+    PCRevRet;
+    @UI.lineItem: [ {
+    position: 90 , 
+    importance: #MEDIUM, 
+    label: 'NET AMOUNT DUE'
+    } ]
+    PCNetCer;
+    @UI.lineItem: [ {
+    position: 100 , 
+    importance: #MEDIUM, 
+    label: 'ADD VAT 5%'
+    } ]
+    PCTax;
+    @UI.lineItem: [ {
+    position: 110 , 
+    importance: #MEDIUM, 
+    label: 'GROSS AMOUNT PAYABLE'
+    } ]
+    PCTotPay;
+    @UI.hidden: true
+    DocumentCurrency;
+    
+}

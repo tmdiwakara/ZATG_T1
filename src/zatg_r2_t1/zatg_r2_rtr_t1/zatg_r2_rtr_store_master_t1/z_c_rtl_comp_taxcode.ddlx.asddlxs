@@ -1,0 +1,66 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Company Tax Codes', 
+    typeNamePlural: 'Company Tax Codes'
+  }
+}
+annotate entity Z_C_RTL_COMP_TAXCODE
+    with 
+{
+
+   @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #LINEITEM_REFERENCE, 
+    label: 'Company Tax Codes', 
+    position: 10 
+  } ]
+ 
+  @UI.selectionField: [{ element: 'ValuationArea',position:  10 }] 
+  @UI.lineItem: [ {
+    cssDefault.width: '25%',
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: 'Valuation Area'
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'Valuation Area'
+  } ]
+  
+  ValuationArea;
+  @UI.lineItem: [ {
+  cssDefault.width: '25%',
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: 'Company Code'
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'Company Code'
+  } ]
+  CompanyCode;
+    @UI.lineItem: [ {
+    cssDefault.width: '25%',
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: 'VAT Registration'
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'VAT Registration'
+  } ]
+  VATRegistration;
+    @UI.lineItem: [ {
+    cssDefault.width: '25%',
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: 'Description'
+  } ]
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Description'
+  } ]
+  Description;
+    
+}

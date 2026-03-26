@@ -1,0 +1,13 @@
+unmanaged implementation in class zbp_rtl_ir_pp_mass_exl unique;
+strict ( 2 );
+
+define behavior for ZRTL_IR_PP_MASS_EXL //alias <alias_name>
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+}

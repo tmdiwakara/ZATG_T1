@@ -1,0 +1,6 @@
+@EndUserText.label: 'Tax Invoice Print'
+define service Z_UI_OTC_TAXINVOICEPRINT {
+  expose Z_C_OTC_TAXINVOICEPRINT    as InvoicePrint;
+  expose Z_I_OTC_TAXINV_BANK        as InvoiceBanks;
+  expose Z_I_OTC_INVOICEPRINT_INVVH as InvoiceVH;
+}

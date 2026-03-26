@@ -1,0 +1,4 @@
+@EndUserText.label: 'Serv Def Stock Details'
+define service Z_UI_PTP_INVTRY_STK_DETAILS {
+  expose Z_C_PTP_INVTRY_STK_DETAILS as InventoryStocks;
+}

@@ -1,0 +1,21 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Consumption view for Payment Cert Type-----------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_PPM_PCTYPE --------------------------------*
+*CDS Description :Behv Consumption view for Payment Cert Type*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PPM_PCTYPE alias PcType
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+}

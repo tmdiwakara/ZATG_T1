@@ -1,0 +1,35 @@
+/*-----------------------------------------------------------*
+*Behavior Definitions----------------------------------------*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Zuber Khan (TM6533) 20250408--------DS4K901387--------------*
+*Description : Initial Development --------------------------*
+*------------------------------------------------------------*/
+
+managed implementation in class zcl_r_bp_rtr_cust_correspond unique;
+strict ( 2 );
+//strict ;
+
+define behavior for Z_R_RTR_CUST_CORRESPONDENCE
+with unmanaged save
+lock master
+authorization master ( global )
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly )
+  CompanyCode,
+  AccountNumber,
+  AccountType,
+  Correspondence,
+  DocumentNumber,
+  DocumentItem,     //Added for IST3 Defect#3-12744 on 10/03/2025 by Zuber Khan
+  FiscalYear;
+
+  static action PrintCustCorPdf deep parameter z_a_rtr_cust_cor_formin result [1] z_a_rtr_cust_cor_formout;
+  action APPL_LOG_READ_DB deep parameter z_a_rtr_cust_cor_formin result [1..*] Z_A_RTR_LOG_MESSAGES;
+
+  action Display_Log result [0..*] Z_A_RTR_LOG_MESSAGES;
+}

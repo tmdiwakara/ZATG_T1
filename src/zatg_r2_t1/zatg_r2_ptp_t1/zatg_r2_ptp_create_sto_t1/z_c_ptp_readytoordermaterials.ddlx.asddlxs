@@ -1,0 +1,116 @@
+@Metadata.layer: #CUSTOMER
+annotate view Z_C_PTP_READYTOORDERMATERIALS with
+{
+
+  /* ---- Selection Fields (appear on filter bar) ---- */
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Material'
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  VariantMaterial;
+
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Brand'
+  @UI.lineItem: [{ position: 30 }]
+  Brand;
+
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Supplier Plant'
+  @UI.lineItem: [{ position: 110 }]
+  SupplierPlant;
+
+  @UI.selectionField: [{ position: 40 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Storage Location'
+  @UI.lineItem: [{ position: 120 }]
+  StorageLocation;
+
+  @UI.selectionField: [{ position: 50 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Size'
+  @UI.lineItem: [{ position: 50 }]
+  ColorSize;
+
+  @UI.selectionField: [{ position: 60 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Material Hierarchy-Category'
+  @UI.lineItem: [{ position: 60 }]
+  MaterialHierarchyCategory;
+
+  /* ---- Adapt Filter Only (no @UI.selectionField) ---- */
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Material Description'
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  MaterialDescription;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Color'
+  @UI.lineItem: [{ position: 40 }]
+  Colour;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Season'
+  @UI.lineItem: [{ position: 70 }]
+  Season;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Gender'
+  @UI.lineItem: [{ position: 80 }]
+  Gender;
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Product Img Name'
+  @UI.lineItem: [{ position: 81 }]
+  ProductImgName;
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Available Stock'
+  @UI.lineItem: [{ position: 82 }]
+  AvailableStock;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Class'
+  @UI.lineItem: [{ position: 90 }]
+  Class;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Country of Origin'
+  @UI.lineItem: [{ position: 100 }]
+  COO;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Receiving Plant'
+  @UI.lineItem: [{ position: 130 }]
+  ReceivingPlant;
+
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Generic Material'
+  @UI.lineItem: [{ position: 140 }]
+  GenericMaterial;
+
+  /* Only line item (not a filter) */
+  @EndUserText.label: 'Purchasing Group'
+  @UI.lineItem: [{ position: 150 }]
+  PurchasingGroup;
+  
+  @EndUserText.label: 'Purchasing Organization'
+  @UI.lineItem: [{ position: 160 }]
+  PurchasingOrganization;
+
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Company Code'
+  @UI.lineItem: [{ position: 170 }]
+  CompanyCode;
+  
+  @Consumption.filter: { selectionType: #RANGE }
+  @EndUserText.label: 'Consignment Vendor'
+  //@UI.lineItem: [{ position: 180 }]
+  ConsignmentVendor;
+  
+ 
+  @UI.hidden: true
+  SupplierCompanyCode;
+ 
+
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain RTR Inter Company Tax Codes",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_RTR_IC_TAX_O4",
+    "serviceName": "Z_UI_RTR_IC_TAX_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "RtrInterCompanyTAll",
+    "name": "RTR Inter Company Tax Codes",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "RtrInterCompanyTAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "RtrInterCompanyTaxC",
+        "tableType": "gridTable",
+        "creationModeName": "creationRow",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

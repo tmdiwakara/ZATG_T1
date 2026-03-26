@@ -1,0 +1,77 @@
+managed implementation in class zbp_r_mda_jimmy_cpi unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_JIMMY_CPI //alias <alias_name>
+persistent table ztmda_jimmy_choo
+with additional save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  field ( readonly : update )
+  FileName,
+  LineID,
+  DepartmentID,
+  ClassID,
+  SubclassID,
+  VPN,
+  ColorGroup,
+  SizeGroup,
+  ColorID,
+  SizeID,
+  VendorFabric,
+  VendorColor,
+  TicketTypeID,
+  LocationID,
+  Style,
+  MaterialID,
+  CategoryType,
+  SizeCountry;
+
+  create;
+  update;
+  delete;
+
+  mapping for ztmda_jimmy_choo
+    {
+      FileName                = zfile_id;
+      LineID                  = zline_id;
+      DepartmentID            = zdept_id;
+      ClassID                 = zclass_id;
+      SubclassID              = zsubclass_id;
+      VPN                     = zativpn;
+      ColorGroup              = zcolor_group;
+      SizeGroup               = zsize_group;
+      ColorID                 = zcolor;
+      SizeID                  = zsize;
+      VendorFabric            = zven_fabric;
+      VendorColor             = zven_color;
+      ItemDescription         = zitem_description;
+      SeasonCode              = zfsh_season;
+      PhaseID                 = zfsh_collection;
+      TicketTypeID            = zticket_type;
+      LocationID              = zlocation;
+
+      ColorCharacteristic = zolor_characteristic;
+      SizeCharacteristic = zsize_characteristic;
+
+
+      SupplierId              = zsupplier_id;
+      CostPrice               = zcost_price;
+      CurrencyKey             = zwaers;
+      Brand                   = zbrand;
+      JimmyChooCollection     = zjc_collection;
+      JimmyChooClassification = zjc_classification;
+      Style                   = zstyle;
+      MaterialID              = zmat_id;
+      CategoryType            = zcat_type;
+      SizeCountry             = zcountry_size;
+      Designer                = zdesigner;
+      HeelHeight              = zhealh;
+      HeelStyle               = zheals;
+
+      Barcode                 = zbarcode;
+      CountryOfOrigin         = zcountry_origin;
+    }
+}

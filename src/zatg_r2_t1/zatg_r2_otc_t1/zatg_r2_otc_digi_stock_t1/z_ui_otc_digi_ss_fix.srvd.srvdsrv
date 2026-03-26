@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service def. for digital stock fix %'
+define service Z_UI_OTC_DIGI_SS_FIX {
+  expose Z_C_OTC_DIGI_SS_FIX as FixedValue;
+}

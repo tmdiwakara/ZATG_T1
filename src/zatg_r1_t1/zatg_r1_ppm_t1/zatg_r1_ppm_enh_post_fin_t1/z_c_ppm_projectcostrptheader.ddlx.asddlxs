@@ -1,0 +1,193 @@
+@Metadata.layer: #CORE
+@UI.headerInfo: {
+  typeName: 'Project Cost Report',
+  typeNamePlural: 'Project Cost Reports',
+  title: { type: #STANDARD, value: 'ProjectExternalID' },
+  description: { type: #STANDARD, value: 'ReportingMonth' }
+}
+annotate entity Z_C_PPM_ProjectCostRptHeader with
+
+{
+
+  @UI.facet: [
+    { id: 'GeneralInfo', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'General Information', position: 10 }
+  ]
+  @EndUserText.label: 'Project'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10 }]
+  @Consumption.filter.mandatory: true
+  @Consumption.valueHelpDefinition:
+  [{ useForValidation: true, label: '', entity: {   name: 'Z_I_ProjectStdVH' ,  element: 'ProjectExternalID'  }
+  }]
+  ProjectExternalID;
+
+  @EndUserText.label: 'Report Status'
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, criticality: 'ReportStatusCriticality' }]
+  @UI.identification: [{ position: 20 }]
+  @UI.textArrangement: #TEXT_ONLY
+  @Consumption.valueHelpDefinition:
+  [{ useForValidation: true, label: 'Report Status', entity: {   name: 'Z_I_PPM_ValuRptStatusVH' ,  element: 'Status'  }
+  }]
+  ReportStatus;
+
+  @EndUserText.label: 'Reporting Month'
+  @Consumption.filter.mandatory: true
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 110 }]
+  ReportingMonth;
+
+  @EndUserText.label: 'Main Contract No'
+  
+  @UI.identification: [{ position: 30, hidden: false }]
+  MainContractNo;
+
+  @EndUserText.label: 'Project Status'
+  
+  @UI.identification: [{ position: 40, hidden: false }]
+  ProjectStatus;
+
+  @EndUserText.label: 'Project Status'
+  
+  @UI.identification: [{ position: 50, hidden: false }]
+  ProjectStatusDescr;
+
+  @EndUserText.label: 'Project Number'
+  
+  @UI.identification: [{ position: 60, hidden: false }]
+  ProjectNumber;
+
+  @EndUserText.label: 'Project Manager'
+  
+  @UI.identification: [{ position: 70, hidden: false }]
+  ProjectManager;
+
+  @EndUserText.label: 'Project Manager'
+  
+  @UI.identification: [{ position: 80, hidden: false }]
+  ProjectManagerDescr;
+
+  @EndUserText.label: 'Contract Commencement'
+  
+  @UI.identification: [{ position: 90, hidden: false }]
+  CustomerPurchaseOrderDate;
+
+  @EndUserText.label: 'Revised Completion Date'
+  
+  @UI.identification: [{ position: 100, hidden: false }]
+  RevisedCompletionDate;
+
+  @EndUserText.label: 'Main Contract Tender Value'
+  
+  @UI.identification: [{ position: 120, hidden: false }]
+  MainContractTenderValue;
+
+  @EndUserText.label: 'Turnkey Tender Value'
+  
+  @UI.identification: [{ position: 130, hidden: false }]
+  TurnkeyTenderValue;
+
+  @EndUserText.label: 'JoineryTenderValue'
+  
+  @UI.identification: [{ position: 140, hidden: false }]
+  JoineryTenderValue;
+
+  @EndUserText.label: 'Tender margin (on revenue)'
+  
+  @UI.identification: [{ position: 150, hidden: false }]
+  TenderMarginOnRevenue;
+
+  @EndUserText.label: 'Tender Margin Combined %'
+  
+  @UI.identification: [{ position: 160, hidden: false }]
+  TenderMarginCombined_F;
+
+  @EndUserText.label: 'Tender Margin Turnkey %'
+  
+  @UI.identification: [{ position: 170, hidden: false }]
+  TenderMarginTurnkey_F;
+
+  @EndUserText.label: 'Tender Margin Joinery %'
+  
+  @UI.identification: [{ position: 180, hidden: false }]
+  TenderMarginJoinery_F;
+
+  @EndUserText.label: 'Remarks'
+  
+  @UI.identification: [{ position: 190, hidden: false }]
+  Remarks;
+
+  @EndUserText.label: 'Report Number'
+  @UI.lineItem: [{ position: 5 }]
+  @UI.identification: [{ position: 200, hidden: false }]  ReportNumber;
+
+  @EndUserText.label: 'Contract Name'
+  
+  @UI.identification: [{ position: 210, hidden: false }]
+  ContractName;
+
+  @EndUserText.label: 'Client Name'
+  
+  @UI.identification: [{ position: 220, hidden: false }]
+  ClientName;
+
+  @EndUserText.label: 'Project Name'
+  
+  @UI.identification: [{ position: 230, hidden: false }]
+  ProjectName;
+
+  @EndUserText.label: 'Project QS'
+  
+  @UI.identification: [{ position: 240, hidden: false }]
+  ProjectQS;
+
+  @EndUserText.label: 'Project QS'
+  
+  @UI.identification: [{ position: 250, hidden: false }]
+  ProjectQSDescr;
+
+  @EndUserText.label: 'Contract Completion'
+  
+  @UI.identification: [{ position: 260, hidden: false }]
+  RequestedDeliveryDate;
+
+  @EndUserText.label: 'Delay in Days'
+  
+  @UI.identification: [{ position: 270, hidden: false }]
+  DelayInDays;
+
+  @EndUserText.label: 'Valuation Date'
+  
+  @UI.identification: [{ position: 280, hidden: false }]
+  ValuationDate;
+
+  @EndUserText.label: 'Main Contract Current Selling'
+  
+  @UI.identification: [{ position: 290, hidden: false }]
+  MainContractCurrentSell;
+
+  @EndUserText.label: 'Approved Variation Current Selling'
+  
+  @UI.identification: [{ position: 300, hidden: false }]
+  AprvVariationCurrentSell;
+
+  @EndUserText.label: 'Unapproved Variation Current Selling'
+  
+  @UI.identification: [{ position: 310, hidden: false }]
+  UnaprvVariationCurrentSell;
+
+  @EndUserText.label: 'Projected Final Account Current Selling'
+  
+  @UI.identification: [{ position: 320, hidden: false }]
+  ProjFinalAccountCurrentSell;
+
+  @EndUserText.label: 'Potential Final Account Current Selling'
+  
+  @UI.identification: [{ position: 330, hidden: false }]
+  PotFinalAccountCurrentSell;
+
+  @UI.hidden: true
+  TransactionCurrency;
+}

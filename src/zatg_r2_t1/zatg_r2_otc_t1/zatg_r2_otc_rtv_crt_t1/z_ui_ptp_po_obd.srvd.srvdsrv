@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for PO & OBD'
+define service Z_UI_PTP_PO_OBD {
+  expose z_c_ptp_po_obd as PurchaseOrders;
+}

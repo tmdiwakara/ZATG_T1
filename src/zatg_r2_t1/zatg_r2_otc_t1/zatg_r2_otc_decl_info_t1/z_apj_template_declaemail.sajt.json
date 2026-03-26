@@ -1,0 +1,27 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Dec. EMail App Job Template",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "Z_APJ_DECLAEMAIL"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_CD",
+        "value": ""
+      },
+      {
+        "name": "P_CR",
+        "value": ""
+      },
+      {
+        "name": "P_SO",
+        "value": ""
+      }
+    ]
+  }
+}

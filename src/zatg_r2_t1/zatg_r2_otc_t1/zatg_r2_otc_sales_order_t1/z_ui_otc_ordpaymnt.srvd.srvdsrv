@@ -1,0 +1,4 @@
+define service Z_UI_OTC_ORDPAYMNT {
+  expose Z_C_OTC_ORDPAYMNT_S as OrderPaymentDetaAll;
+  expose Z_C_OTC_ORDPAYMNT as OrderPaymentDetails;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Exchange Rate'
+define service Z_UI_RTR_AVG_EXCHANGE_RATE {
+  expose Z_C_RTR_AVG_EXCHANGE_RATE as CurrencyRates;
+}

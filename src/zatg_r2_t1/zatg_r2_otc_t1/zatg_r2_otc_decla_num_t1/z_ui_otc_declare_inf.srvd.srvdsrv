@@ -1,0 +1,4 @@
+@EndUserText.label: 'Srv.Defintion for the Declaration'
+define service Z_UI_OTC_DECLARE_INF {
+  expose Z_C_OTC_DECLARE_INF as DeclareInf;
+}

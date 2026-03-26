@@ -1,0 +1,74 @@
+@Metadata.layer: #CUSTOMER
+annotate entity Z_C_HTS_VALIDATION
+    with 
+{
+    @UI.hidden: true
+    HashKey;
+    @UI.lineItem: [{ position: 10 }]
+    L1Hierarchy;
+    @UI.lineItem: [{ position: 30 }]
+    L2Hierarchy;
+    @UI.lineItem: [{ position: 50 }]
+    L3Hierarchy;
+    @UI.lineItem: [{ position: 70 }]
+    L4Hierarchy;
+    @UI.lineItem: [{ position: 90 }]
+    L5Hierarchy;
+    @UI.lineItem: [{ position: 110 }]
+    L6Hierarchy;
+    @UI.lineItem: [{ position: 130 }]
+    L7Hierarchy;
+    @UI.lineItem: [{ position: 150 }]
+    L8Hierarchy;
+    @UI.lineItem: [{ position: 160 }]
+    L9Hierarchy;
+    @UI.lineItem: [{ position: 20 }]
+    L1HierarchyDesc;
+    @UI.lineItem: [{ position: 40 }]
+    L2HierarchyDesc;
+    @UI.lineItem: [{ position: 60 }]
+    L3HierarchyDesc;
+    @UI.lineItem: [{ position: 80 }]
+    L4HierarchyDesc;
+    @UI.lineItem: [{ position: 100 }]
+    L5HierarchyDesc;
+    @UI.lineItem: [{ position: 120 }]
+    L6HierarchyDesc;
+    @UI.lineItem: [{ position: 140 }]
+    L7HierarchyDesc;
+    @UI.lineItem: [{ position: 160 }]
+    L8HierarchyDesc;
+    @UI.lineItem: [{ position: 180 }]
+    L9HierarchyDesc;
+    @UI.lineItem: [{ position: 190 }]
+    Ae;
+    @UI.lineItem: [{ position: 200 }]
+    Sa;
+    @UI.lineItem: [{ position: 210 }]
+    Kw;
+    @UI.lineItem: [{ position: 220 }]
+    Qa;
+    @UI.lineItem: [{ position: 230 }]
+    Bh;
+    @UI.lineItem: [{ position: 240 }]
+    Om;
+    @UI.lineItem: [{ position: 250 }]
+    DescEn;
+    @UI.lineItem: [{ position: 260 }]
+    DescAr;
+    @UI.hidden: true
+    IsHtsUpdated;
+    @UI.lineItem: [{ position: 270 }]
+    Createdby;
+    @UI.hidden: true
+    CreatedbyName;
+    @UI.lineItem: [{ position: 280 }]
+    Createdat;
+    @UI.lineItem: [{ position: 290 }]
+    Lastchangedby;
+    @UI.hidden: true
+    LastchangedbyName;
+    @UI.lineItem: [{ position: 300 }]
+    Lastchangedat;
+    
+}

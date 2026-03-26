@@ -1,0 +1,19 @@
+managed implementation in class zbp_r_ptp_ibddocument unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_IBDDocument alias IBDDocument_RBD
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+ field ( readonly : update ) DeliveryDocument;
+
+  create;
+  update;
+  delete;
+
+  //  action Action_StatusChange;
+
+  event Changed parameter Z_A_IBD_PARAM;
+}

@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_ATG_RET_CONSTANTS</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>ATG: RET Constant Utility Class</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>5</UNICODE>
+   </VSEOCLASS>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RETSO_F0001_001</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Enhancement Object Id</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RETSO_F0001_002</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Enhancement Object Id</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_E0057_ACT_CODE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Actn. Code</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_E0057_PROP_NAME</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Parameter Table Prop. Name</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_E0057_RICEF_ID</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Paramater Table RICEF ID</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_I0033_ACT_CODE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Actn. Code</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_I0033_PROP_NAME</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Parameter Table Prop. Name</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GC_RTL_I0033_RICEF_ID</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Paramater Table RICEF ID</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

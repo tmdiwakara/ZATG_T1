@@ -1,0 +1,5 @@
+@EndUserText.label: 'Project Cost Report Ser. Def.'
+define service Z_UI_PPM_WFPROJECTCOSTRPT {
+  expose Z_C_PPM_WFPROJECTCOSTRPT as CostHeaders;
+  expose Z_I_PPM_WFREPORTPERIODVH as ReportPeriodVH;
+}

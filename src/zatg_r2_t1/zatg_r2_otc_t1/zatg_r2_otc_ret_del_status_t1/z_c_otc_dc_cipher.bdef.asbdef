@@ -1,0 +1,19 @@
+projection;
+//strict ( 2 );
+strict;
+define behavior for Z_C_OTC_DC_CIPHER alias CipherMessage
+{
+  use create;
+  //use update;
+  //use delete;
+
+  use association _Messages { create; }  //++ on 18.09.2025 for OTC-OB-I0052
+}
+
+//++ on 18.09.2025 for OTC-OB-I0052
+define behavior for Z_C_OTC_DC_MESSAGES //alias RespMessages
+{
+
+  use association _Cipher;
+
+}

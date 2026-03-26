@@ -1,0 +1,108 @@
+@Metadata.layer: #CORE
+@UI.presentationVariant: [{ requestAtLeast: [ 'IsHidden' ] }]
+annotate entity Z_C_PPM_SubContractorPayCert with
+{
+  @UI.facet: [ {
+    id: 'PayCert',
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Payment Certificates',
+    position: 10
+  }
+  ]
+  @UI.lineItem: [ {
+    position: 10 ,
+    importance: #HIGH,
+    label: 'PC Number',
+    cssDefault.width: '6rem'
+  } ]
+  @UI.identification: [ {
+    position: 10 ,
+    label: 'PC Number'
+  }, {
+    position: 1 ,
+    label: 'myaction',
+    type: #FOR_ACTION ,
+    dataAction: 'myAction',
+    invocationGrouping: #CHANGE_SET
+  } ]
+  PCNumber;
+  @UI.lineItem: [ {
+   position: 20 ,
+   importance: #HIGH,
+   label: 'Created Date',
+   cssDefault.width: '8rem'
+  } ]
+  @UI.identification: [ {
+    position: 20 ,
+    label: 'Created Date'
+  } ]
+  PCCreatedDate;
+  @UI.lineItem: [ {
+   position: 30 ,
+   importance: #HIGH,
+   label: 'Status',
+   cssDefault.width: '8rem'
+  } ]
+  @UI.identification: [ {
+    position: 30 ,
+    label: 'Status'
+  } ]
+  PCStatus;
+  @UI.lineItem: [ {
+    position: 40 ,
+    importance: #HIGH,
+    label: 'Commercial Lead',
+    cssDefault.width: '10rem'
+  } ]
+  @UI.identification: [ {
+    position: 40 ,
+    label: 'Commercial Lead'
+  } ]
+  PCQC;
+  @UI.lineItem: [ {
+  position: 50 ,
+  importance: #HIGH,
+  label: 'Notes',
+  cssDefault.width: '10rem'
+  } ]
+  @UI.identification: [ {
+    position: 50 ,
+    label: 'Notes'
+  } ]
+  PCNotes;
+  @UI.lineItem: [ {
+   position: 60 ,
+   importance: #HIGH,
+   label: 'Current Approver',
+   cssDefault.width: '10rem'
+  } ]
+  @UI.identification: [ {
+    position: 60 ,
+    label: 'Current Approver'
+  } ]
+  PCCurrentApprover;
+  @UI.lineItem: [ {
+   position: 70 ,
+   importance: #HIGH,
+   label: 'Log',
+   cssDefault.width: '10rem'
+
+  } ]
+  @UI.identification: [ {
+    position: 70 ,
+    label: 'Log'
+  } ]
+  PCLog;
+  
+
+  @UI.hidden: true
+  IsEnabled;
+  @UI.hidden: true
+  PO;
+  @UI.hidden: true
+  POItem;
+  @UI.hidden: true
+  Supplier;
+
+
+}

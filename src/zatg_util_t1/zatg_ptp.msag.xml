@@ -1,0 +1,194 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZATG_PTP</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ATG Message Class for PTP</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>000</MSGNR>
+     <TEXT>Exchange rate for Season &amp;1 is not maintained for currency &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Unable to change the exchange rate</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Do not tick on the Fixed Exch. Rate</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Discrepancy Storage Location &amp;1 is not available in Supplying Plant &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Discrepancy Storage Location &amp;1 is not available in Receiving Plant &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>No Discrepancy storage location not available for Receiving,Supply Plant</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Reason not maintained for &amp;1/&amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Purchase Order not found in SAP for item &amp;1 &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Incorrect supplier passed &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Incorrect plant passed &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Incorrect storage location &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>No season determined in the purchase order</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Invalid UPC/EAN.Company Code Couldn&apos;t be derived</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Invalid UPC/EAN.Purchasing Group Couldn&apos;t be derived</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Invalid UPC/EAN.Material Couldn&apos;t be derived</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>Customer &amp;1 - Invoice &amp;2 - &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>The Provided value of Customer Order No: &amp;1 is not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>The provided value of Material: &amp;1 is not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>The provided value of Supplier: &amp;1 is not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>PO &amp;1 Created Successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Item &amp;1:Deficit of &amp;2 EA in vendor stock</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>IBD &amp;1 Created Successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Error converting CSV to binary format</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>No error log entries found for today</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>&amp;1 :Product Registration Approved</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>&amp;1 :Product Registration Under Process</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>027</MSGNR>
+     <TEXT>&amp;1 :Product Registration Rejected</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>028</MSGNR>
+     <TEXT>&amp;1 :Re-registration Required</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>029</MSGNR>
+     <TEXT>&amp;1 :Registration Required</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_PTP</ARBGB>
+     <MSGNR>030</MSGNR>
+     <TEXT>Product Registration in &amp;1 is expired as on &amp;2</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

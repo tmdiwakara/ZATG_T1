@@ -1,0 +1,49 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_PTP_LuxotticaFileIn with control //alias <alias_name>
+{
+  //field (mandatory:execute)
+  //FileName;
+  association PoLines;
+}
+
+define behavior for Z_A_PTP_LuxotticaPOLine with control //alias <alias_name>
+{
+  //field (mandatory:execute)
+  //TranType      ,
+  //      CustomerCode  ,
+  //      CustomerName   ,
+  //      DocumentNumber  ,
+  //      DocumentDate   ,
+  //      Quantity      ,
+  //      LocationType   ,
+  //      StoreCode      ,
+  //      SkuStatusCode  ,
+  //      UpcEan       ,
+  //      LuxoticcaSku   ,
+  //      Uom            ,
+  //      SkuDescription ,
+  //      RmsItem       ,
+  //      SapSupplier   ,
+  //      Sap_Loc       ,
+  //      SapLocType     ,
+  //      SapPo         ,
+  //      ProcessInd   ,
+  //      FileName      ;
+
+  association _LuxotticaFile;
+
+  mapping for zptppoheader_s
+    {
+      DocumentNumber = our_ref;
+      DocumentDate = creat_date;
+    }
+
+   mapping for zptppoitem_s
+    {
+      Quantity = quantity;
+      Uom = po_unit;
+    }
+}

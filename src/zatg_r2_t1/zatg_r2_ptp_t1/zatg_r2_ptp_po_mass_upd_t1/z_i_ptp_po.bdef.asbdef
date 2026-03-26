@@ -1,0 +1,55 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Root Entity : Z_I_PTP_PO                                                *
+*Behavior Class : ZCL_BP_I_PTP_PO                                        *
+*Description : PO behavior providing Excel upload/download actions       *
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251024     | DS4K905788        --*
+*Phase 1: Simple PO Creation (Existing Materials Only - No MDG)          *
+*------------------------------------------------------------------------*/
+unmanaged implementation in class zcl_bp_i_ptp_po unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_PO alias PurchaseOrder
+lock master
+authorization master ( global )
+{
+  // Read-only exposure of PO data
+  field ( readonly ) PurchaseOrder,
+                      PurchaseOrderItem,
+                      PurchaseOrderType,
+                      Supplier,
+                      PurchasingOrganization,
+                      PurchasingGroup,
+                      CompanyCode,
+                      Plant,
+                      Material,
+                      ProductType,
+                      Brand,
+                      CountryOfOrigin,
+                      OrderQuantity,
+                      PurchaseOrderQuantityUnit,
+                      PurchaseOrderItemCategory,
+                      PurchaseOrderDate,
+                      PurchaseOrderItemText,
+                      NetPriceAmount,
+                      DocumentCurrency,
+                      PurchasingProcessingStatus,
+                      CreatedByUser,
+                      CreationDate,
+                      LastChangeDateTime,
+                      AccountAssignmentCategory,
+                      MultipleAcctAssgmtDistribution,
+                      PurchasingDocumentOrigin;
+
+  // Static action for Excel upload processing
+  static action ProcessPOExcel
+    parameter Z_A_PTP_PO_PARAM  result [0..*] Z_A_PTP_PO_RESULT ;
+
+  // Static action for template download
+  static action DownloadPOTemplate
+    parameter Z_A_PTP_PO_DOWNLOAD
+    result [0..*] Z_A_PTP_PO_DNLD_RSLT;
+}

@@ -1,0 +1,17 @@
+@EndUserText.label: 'Service definition for Payment Certificate'
+define service Z_UI_PPM_PAY_CERT {
+  expose Z_C_PPM_PAYMENTCERTIFICATE    as PaymentCertificate;
+  expose Z_C_PPM_SubContractorPayCert  as SubContractorPayCert;
+  expose Z_C_PPM_ProjectPOItem         as ProjectPOItem;
+  expose Z_C_PPM_PAYMENTCERTGENINFO    as PaymentCertGenInfo;
+  expose Z_C_PPM_PAYMENTCERTSUMMARY    as PaymentCertSummary;
+  expose Z_C_PPM_PCTYPE;
+  expose Z_C_PPM_PCSTATUS;
+  expose Z_C_PPM_PreviousCumulatives   as PreviousCumulatives;
+  expose Z_C_PPM_LatestCumulatives     as LatestCumulatives;
+  expose Z_C_PPM_PaymentCertifReadonly as PaymentCertifReadonly;
+  expose Z_C_PPM_PaymentCertifCreate   as PaymentCertifCreate;
+  expose Z_C_PPM_PaymentCertifUpdate   as PaymentCertifUpdate;
+  expose Z_C_PPM_UIExcludeCompanyCode  as UIExcludeCompanyCode;
+  expose Z_C_PPM_MPLR_CONSTANTS        as MultplierConstants;
+}

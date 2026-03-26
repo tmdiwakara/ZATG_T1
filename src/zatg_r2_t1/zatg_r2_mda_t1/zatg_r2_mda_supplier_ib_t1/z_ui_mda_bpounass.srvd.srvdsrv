@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service binding Ounass Vendor Portal'
+define service Z_UI_MDA_BpOunass {
+  expose Z_C_MDA_BPOunass     as Ounass;
+  expose Z_C_MDA_BPOunassBank as OunassBank;
+}

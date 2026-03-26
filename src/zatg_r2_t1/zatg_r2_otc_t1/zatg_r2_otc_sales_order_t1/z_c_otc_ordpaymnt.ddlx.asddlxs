@@ -1,0 +1,168 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'OrderPaymentDetails', 
+    typeNamePlural: 'OrderPaymentDetailss', 
+    title: {
+      type: #STANDARD, 
+      label: 'Order Payment Details', 
+      value: 'SalesOrder'
+    }
+  }
+}
+annotate view Z_C_OTC_ORDPAYMNT with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyOrderPaymentDetails', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_OTC_ORDPAYMNT', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Order Payment Details', 
+    position: 1 
+  } ]
+  SalesOrder;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  OrderType;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  SalesOrg;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  TranscnType;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  @UI.lineItem: [ {
+    position: 5 
+  } ]
+  PaymentSeq;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  @UI.lineItem: [ {
+    position: 6 
+  } ]
+  PaymentType;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  @UI.lineItem: [ {
+    position: 7 
+  } ]
+  Amount;
+  
+  @UI.identification: [ {
+    position: 8 
+  } ]
+  @UI.lineItem: [ {
+    position: 8 
+  } ]
+  @Consumption.valueHelpDefinition: [ {
+    entity: {
+      name: 'I_Currency', 
+      element: 'Currency'
+    }
+  } ]
+  CurrencyCode;
+  
+  @UI.identification: [ {
+    position: 9 
+  } ]
+  @UI.lineItem: [ {
+    position: 9 
+  } ]
+  PayMethodid;
+  
+  @UI.identification: [ {
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 
+  } ]
+  TranscnId;
+  
+  @UI.identification: [ {
+    position: 11 
+  } ]
+  AuthDate;
+  
+  @UI.identification: [ {
+    position: 12 
+  } ]
+  AuthTime;
+  
+  @UI.identification: [ {
+    position: 13 
+  } ]
+  PmntInstrmntId;
+  
+  @UI.identification: [ {
+    position: 14 
+  } ]
+  FidocpostStatus;
+  
+  @UI.identification: [ {
+    position: 15 
+  } ]
+  FiDocnumber;
+  
+  @UI.identification: [ {
+    position: 16 
+  } ]
+  FiPostingmsg;
+  
+  @UI.identification: [ {
+    position: 17 
+  } ]
+  InvOpTriggerd;
+  
+  @UI.identification: [ {
+    position: 18 
+  } ]
+  Createdby;
+  
+  @UI.identification: [ {
+    position: 19 
+  } ]
+  Createdat;
+  
+  @UI.identification: [ {
+    position: 20 
+  } ]
+  Changedby;
+  
+  @UI.identification: [ {
+    position: 21 
+  } ]
+  Changedat;
+}

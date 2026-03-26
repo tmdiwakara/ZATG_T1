@@ -1,0 +1,17 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Projection Entity : Z_C_PTP_PROD_REG                                     *
+*Description : Consumption projection behavior for Product Registration   *
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251016     | DS4K905788        --*
+*------------------------------------------------------------------------*/
+projection;
+strict (2);
+
+define behavior for Z_C_PTP_PROD_REG alias ProductRegistration
+{
+  use action ProcessExcel;
+  use action DownloadTemplate;
+}

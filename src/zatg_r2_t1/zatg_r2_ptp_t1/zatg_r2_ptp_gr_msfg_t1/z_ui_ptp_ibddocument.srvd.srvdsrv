@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for IBD Document'
+define service Z_UI_PTP_IBDDOCUMENT {
+  expose Z_C_PTP_IBDDocument as IBDDocument;
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Application Job Template",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_RTR_INVC_POST"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_ALLOC",
+        "value": ""
+      },
+      {
+        "name": "P_CREAP",
+        "value": ""
+      },
+      {
+        "name": "P_PERIOD",
+        "value": ""
+      },
+      {
+        "name": "P_QTR",
+        "value": ""
+      },
+      {
+        "name": "P_YEAR",
+        "value": ""
+      }
+    ]
+  }
+}

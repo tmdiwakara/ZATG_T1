@@ -1,0 +1,46 @@
+/*&--------------------------------------------------------------------------*
+*& Interface - Daily Stock on hand integration from Safe Arrival to Al Tayer *
+*&---------------------------------------------------------------------------*
+*& Title        :  Behavior definition for Root view of SFA Daily Stock      *
+*& Item Ref     :  PTP-IB-I0008                                              *
+*& Date         :  24/07/2025                                                *
+*& Author       :  Madhavi Kuruppu/TM6383                                    *
+*&---------------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                           *
+*&---------------------------------------------------------------------------*
+*& Date         Programmer         Request #            Description          *
+*&---------------------------------------------------------------------------*
+*&24/07/2025    Madhavi Kuruppu    DS4K902567     Initial Development        *
+*&---------------------------------------------------------------------------*/
+managed implementation in class zcl_bp_ptp_sfadailybal unique;
+strict ( 2 );
+
+define behavior for z_r_ptp_sfadailybal alias sfadailybal
+persistent table zptp_sfadailybal with additional save with full data
+
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly : update ) Material, Location,CaptureDate ;
+  field ( readonly ) entered_datetime;
+
+  create;
+  update;
+  delete;
+
+  mapping for zptp_sfadailybal
+    {
+      Material     = Matnr;
+      Location     = Location;
+      StockOnHand  = stock_on_hand;
+      InAllocation = in_allocation;
+      InPicking    = in_picking;
+      NonSellable  = non_sellable;
+      CaptureDate  = capture_date;
+      entered_datetime = entered_datetime;
+    }
+
+  static action StartProcessing; //this action will be called by cpi ones all the batches posted.processing starts from here.
+
+}

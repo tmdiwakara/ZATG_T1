@@ -1,0 +1,11 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PTP_DELIVERYDOCUMENT alias DeliveryDocument_CBD
+{
+  use create;
+  use update;
+  use delete;
+
+//  use action Action_StatusChange;
+}

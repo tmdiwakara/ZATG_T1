@@ -1,0 +1,156 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo:{
+    typeName: 'eCommerce Order',
+    typeNamePlural: 'eCommerce Orders'
+}
+
+@UI.presentationVariant: [{
+    id: 'Manual',
+    text: 'Manual Cancellations',
+    sortOrder: [{ by: 'SalesOrder', direction: #DESC }],
+    requestAtLeast: [ 'OrderJourneyStatusText', 'OrderJourneyStatus', 'SalesOrderType', 'IsPrepayment', 'IslmdPicked' ],
+    visualizations: [{ type: #AS_LINEITEM }]
+ }]
+
+//@UI.presentationVariant: [{
+//    sortOrder: [{ by: 'SalesOrder', direction: #DESC }],
+//    requestAtLeast: [ 'OrderJourneyStatusText', 'OrderJourneyStatus', 'SalesOrderType', 'IsPrepayment', 'IslmdPicked' ],
+//    visualizations: [{ type: #AS_LINEITEM }]
+// }]
+annotate entity Z_C_OTC_ECOMCANCELORDER with
+{
+  @UI.lineItem: [{ position:  20}, { position: 10, type: #FOR_ACTION, label: 'Start / Resume Cancellation', dataAction: 'manualOrderCancel' }]
+  @UI.selectionField: [{ position: 20 }]
+  SalesOrder;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'SO Item'
+  SalesOrderLineItem;
+
+  @UI.lineItem: [{ position: 35 }]
+  Plant;
+
+  @UI.hidden: true
+  PlantName;
+
+  @UI.lineItem: [{ position: 10, cssDefault:{ width: '10rem' }}]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'eCom Order'
+  CustomerReference;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  DeliveryDocument;
+
+  @UI.lineItem: [{ position: 45 }]
+  @UI.selectionField: [{ position: 45 }]
+  @EndUserText.label: 'Fulfillment ID'
+  FullfilmentId;
+
+  @UI.hidden: true
+  OutboundDeliveryNumber;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Order Journey Status'
+  @UI.lineItem: [{ position: 55, cssDefault:{ width: '10rem'} }]
+  OrderJourneyStatusText;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Cancel Status'
+  CancelStatus;
+
+  @UI.hidden: true
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cancel Source'
+  CancelSourceName;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  SourceLocation;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  Material;
+
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [{ position: 70 }]
+  ProductDescription;
+
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [{ position: 80 }]
+  OrderQuantity;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  OrderQuantityUnit;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  OrderDate;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  SalesOrganization;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  DistributionChannel;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  SoldToParty;
+
+  @UI.lineItem: [{ position: 35 }]
+  @UI.selectionField: [{ position: 36 }]
+  @EndUserText.label: 'Doc Type'
+  OrderType;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  OverallProcessingStatus;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  DeliveryProcessingStatus;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ActualGoodsMovementDate;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  PODStatus;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForwardCarrierPartner;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CancelReference;
+
+  @UI.hidden: true
+  SavedCancelReference;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CancelSource;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @EndUserText.label: 'Order Journey'
+  OrderJourneyStatus;
+
+  //@UI.hidden: true
+  @Consumption.filter.hidden: true
+  SalesOrderType;
+
+  @UI.hidden: true
+  IsPrepayment;
+
+  @UI.hidden: true
+  IslmdPicked;
+}

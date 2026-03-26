@@ -1,0 +1,104 @@
+@Metadata.layer: #CUSTOMER
+@UI:{
+    headerInfo:{
+        typeName: 'Damage Incident Trigger',
+        typeNamePlural: 'Damage Incident Triggers',
+        title:{
+            type: #STANDARD,
+            value: 'DamageCode'
+        },
+        description:{
+            value: 'WFType'
+        }
+    }
+}
+annotate entity Z_C_PTP_DAMAGEWFTRIGGER with
+{
+  @UI.facet: [{
+  id: 'headerInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'Damage WF Trigger Information',
+  position: 10,
+  targetQualifier: 'headerInfo'
+  },
+  {
+  id: 'SysInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'System Information',
+  position: 20,
+  targetQualifier: 'SysGroup'
+  }]
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGEWFTYPEVH', element: 'WFType' }, useForValidation: true}]
+  WFType;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGECODEVH', element: 'GoodsMovementReasonCode' },
+                                additionalBinding: [{ element: 'GoodsMovementType', localElement: 'MovementType', usage: #FILTER_AND_RESULT }], useForValidation: true}]
+  DamageCode;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_GOODSMOVEMENTTYPE', element: 'GoodsMovementType' }, useForValidation: true }]
+  MovementType;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_PLANTSTDVH', element: 'Plant' }, useForValidation: true }]
+  Plant;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 50 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_STORAGELOCATION', element: 'StorageLocation' },
+    additionalBinding: [{ element: 'Plant', localElement: 'Plant', usage: #FILTER_AND_RESULT }], useForValidation: true }]
+  StorageLocation;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 60 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' },
+    additionalBinding: [{ element: 'DefaultEmailAddress', localElement: 'WFUser', usage: #RESULT }], useForValidation: true}]
+  ResponsiblePerson;
+
+  @UI.hidden: true
+  ResponsiblePersonName;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo', position: 70, cssDefault:{ width: '15rem' } }]
+  WFUser;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Createdby;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Createdat;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Lastchangedby;
+
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Lastchangedat;
+
+  @UI.hidden: true
+  CreatedbyName;
+
+  @UI.hidden: true
+  LastchangedbyName;
+
+  @UI.hidden: true
+  GoodsMovementReasonName;
+
+  @UI.hidden: true
+  ResponsiblePersonEmail;
+
+}

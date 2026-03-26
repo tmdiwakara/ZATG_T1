@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Occupancy History'
+define service Z_UI_REFX_OCCUPANCY_HISTORY {
+  expose Z_C_REFX_Occupancy_History as OccupancyHistory;
+}

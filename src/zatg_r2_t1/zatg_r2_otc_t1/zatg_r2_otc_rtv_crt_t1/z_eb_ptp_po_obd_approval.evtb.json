@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event Binding for PO & OBD",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P646EA57A5C2AF195A031BC445F70A777",
+  "producerVersion": "0001",
+  "boName": "zpurOBD",
+  "boOperation": "approved",
+  "producerType": "com.atg.event.zpurOBD.approved.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PTP_PO_OBD",
+      "entityEventName": "APPROVED"
+    }
+  ]
+}

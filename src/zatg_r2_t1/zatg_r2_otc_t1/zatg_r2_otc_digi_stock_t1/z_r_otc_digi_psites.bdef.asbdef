@@ -1,0 +1,34 @@
+managed implementation in class zcl_r_otc_digi_psites unique;
+strict;
+
+define behavior for Z_R_OTC_DIGI_PSITES alias sites
+persistent table zotc_digi_psites
+lock master
+authorization master ( instance )
+etag master LastChangedDate
+{
+  create;
+  update;
+  delete;
+  field ( readonly ) LastChangedBy, LastChangedDate;
+  //  update ( field readonly ) website, DigitalTradingLoc, PhysicalStockLoc;
+  field ( readonly : update ) website, DigitalTradingLoc, PhysicalStockLoc;
+
+  validation validateSite on save { create; }
+  validation validateWebsite on save { create; update; }
+
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO;
+  mapping for zotc_digi_psites
+    {
+      Website           = website;
+      DigitalTradingLoc = digital_sharing_loc;
+      PhysicalStockLoc  = physical_stock_loc;
+      RegionUae         = region_uae;
+      RegionKwt         = region_kwt;
+      RegionSar         = region_sar;
+      BlmOunassMono     = blm_ounass_mono;
+      BlmOunass         = blm_ounass;
+      LastChangedBy     = last_changed_by;
+      LastChangedDate   = last_changed_date;
+    }
+}

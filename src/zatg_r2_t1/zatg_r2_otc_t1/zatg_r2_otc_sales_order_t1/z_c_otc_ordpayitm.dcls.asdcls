@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_OTC_ORDPAYITM {
+  grant select on Z_C_OTC_ORDPAYITM
+  where INHERITING CONDITIONS FROM ENTITY Z_I_OTC_ORDPAYITM;
+}

@@ -1,0 +1,140 @@
+@Metadata.layer: #PARTNER
+
+@UI:{
+    headerInfo:{
+        typeName: 'Enhancement Object',
+        typeNamePlural: 'Enhancement Objects',
+        title:{
+            type: #STANDARD,
+            value: 'EnhID'
+        },
+        description:{
+            value: 'EnhDesc'
+        }
+    }
+}
+annotate entity Z_C_ENH_HEADER with
+{
+  @UI.facet: [
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  },
+   {
+   id: 'SysInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'System Information',
+  position: 20,
+  targetQualifier: 'SysGroup'
+  },
+  {
+    id: 'Items',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Items',
+    position: 30,
+    targetElement: '_EnhDetail'
+   }
+  ]
+
+  @UI:{
+    selectionField: [{ position: 10 }],
+    lineItem: [{ position: 10 }],
+    fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  }
+  @EndUserText.label: 'ENH ID #'
+  EnhID;
+
+  @UI:{
+  lineItem: [{ position: 20 }],
+  fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  }
+  @EndUserText.label: 'Enh. Desc.'
+  EnhDesc;
+
+  @UI:{
+      fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  }
+  @Consumption.filter.hidden: true
+  ClassName;
+
+  @UI:{
+    fieldGroup: [{ qualifier: 'GeneralGroup', position: 40 }]
+  }
+  @Consumption.filter.hidden: true
+  MethodName;
+
+  @UI:{
+   fieldGroup: [{ qualifier: 'GeneralGroup', position: 50 }]
+  }
+  @Consumption.filter.hidden: true
+  EnhBadiID;
+
+  @UI:{
+      fieldGroup: [{ qualifier: 'GeneralGroup', position: 60 }]
+  }
+  @Consumption.filter.hidden: true
+  EnhSpotName;
+
+  @UI:{
+      fieldGroup: [{ qualifier: 'GeneralGroup', position: 70 }]
+  }
+  @Consumption.filter.hidden: true
+  ZExit;
+
+  @UI:{
+  fieldGroup: [{ qualifier: 'GeneralGroup', position: 80 }]
+  }
+  @Consumption.filter.hidden: true
+  BteEvent;
+
+  @UI:{
+  selectionField: [{ position: 20 }],
+    lineItem: [{ position: 30 }],
+    fieldGroup: [{ qualifier: 'GeneralGroup', position: 90 }]
+  }
+  @EndUserText.label: 'Active'
+  Active;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  @UI:{
+    lineItem: [{ position: 40 }],
+   fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+   }
+  CreatedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @UI.selectionField: [{ position: 200 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  @UI:{
+    lineItem: [{ position: 60 }],
+    fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  }
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Change At'
+  @UI:{
+    lineItem: [{ position: 70 }],
+    fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  }
+  LastChangedAt;
+
+  @UI.hidden: true
+  CreatedByName;
+
+  @UI.hidden: true
+  LastChangedByName;
+}

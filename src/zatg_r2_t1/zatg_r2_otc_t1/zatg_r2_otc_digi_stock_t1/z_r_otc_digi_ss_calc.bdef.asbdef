@@ -1,0 +1,23 @@
+managed implementation in class zcl_r_otc_digi_ss_calc unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_DIGI_SS_CALC alias DigitalCal
+persistent table zotc_digi_ss_cal
+lock master
+authorization master ( instance )
+etag master LastChangedDate
+{
+  mapping for zotc_digi_ss_cal
+    {
+      Website            = website;
+      DigitalLocation    = digital_location;
+      PhysicalLocation   = physical_location;
+      Material           = material;
+      WeeksSaleParam     = weeks_sale_param;
+      WeeksSaleQty       = weeks_sale_qty;
+      TotalSaleQty       = total_sale_qty;
+      WebsiteRegionalPct = website_regional_pct;
+      StockSharingPct    = stock_sharing_pct;
+      LastChangedDate    = last_changed_date;
+    }
+}

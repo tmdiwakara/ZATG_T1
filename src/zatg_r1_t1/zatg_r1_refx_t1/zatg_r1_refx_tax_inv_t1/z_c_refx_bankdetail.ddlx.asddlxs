@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'BuildingBankDetails', 
+    typeNamePlural: 'BuildingBankDetailss'
+  }
+}
+annotate view Z_C_REFX_BANKDETAIL with
+{
+  @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'BuildingBankDetails', 
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: ''
+  } ]
+  CompanyCode;
+  
+  @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: ''
+  } ]
+   @Consumption.valueHelpDefinition: [{ entity: { name: 'z_i_REBUILDINGVH', element: 'RealEstateBuilding' }}]
+    @UI.selectionField: [{position: 10}]
+  BuildingNo;
+  
+  @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: ''
+  } ]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'z_I_BANKACCTNUMBERVH', element: 'IBAN' }}]
+  @UI.selectionField: [{position: 20}]
+   
+  IbanNo;
+  
+  @UI.lineItem: [ {
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 40 , 
+    label: ''
+  } ]
+  
+  ArabicAddr;
+  
+  @UI.lineItem: [ {
+    position: 50 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 50 , 
+    label: ''
+  } ]
+  EnglishAddr;
+  
+  @UI.hidden: true
+  LastChangedAt;
+}

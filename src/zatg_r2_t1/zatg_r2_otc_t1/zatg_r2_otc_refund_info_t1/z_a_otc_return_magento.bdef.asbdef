@@ -1,0 +1,6 @@
+abstract;
+strict ( 2 );
+
+define behavior for Z_A_OTC_RETURN_MAGENTO //alias <alias_name>
+{
+}

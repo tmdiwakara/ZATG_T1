@@ -1,0 +1,15 @@
+@EndUserText.label: 'Service deinition for order search'
+define service Z_UI_OTC_ORD_SEARCH {
+  expose Z_C_OTC_ORD_SEARCH             as OrderHeader;
+  expose Z_I_OTC_ORD_SEARCH_CANCEL_ITEM as Cancellations;
+  expose Z_I_OTC_ORD_SEARCH_CAN_CRMEMOS as CancelledCreditMemos;
+  expose Z_I_OTC_ORD_SEARCH_INVOICES    as Invoices;
+  expose Z_I_OTC_ORD_SEARCH_PROD_ITEMS  as Items;
+  expose Z_I_OTC_ORD_SEARCH_ORD_PAYITM  as PaymentInstruments;
+  expose Z_I_OTC_ORD_SEARCH_PROD_ITEMS  as ProductItems;
+  expose Z_I_OTC_ORD_SEARCH_PROD_ITEMS  as ProductItemsWithBundle;
+  expose Z_C_OTC_ORD_SEARCH_RET_CRMEMOS as ReturnCreditMemos;
+  expose Z_I_OTC_ORD_SEARCH_RET_ITEMS   as ReturnItems;
+  expose Z_I_OTC_ORD_SEARCH_SHIPMENT    as Shipments;
+  expose Z_I_OTC_ORD_SEARCH_PROD_ITEMS  as ShippingItems;
+}

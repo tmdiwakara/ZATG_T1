@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition to update the user status'
+define service Z_UI_CS01_USER_STATUS_UPD {
+  expose Z_I_CS01_USER_STATUS_UPD as UserStatusUpdate;
+}

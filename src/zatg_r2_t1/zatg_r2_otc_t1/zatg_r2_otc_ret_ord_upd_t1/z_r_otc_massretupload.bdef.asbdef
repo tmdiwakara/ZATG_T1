@@ -1,0 +1,31 @@
+managed implementation in class zcl_bp_otc_massretupload unique;
+strict;
+
+define behavior for Z_R_OTC_MASSRETUPLOAD alias MASSRETUPLOAD
+persistent table zretord_log
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) file_id, vbeln, posnr;
+
+  create;
+  update;
+  delete;
+
+  static action LoadExcelContent_ErrorLog parameter z_i_otc_retord_file_info;
+  static action delete_ErrorLogs parameter Z_A_CA_FILE_INFO;
+
+  mapping for zretord_log
+    {
+      file_id         = file_id;
+      vbeln           = vbeln;
+      posnr           = posnr;
+      status          = status;
+      remarks         = remarks;
+      exemode         = exemode;
+      created_by      = created_by;
+      created_at      = created_at;
+      last_changed_by = last_changed_by;
+      last_changed_at = last_changed_at;
+    }
+}

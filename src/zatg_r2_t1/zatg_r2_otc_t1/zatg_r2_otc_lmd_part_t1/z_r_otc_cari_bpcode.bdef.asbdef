@@ -1,0 +1,39 @@
+managed implementation in class zcl_bp_otc_cari_bpcode unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_CARI_BPCODE //alias <alias_name>
+persistent table zotc_cari_bpcode
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+
+
+   field ( mandatory : create )
+   SlNo,
+   CarrierCode;
+
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedAt, LastChangedBy;
+
+  field ( readonly : update )
+  SlNo,
+  CarrierCode;
+
+  create;
+  update;
+  delete;
+
+  mapping for  zotc_cari_bpcode
+  {
+    SlNo = sl_no;
+    CarrierCode = carrier_code;
+    Carrier = carrier;
+    BpCode  = bp_code;
+    Createdby = createdby;
+    Createdat = createdat;
+    Lastchangedby = lastchangedby;
+    Lastchangedat = lastchangedat;
+  }
+
+}

@@ -1,0 +1,26 @@
+managed implementation in class zcl_r_otc_thrshld_qty unique;
+strict ( 1 );
+
+define behavior for Z_R_OTC_THRSHLD_QTY alias qty_update
+persistent table zotc_thrshld_qty
+lock master
+authorization master ( instance )
+etag master Lastchangedon
+{
+  field ( readonly : update ) Site, Article;
+  create;
+  update;
+  //  delete;
+
+  validation validatekey on save { field Article, Site, ThresholdQty, MarketplaceVendor; }
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO;
+  mapping for zotc_thrshld_qty
+    {
+      Article           = article;
+      Site              = site;
+      MarketplaceVendor = marketplace_vendor;
+      ThresholdQty      = threshold_qty;
+      Lastchangedby     = lastchangedby;
+      Lastchangedon     = lastchangedon;
+    }
+}

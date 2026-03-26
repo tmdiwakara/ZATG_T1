@@ -1,0 +1,4 @@
+define service Z_UI_OTC_CARRIERBP {
+  expose Z_C_OYC_CARRIERBP_S as CarrierBpCodeAll;
+  expose Z_C_OYC_CARRIERBP as CarrierBpCode;
+}

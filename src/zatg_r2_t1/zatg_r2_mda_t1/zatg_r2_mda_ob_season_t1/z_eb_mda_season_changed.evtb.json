@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SeasonPurchasePeriod Changed",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "PA7339EEB2B5C0806A8145254E29D10CF",
+  "producerVersion": "0001",
+  "boName": "zseasonpurchaseperiod",
+  "boOperation": "Changed",
+  "producerType": "com.atg.event.zseasonpurchaseperiod.Changed.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_MDA_SEASONPURCHASEPERIOD",
+      "entityEventName": "CHANGED"
+    }
+  ]
+}

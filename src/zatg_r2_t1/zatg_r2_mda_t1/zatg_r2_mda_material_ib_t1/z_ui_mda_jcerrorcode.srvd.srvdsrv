@@ -1,0 +1,4 @@
+define service Z_UI_MDA_JCERRORCODE {
+  expose Z_C_MDA_JCERRORCODE_S as JimmyChooErrorCoAll;
+  expose Z_C_MDA_JCERRORCODE as JimmyChooErrorCodeT;
+}

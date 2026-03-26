@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_taxinvoiceprint unique;
+strict;
+
+define behavior for Z_R_OTC_TAXINVOICEPRINT alias InvoicePrint
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly ) BillingDocument;
+
+  create;
+  update;
+  delete;
+
+  static function get_print_form parameter Z_A_OTC_TAXINVOICEPRINT result [0..1] Z_A_OTC_TAXINVOICEPRINT;
+}

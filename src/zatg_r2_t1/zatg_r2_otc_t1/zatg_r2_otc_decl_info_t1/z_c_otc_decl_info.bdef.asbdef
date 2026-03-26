@@ -1,0 +1,9 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_DECL_INFO alias DecInfo
+{
+
+  use action SendEmail;
+  use action ScheduleJob;
+}

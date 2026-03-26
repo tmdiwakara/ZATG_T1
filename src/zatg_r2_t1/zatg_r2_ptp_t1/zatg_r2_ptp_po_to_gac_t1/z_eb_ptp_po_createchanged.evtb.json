@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Purchase Order Create and Changed",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "PEA9FA1AB347A99504DE8D0DA3DB9897E",
+  "producerVersion": "0001",
+  "boName": "zpurchaseorder",
+  "boOperation": "CreateChanged",
+  "producerType": "com.atg.event.zpurchaseorder.CreateChanged.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PURCHASEORDER",
+      "entityEventName": "CREATECHANGED"
+    }
+  ]
+}

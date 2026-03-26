@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_PTP_StudioSite_S alias PtpStudioSitesAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _PtpStudioSites { create; with draft; }
+}
+
+define behavior for Z_C_PTP_StudioSite alias PtpStudioSites
+
+{
+  use update;
+  use delete;
+
+  use action CopyPtpStudioSites;
+
+  use association _PtpStudioSitesAll { with draft; }
+}

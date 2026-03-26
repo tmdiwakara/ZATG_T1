@@ -1,0 +1,22 @@
+managed implementation in class zcl_bp_ce_rtr_invoice_creation unique;
+strict ( 2 ); //Uncomment this line in order to enable strict mode 2. The strict mode has two variants (strict(1), strict(2)) and is prerequisite to be future proof regarding syntax and to be able to release your BO.
+
+define behavior for Z_CE_RTR_INVOICE_CREATION alias InvoiceCreate
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly : update ) Invoice_ID;
+
+  create;
+  update;
+  delete
+  ;
+
+
+  static action ValidateInvoice parameter Z_A_PTP_INVOICECREATE_IN result [1] Z_A_PTP_INVOICECREATE_OUT;
+  static action DisplayLog result [0..*] Z_A_RTR_LOG_MESSAGES;
+  static function display_logs external 'DisplayLogs' result [0..*] Z_A_RTR_LOG_MESSAGES external 'ReturnLogs';
+
+}

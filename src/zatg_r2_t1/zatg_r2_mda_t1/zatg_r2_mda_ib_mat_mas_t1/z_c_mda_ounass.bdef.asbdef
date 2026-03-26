@@ -1,0 +1,51 @@
+/*&---------------------------------------------------------------------*
+*& Behavior Definition Z_C_MDA_OUNASS                                 *
+*&---------------------------------------------------------------------*
+*& Title        :  Material master Inbound Integration from Ounass marketplace
+*&                 (Vendor Portal) to S/4HANA
+*& Item Ref     :  RICEF MDA-IB-I0016
+*& Date         :  29/08/2025
+*& Author       :  Shivam Singh / TM7080                               *
+*&---------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                     *
+*&---------------------------------------------------------------------*
+*& Date         Programmer    Request #   Description                  *
+*&---------------------------------------------------------------------*
+*& 29/08/2025   Shivam Singh  DS4K903769  Initial Development          *
+*&---------------------------------------------------------------------*/
+projection;
+strict ( 2 );
+
+define behavior for Z_C_MDA_OUNASS //alias <alias_name>
+{
+  use association _attributes;
+  use association _hts;
+  use association _locations;
+  use association _suppsites;
+
+  use action CreateMat;
+}
+
+define behavior for Z_C_MDA_OUNASS_ATTRIBUTES //alias <alias_name>
+{
+
+  use association _ounass;
+}
+
+define behavior for Z_C_MDA_OUNASS_HTS //alias <alias_name>
+{
+
+  use association _ounass;
+}
+
+define behavior for Z_C_MDA_OUNASS_LOCATIONS //alias <alias_name>
+{
+
+  use association _ounass;
+}
+
+define behavior for Z_C_MDA_OUNASS_SUPPSITES //alias <alias_name>
+{
+
+  use association _ounass;
+}

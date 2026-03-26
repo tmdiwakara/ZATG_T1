@@ -1,0 +1,36 @@
+managed implementation in class zcl_r_otc_digi_art_rg unique;
+strict;
+
+define behavior for Z_R_OTC_DIGI_ART_RG alias MaterialMapping
+with additional save
+persistent table zotc_digi_art_rg
+lock master
+authorization master ( instance )
+etag master LastChangedDate
+{
+
+  field ( readonly ) LastChangedBy, LastChangedDate;
+  create;
+  update;
+  delete;
+  field ( readonly : update ) Matnr;
+
+//  static action updateSiteInfo parameter z_a_otc_site_param;
+  //  static action viewSiteData result [0..*] Z_A_OTC_SITE_RESULT;
+
+  validation validateArticle on save { create; }
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO;
+  //  action viewsitedata result [1..*] $self;
+
+  mapping for zotc_digi_art_rg
+    {
+      Matnr           = matnr;
+      BlmOunassMono   = blm_ounass_mono;
+      BlmOunass       = blm_ounass;
+      RegionKwt       = region_kwt;
+      RegionSar       = region_sar;
+      RegionUae       = region_uae;
+      LastChangedBy   = last_changed_by;
+      LastChangedDate = last_changed_date;
+    }
+}

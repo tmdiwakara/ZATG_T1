@@ -1,0 +1,668 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZATG_MDM</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ATG Message Class for MDM</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>HTS Codes Sync Success. &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>HTS Codes Sync Failed. &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Job: &amp;1 Records Synced</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Job: HTS Codes ( &amp;1 ) Synced</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Job: Sync Failed</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Job: Started</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Job: Ended</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>&amp;1&amp;2&amp;3&amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>There Are No New Codes to Sync</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Duplicate BP &amp;1 found for the given Business Parter Name &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Duplicate BP &amp;1 found for the given bank IBAN &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Duplicate BP &amp;1 found for the given Bank Account ending with &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Brand Code Exists in SAP</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Brand Code Not Found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Function Module error occured. Exception Id is &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>SUCCESS</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Brand Description is updated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Change Type is not valid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Attribute BrandCode is missing</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>Attribute BrandDesc is missing</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Attribute ChangeType is missing</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>Please maintain value YES/NO for Factor Payee Identification</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Please maintain Factor Payee Identification type &apos;ZFPAY&apos; as &quot;Yes/NO&quot;  .</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>Missing input parameters</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>Vendor Master has a duplicate with element &amp;1 &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>No duplicate found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>027</MSGNR>
+     <TEXT>Duplicate Article &amp;1 found for the given Article Description &amp;2.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>028</MSGNR>
+     <TEXT>Attachement is missing for IDTYPE &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>029</MSGNR>
+     <TEXT>Employee Created &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>030</MSGNR>
+     <TEXT>Info type &amp;1 of employee &amp;2 updated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>031</MSGNR>
+     <TEXT>Manager &amp;1 updated for employee &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>032</MSGNR>
+     <TEXT>Missing Fields: &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>033</MSGNR>
+     <TEXT>Articles &amp;1:Duplicate article &amp;2 identified. Please check &amp;3.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>034</MSGNR>
+     <TEXT>Bank Entity is missing.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>035</MSGNR>
+     <TEXT>EAN,VPN,Brand,Color&amp;1 and Size&amp;2 are duplicated on Mat.Num &amp;3 Var.Num &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>036</MSGNR>
+     <TEXT>Oracle &amp;1 &amp;2 is not mapped to any SAP &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>037</MSGNR>
+     <TEXT>Oracle Cost Center is not mapped to any SAP Cost Center</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>038</MSGNR>
+     <TEXT>Email ID not maintained in User Master</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>039</MSGNR>
+     <TEXT>Sales set Material number &amp;1 already exists with same &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>040</MSGNR>
+     <TEXT>Error during create Employee and Manager relation</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>041</MSGNR>
+     <TEXT>Line Manager &amp;1 does not exist</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>042</MSGNR>
+     <TEXT>Attachment failed for &amp;1 &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>043</MSGNR>
+     <TEXT>Attachment(s) Successful</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>044</MSGNR>
+     <TEXT>Attachment Document No &amp;1 Invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>045</MSGNR>
+     <TEXT>Change Request created successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>046</MSGNR>
+     <TEXT>Mandatory: &amp;1 not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>047</MSGNR>
+     <TEXT>Attachment for mandatory document &amp;1 &amp;2 not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>048</MSGNR>
+     <TEXT>Factor Payee Bank Account &amp;1 not found in Bank Information</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>049</MSGNR>
+     <TEXT>The Excel file you uploaded might be empty or have duplicate entries.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>050</MSGNR>
+     <TEXT>Position created successfully for employee &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>051</MSGNR>
+     <TEXT>Position creation failed for employee &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>052</MSGNR>
+     <TEXT>Position not available for personnel number &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>053</MSGNR>
+     <TEXT>Relationship &amp;1 updated successfully for employee &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>054</MSGNR>
+     <TEXT>Relationship &amp;1 update failed for employee &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>055</MSGNR>
+     <TEXT>Exising Line Manager &amp;1 Delimit &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>056</MSGNR>
+     <TEXT>Mandatory: Zakath ID not found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>057</MSGNR>
+     <TEXT>Duplicate UDA ID: &amp;</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>058</MSGNR>
+     <TEXT>New Material should be same as Old Material</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>059</MSGNR>
+     <TEXT>Old Material is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>060</MSGNR>
+     <TEXT>Old Season is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>061</MSGNR>
+     <TEXT>Old Season Year is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>062</MSGNR>
+     <TEXT>Old Collection is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>063</MSGNR>
+     <TEXT>Old Theme is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>064</MSGNR>
+     <TEXT>New Material is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>065</MSGNR>
+     <TEXT>New Season is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>066</MSGNR>
+     <TEXT>New Season Year is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>067</MSGNR>
+     <TEXT>New Theme is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>068</MSGNR>
+     <TEXT>New Season/Year/Theme/Collection collectiom is already existing</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>069</MSGNR>
+     <TEXT>Job Started</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>070</MSGNR>
+     <TEXT>ATI- Approval Job Started</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>071</MSGNR>
+     <TEXT>ATI- Upload Id &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>072</MSGNR>
+     <TEXT>ATI- Approval Job Ended</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>073</MSGNR>
+     <TEXT>ATI- Error Occured</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>074</MSGNR>
+     <TEXT>New Collection is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>075</MSGNR>
+     <TEXT>Old Season is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>076</MSGNR>
+     <TEXT>dummy</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>077</MSGNR>
+     <TEXT>Material Type &amp;1 not found in configuration</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>078</MSGNR>
+     <TEXT>Create Info Records for Article &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>079</MSGNR>
+     <TEXT>Record already exists Line ID</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>080</MSGNR>
+     <TEXT>&amp;1 field is blank</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>081</MSGNR>
+     <TEXT>Size Combination not avaialble</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>082</MSGNR>
+     <TEXT>No Duplicate Found For given Article description - &amp;1 For LineID - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>083</MSGNR>
+     <TEXT>Duplicate Article &amp;1 found for the given Article Description &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>084</MSGNR>
+     <TEXT>Brand,VPN,Color/Size - &amp;1 are duplicated on Mat.Num &amp;2 Var.Num &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>085</MSGNR>
+     <TEXT>Colour Combination not avaialble</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>086</MSGNR>
+     <TEXT>Subclassid is not valid - &amp;1 For LineID -</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>087</MSGNR>
+     <TEXT>Location ID &amp;1 is not valid for Line ID - &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>088</MSGNR>
+     <TEXT>Article Master &amp;1 successfully created for assortment: &amp;2 - LineID: &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>089</MSGNR>
+     <TEXT>UDAID &amp;1 is not valid.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>090</MSGNR>
+     <TEXT>The GTIN &amp;1 is already used for the Article &amp;2 of Row Number - &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>091</MSGNR>
+     <TEXT>Variant Number &amp;1 is not available</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>092</MSGNR>
+     <TEXT>Variant Number &amp;1 Details get Updated</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>093</MSGNR>
+     <TEXT>Supplier &amp;1 is not avaialable for line Id &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>094</MSGNR>
+     <TEXT>Merchandise category is not valid for line id - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>095</MSGNR>
+     <TEXT>Duplicate material found with Dept ID &amp;1, Class ID &amp;2 and Sub class ID &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>096</MSGNR>
+     <TEXT>Material Hierarchy is not valid for line id - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>097</MSGNR>
+     <TEXT>Factor Payee &amp;1 is invalid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>098</MSGNR>
+     <TEXT>Factor Payee name change is not allowed</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>099</MSGNR>
+     <TEXT>Color/Size - &amp;1 are duplicated on Mat.Num &amp;2 Var.Num &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>100</MSGNR>
+     <TEXT>Department Not Found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>101</MSGNR>
+     <TEXT>Article Master &amp;1 - LineID: &amp;2 - &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>102</MSGNR>
+     <TEXT>Call Back Sheet not found for Bank Account &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>103</MSGNR>
+     <TEXT>Exception Occured in task: &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>104</MSGNR>
+     <TEXT>Business Partner &amp;1 Locked in Change Request &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>105</MSGNR>
+     <TEXT>Vendor submitted documents cannot be deleted</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>106</MSGNR>
+     <TEXT>PIR successfully created for Article Master &amp;1 - LineID: &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>107</MSGNR>
+     <TEXT>Country Of Origin successfully created for Article Master &amp;1 - LineID: &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>108</MSGNR>
+     <TEXT>Country Of Origin not created for Article Master &amp;1 - LineID: &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_MDM</ARBGB>
+     <MSGNR>109</MSGNR>
+     <TEXT>Price Condition not updated for Article Master &amp;1 - LineID: &amp;2</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

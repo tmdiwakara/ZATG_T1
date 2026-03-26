@@ -1,0 +1,28 @@
+managed implementation in class ZCL_BP_CA_FILE_UPLOAD unique;
+strict ( 2 );
+
+define behavior for Z_R_CA_FILE_UPLOAD alias File
+persistent table zca_file_upload
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly : update ) FileId, RicefId;
+  create;
+  update;
+  delete;
+
+  mapping for zca_file_upload
+    {
+      RicefId       = ricef_id;
+      FileId        = file_id;
+      FileName      = file_name;
+      FileStatus    = file_status;
+      MimeType      = mime_type;
+      Attachment    = attachment;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+    }
+}

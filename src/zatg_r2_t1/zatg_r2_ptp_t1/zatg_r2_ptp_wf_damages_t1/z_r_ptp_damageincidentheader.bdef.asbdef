@@ -1,0 +1,136 @@
+managed implementation in class zcl_bp_damageincidentheader unique;
+strict;
+
+define behavior for Z_R_PTP_DAMAGEINCIDENTHEADER alias IncHeader
+persistent table zptp_inc_hdr with additional save
+lock master
+authorization master ( instance )
+late numbering
+{
+  field ( mandatory ) Resolution, RespTeam, Priority, IncidentType;
+
+  field ( readonly ) IncidentID;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy, Priority_V, IncidentTitle_V, RespPersonEmail;
+  create;
+  update ( features : instance, precheck );
+  delete ( features : instance, precheck );
+
+  determination incidentSource on save { create; }
+  determination incidentStatus on save { create; }
+  determination RespPersonStatus on save { create; update; }
+
+  validation mandatory_check on save { create; update; }
+
+  action ( features : instance ) mark_as_complete parameter Z_A_PTP_INCIDENTCLOSEPARAM;
+  action ( features : instance ) submit_to_next;
+
+  static function advance_search parameter Z_A_PTP_ADVANCEDSEARCHPARAMS result [0..*] $self;
+  function report_preview result [1] Z_A_PTP_DAMAGEREPORTPREVIEW;
+
+  field ( features : instance ) Priority, IncidentType, CompanyCode, PurchaseOrg, PurchasingGroup, Plant;
+
+  association _Item { create ( features : instance ); }
+  association _VendorEmail { create ( features : instance ); }
+
+  side effects
+  {
+    action mark_as_complete affects field *, entity _Details, entity _History, entity _Item, entity _VendorEmail;
+  }
+
+  mapping for zptp_inc_hdr
+    {
+      IncidentID       = inc_id;
+      IncidentTitle    = inc_title;
+      IncidentDetails  = inc_details;
+      IncidentType     = inc_type;
+      IncidentSource   = inc_src;
+      DamageCode       = damage_code;
+      Priority         = inc_priority;
+      IncidentStatus   = inc_status;
+      CompanyCode      = bukrs;
+      PurchaseOrg      = ekorg;
+      PurchasingGroup  = ekgrp;
+      Plant            = werks;
+      Supplier         = lifnr;
+      Lgort            = lgort;
+      Resolution       = resolution;
+      RespTeam         = resp_team;
+      RespPerson       = resp_person;
+      RespPersonStatus = resp_person_status;
+      CreatedBy        = created_by;
+      CreatedAt        = created_at;
+      LastChangedBy    = last_changed_by;
+      LastChangedAt    = last_changed_at;
+    }
+}
+
+define behavior for Z_I_PTP_DAMAGEINCIDENTITEM alias IncItem
+persistent table zptp_inc_item
+lock dependent by _IncHDR
+authorization dependent by _IncHDR
+late numbering
+{
+  field ( readonly ) ItemNo;
+  update ( features : instance );
+  delete ( features : instance );
+  field ( readonly ) IncidentID, Createdat, Createdby, Lastchangedat, Lastchangedby,
+  MaterialDesc, Brand, ProductSize, IsDeleted;
+
+  action ( features : instance ) item_delete;
+  association _IncHDR;
+
+  mapping for zptp_inc_item
+    {
+      IncidentID           = inc_id;
+      ItemNo               = inc_item_no;
+      Material             = matnr;
+      PurchaseOrder        = po_no;
+      PurchaseOrderItem    = po_item;
+      SalesOrder           = so_no;
+      SalesOrderItem       = so_item;
+      DeliveryDocument     = del_no;
+      DeliveryDocumentItem = del_item;
+      MaterialDocument     = mat_doc_no;
+      MaterialDocumentYear = mat_doc_yr;
+      MaterialDocumentItem = mat_doc_item;
+      Color                = color;
+      UoM                  = meins;
+      QtyDamaged           = qty_damaged;
+      Batch                = charg;
+      VendorMatNo          = venum;
+      HUId                 = exidv;
+      DamageCode           = item_damage_code;
+      DamageDesc           = nature_of_damage;
+      IsDeleted            = is_deleted;
+      Createdby            = createdby;
+      Createdat            = createdat;
+      Lastchangedby        = lastchangedby;
+      Lastchangedat        = lastchangedat;
+    }
+}
+
+define behavior for Z_I_PTP_WFDAMAGEVENDOREMAIL alias VendorEmail
+persistent table zptp_wf_dmg_mail
+lock dependent by _IncHDR
+authorization dependent by _IncHDR
+late numbering
+{
+  field ( readonly : update ) Email;
+
+  field ( readonly ) IncidentID, Createdat, Createdby, Lastchangedat, Lastchangedby;
+  update ( features : instance );
+  delete ( features : instance );
+  association _IncHDR;
+
+  mapping for zptp_wf_dmg_mail
+    {
+      IncidentID    = inc_id;
+      Email         = email;
+      VendorName    = vendor_name;
+      Inactive      = inactive;
+      Createdby     = createdby;
+      Createdat     = createdat;
+      Lastchangedby = lastchangedby;
+      Lastchangedat = lastchangedat;
+    }
+}

@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_OTC_RETURN_MAGENTO alias returnMagento
+
+{
+  use action CalculateRefund;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Replenishment'
+define service Z_UI_OTC_REPLENISHMENT {
+  expose Z_C_OTC_REPLENISHMENT       as ReplenishmentService;
+  expose Z_I_OTC_REPLENISHMENT_EXCEL as ReplishmentExcelTemplate;
+}

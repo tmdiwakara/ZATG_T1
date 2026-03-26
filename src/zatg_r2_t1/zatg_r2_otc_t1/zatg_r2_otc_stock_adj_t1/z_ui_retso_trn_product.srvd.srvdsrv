@@ -1,0 +1,4 @@
+@EndUserText.label: 'Transfer Product-Form'
+define service Z_UI_RETSO_TRN_PRODUCT {
+  expose Z_C_RETSO_TRAN_PRODUCT as TransferProductForm;
+}

@@ -1,0 +1,35 @@
+managed implementation in class zcl_bp_mda_prodcost unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_PRODCOST alias ProdCost
+persistent table zprodcost with additional save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update )
+  Country,
+  Category,
+  CostDriver,
+  CostDetail,
+  NotifyingBody;
+
+
+  create;
+  update;
+  delete;
+
+  static action LoadExcelContent_ProdCost parameter Z_A_CA_FILE_INFO;
+  mapping for zprodcost
+    {
+      Category      = category;
+      CostDetail    = cost_detail;
+      CostDriver    = cost_driver;
+      CostInAed     = cost_in_aed;
+      Country       = country;
+      NotifyingBody = notifying_body;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+    }
+}

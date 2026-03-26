@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'PpmPaymentCert', 
+    typeNamePlural: 'PpmPaymentCerts', 
+    title: {
+      type: #STANDARD, 
+      label: 'PPM Payment Certificate Status', 
+      value: 'PcStatus'
+    }
+  }
+}
+annotate view Z_C_PPM_PaymentCert with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_PPM_PaymentCert', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'PPM Payment Certificate Status', 
+    position: 1 
+  } ]
+  PcStatus;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Descr;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  LocalLastChangedAt;
+}

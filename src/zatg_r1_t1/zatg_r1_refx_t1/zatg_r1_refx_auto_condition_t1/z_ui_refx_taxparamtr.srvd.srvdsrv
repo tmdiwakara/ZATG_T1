@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Defenition Posting Parameters'
+define service Z_UI_REFX_TAXPARAMTR {
+  expose Z_C_REFX_TAXPARAMTR as Taxparamtr;
+}

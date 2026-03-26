@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for PTP_PO_OTB_CHECK'
+define service Z_UI_PTP_PO_OTB_CHECK {
+  expose Z_I_PTP_PO_OTB_CHECK as OTBCheck;
+}

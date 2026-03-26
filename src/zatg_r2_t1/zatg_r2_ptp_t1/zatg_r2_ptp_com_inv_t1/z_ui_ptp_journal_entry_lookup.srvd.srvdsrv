@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service def for Journal Entry Posting lookup'
+define service Z_UI_PTP_JOURNAL_ENTRY_LOOKUP {
+  expose Z_I_PTP_JOURNAL_ENTRY_LOOKUP as JournalEntryLookup;
+}

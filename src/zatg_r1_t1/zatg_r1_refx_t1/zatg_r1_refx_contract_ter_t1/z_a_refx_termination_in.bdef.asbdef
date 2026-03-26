@@ -1,0 +1,16 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_REFX_TERMINATION_IN //alias <alias_name>
+{
+
+association _ChargeDetails;
+
+}
+
+define behavior for Z_A_REFX_TERMINATION_CHARGE //alias <alias_name>
+{
+
+
+}

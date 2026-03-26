@@ -1,0 +1,19 @@
+managed implementation in class zcl_bp_r_ptp_deliverydocument unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DeliveryDocument alias DeliveryDocument_RBD
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) DeliveryDocument;
+
+  create;
+  update;
+  delete;
+
+//  action Action_StatusChange;
+
+  event CreateChanged parameter Z_A_DELIVERY_PARAM;
+}

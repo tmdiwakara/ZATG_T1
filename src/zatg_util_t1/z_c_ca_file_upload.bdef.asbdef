@@ -1,0 +1,9 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_CA_FILE_UPLOAD alias File
+{
+  use create;
+  use update;
+  use delete;
+}

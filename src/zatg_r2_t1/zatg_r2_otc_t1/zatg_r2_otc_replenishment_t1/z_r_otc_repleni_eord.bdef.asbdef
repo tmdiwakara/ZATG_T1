@@ -1,0 +1,13 @@
+managed implementation in class zbp_r_otc_repleni_eord unique;
+strict;
+
+define behavior for Z_R_OTC_REPLENI_EORD //alias <alias_name
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+}

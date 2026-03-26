@@ -1,0 +1,223 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Declaration Information',
+    typeNamePlural: 'Declaration Information'
+  }
+}
+annotate entity Z_C_OTC_DECLARE_INF with
+{
+  @UI.identification: [ {
+  position: 10 ,
+  label: 'Delivery Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Delivery Number',
+    position: 10 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Delivery Number'
+//  @Consumption.filter.mandatory: true
+  Delivery;
+
+  @UI.identification: [ {
+  position: 20 ,
+  label: 'Partner Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Partner Code',
+    position: 20 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Partner Code'
+  PartnerCode;
+
+  @UI.identification: [ {
+  position: 30 ,
+  label: 'Ecomorg Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Ecomorg Code',
+    position: 30 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Ecomorg Code'
+  EcomorgCode;
+
+
+  @UI.identification: [ {
+  position: 40 ,
+  label: 'Cipher Message'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Cipher Message',
+    position: 40 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Cipher Message'
+  CipherMsg;
+
+  @UI.identification: [ {
+  position: 50 ,
+  label: 'Ecom Order Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Ecom Order Number',
+    position: 50 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Ecom Order Number'
+  EcomOrderNo;
+  
+  @UI.identification: [ {
+  position: 60 ,
+  label: 'Invoice no'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Invoice no',
+    position: 60 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Invoice no'
+  InvoiceNo;
+
+  @UI.identification: [ {
+  position: 70 ,
+  label: 'Response Type'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Response Type',
+    position: 70 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Response Type'
+  ResponseTy;
+
+  @UI.identification: [ {
+    position: 80 ,
+    label: 'Declaration no'
+    } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Declaration no',
+    position: 80 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Declaration no'
+  DeclareNo;
+
+  @UI.identification: [ {
+    position: 90 ,
+    label: 'Request No'
+    } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Request No',
+    position: 90 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Request No'
+  RequestNo;
+
+  @UI.identification: [ {
+   position: 100 ,
+   label: 'Dec Version'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Dec Version',
+    position: 100 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Dec Version'
+  DecVersion;
+
+  @UI.identification: [ {
+   position: 110 ,
+   label: 'Dec Ver Status Date'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Dec Ver Status Date',
+    position: 110 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Dec Ver Status Date'
+  DecDatest;
+
+  @UI.identification: [ {
+   position: 120 ,
+   label: 'Dec Ver Status'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Dec Ver Status',
+    position: 120 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Dec Ver Status'
+  DecStatus;
+
+  @UI.identification: [ {
+   position: 130 ,
+   label: 'Transaction Type'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Transaction Type',
+    position: 130 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Transaction Type'
+  TranscType;
+  
+   @UI.identification: [ {
+   position: 140 ,
+   label: 'Job Scheduled Status'
+   } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '10%',
+  label: 'Job Scheduled Status',
+    position: 140 ,
+    importance: #MEDIUM
+     } ]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Job Scheduled Status'
+  JobScheduled;
+  
+
+}

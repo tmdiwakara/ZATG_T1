@@ -1,0 +1,36 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain S4 - IS Mapping Table",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_CA_MAPPING_O4",
+    "serviceName": "Z_UI_CA_MAPPING_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "MappingS",
+    "name": "S4 - IS Mapping Table",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {
+      "initialLoad": "disabled"
+    },
+    "objectPages": [
+      {
+        "entitySet": "MappingS",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "Mapping",
+        "tableType": "gridTable",
+        "selectionMode": "single",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

@@ -1,0 +1,8 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_MDA_Material_Season //alias <alias_name>
+{
+  use create;
+  use action processExcel;
+}

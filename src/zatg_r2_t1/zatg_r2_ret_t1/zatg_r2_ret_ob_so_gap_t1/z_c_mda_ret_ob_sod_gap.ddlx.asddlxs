@@ -1,0 +1,18 @@
+@Metadata.layer: #PARTNER
+@UI: {
+  headerInfo: {
+    typeName: 'Send SOD Data to GAP',
+    typeNamePlural: 'Send SOD Data to GAP'
+  }
+}
+@UI.presentationVariant: [{ maxItems: 500, visualizations: [{ type: #AS_LINEITEM }] }]
+annotate entity Z_R_RET_OB_SO_GAP with
+{   
+   @UI:{ selectionField: [{ position: 10  }],
+        lineItem: [{ position: 10  } ],
+        identification: [{ label: 'Country' }],
+        lineItem: [{importance: #HIGH  }] }
+        @EndUserText.label: 'Country'
+        @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_RET_OB_SOD_GAP_CTRYVH', element: 'Source' }, useForValidation: true }]
+  Country;
+}

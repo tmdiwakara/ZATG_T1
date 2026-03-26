@@ -1,0 +1,109 @@
+managed implementation in class ZCL_BP_MDA_PROD_REG unique;
+strict;
+
+define behavior for Z_R_MDA_PROD_REG alias ProdReg
+persistent table zprodreg with additional save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Material, Brand, Barcode, vpn;
+
+  create;
+  update;
+  delete;
+
+  static action LoadExcelContent_ProdRegInfo parameter Z_A_CA_FILE_INFO;
+  static action DeleteUserInvalidRecords;
+
+  mapping for zprodreg
+    {
+      Material                       = material;
+      Material_E                     = material_error;
+      vpn                            = vpn;
+      CreatedAt                      = created_at;
+      CreatedBy                      = created_by;
+      ImportCode                     = import_code;
+      HSExportCodeforKSA             = stawn_exp_ksa;
+      KSARegistrationStatusSABERSA   = mmsta_ksa_saber;
+      KSARegistrationStatusSABERSA_E = mmsta_ksa_saber_error;
+      KSACertificateNumberSABERSASO  = certnum_ksa_saber;
+      KSASpecificValiditySABERSASO   = validity_ksa_saber;
+      KSASpecificValiditySABERSASO_E = validity_ksa_saber_error;
+      KSAAlertSABER                  = ksa_alert_saber;
+      KSARegistrationStatusGSO       = mmsta_ksa_gso;
+      KSARegistrationStatusGSO_E     = mmsta_ksa_gso_error;
+      KSACertificateNumberGSO        = certnum_ksa_gso;
+      KSASpecificValidityGSO         = validity_ksa_gso;
+      KSASpecificValidityGSO_E       = validity_ksa_gso_error;
+      KSAAlertGSO                    = ksa_alert_gso;
+      KSARegistrationStatusSFDA      = mmsta_ksa_sfda;
+      KSARegistrationStatusSFDA_E    = mmsta_ksa_sfda_error;
+      KSACertificateNumberSFDA       = certnum_ksa_sfda;
+      KSASpecificValiditySFDA        = validity_ksa_sfda;
+      KSASpecificValiditySFDA_E      = validity_ksa_sfda_error;
+      KSAAlertSFDA                   = ksa_alert_sfda;
+      HSExportCodeforKuwait          = stawn_exp_kwt;
+      KuwaitMOHRegistrationStatus    = mmsta_kwt_moh;
+      KuwaitMOHRegistrationStatus_E  = mmsta_kwt_moh_error;
+      KuwaitCertificateNumberMOH     = certnum_kwt_moh;
+      KuwaitSpecificValidityMOH      = validity_kwt_moh;
+      KuwaitSpecificValidityMOH_E    = validity_kwt_moh_error;
+      KuwaitAlertMOH                 = kuwait_alert_moh;
+      KuwaitPAIRegistrationStatus    = mmsta_kwt_pai;
+      KuwaitPAIRegistrationStatus_E  = mmsta_kwt_pai_error;
+      KuwaitCertificateNumberPAI     = certnum_kwt_pai;
+      KuwaitSpecificValidityPAI      = validity_kwt_pai;
+      KuwaitAlertPAI                 = kuwait_alert_pai;
+      KuwaitSpecificValidityPAI_E    = validity_kwt_pai_error;
+      HSExportCodeforBahrain         = stawn_exp_bhr;
+      BahrainMOHRegistrationStatus   = mmsta_bhr_moh;
+      BahrainMOHRegistrationStatus_E = mmsta_bhr_moh_error;
+      BahrainCertificateNumberMOH    = certnum_bhr_moh;
+      BahrainSpecificValidityMOH     = validity_bhr_moh;
+      BahrainSpecificValidityMOH_E   = validity_bhr_moh_error;
+      BahrainAlertMOH                = bahrain_alert_moh;
+      QatarQOSRegistrationStatus     = mmsta_qa_qos;
+      QatarQOSRegistrationStatus_E   = mmsta_qa_qos_error;
+      HSExportCodeforQatar           = stawn_exp_qa;
+      QatarCertificateNumberQOS      = certnum_qa_qos;
+      QatarSpecificValidityQOS       = validity_qa_qos;
+      QatarSpecificValidityQOS_E     = validity_qa_qos_error;
+      QatarAlertQAS                  = qatar_alert_qas;
+      OmanMQCRegistrationStatus      = mmsta_omn_mqc;
+      OmanMQCRegistrationStatus_E    = mmsta_omn_mqc_error;
+      HSExportCodeforOman            = stawn_exp_omn;
+      OmanCertificateNumberMQC       = certnum_omn_mqc;
+      OmanSpecificValidityMQC        = validity_omn_mqc;
+      OmanSpecificValidityMQC_E      = validity_omn_mqc_error;
+      OmanAlertMQC                   = oman_alert_mqc;
+      UAEDMRegistrationStatus        = mmsta_uae_dm;
+      UAEDMRegistrationStatus_E      = mmsta_uae_dm_error;
+      HSExportCodeforUAEDM           = stawn_exp_uae_dm;
+      UAECertificateNumberDM         = certnum_uae_dm;
+      UAESpecificValidityDM          = validity_uae_dm;
+      UAESpecificValidityDM_E        = validity_uae_dm_error;
+      UAEAlertDM                     = uae_alert_dm;
+      UAEMoIATRegistrationStatus     = mmsta_uae_moiat;
+      UAEMoIATRegistrationStatus_E   = mmsta_uae_moiat_error;
+      HSExportCodeforUAEMoIAT        = stawn_exp_uae_moiat;
+      UAECertificateNumberMoIAT      = certnum_uae_moiat;
+      UAESpecificValidityMoIAT       = validity_uae_moiat;
+      UAESpecificValidityMoIAT_E     = validity_uae_moiat_error;
+      UAEAlertMoIAT                  = uae_alert_moiat;
+      LastChangedAt                  = last_changed_at;
+      LastChangedBy                  = last_changed_by;
+      NotifyingBody                  = notifying_body;
+      PCEndDate                      = pc_end_date;
+      PCEndDate_E                    = pc_end_date_error;
+      PCNumber                       = pc_number;
+      PCStartDate                    = pc_start_date;
+      PCStartDate_E                  = pc_start_date_error;
+      TestReportEndDate              = test_report_end_date;
+      TestReportEndDate_E            = test_report_end_date_error;
+      TestReportNumber               = test_report_number;
+      TestReportStartDate            = test_report_start_date;
+      TestReportStartDate_E          = test_report_start_date_error;
+      TestingBody                    = testing_body;
+      RecordStatus                   = record_status;
+    }
+}

@@ -1,0 +1,5 @@
+CLASS zcl_bp_refx_taxcode DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_refx_taxcode.
+ENDCLASS.
+
+CLASS zcl_bp_refx_taxcode IMPLEMENTATION.
+ENDCLASS.

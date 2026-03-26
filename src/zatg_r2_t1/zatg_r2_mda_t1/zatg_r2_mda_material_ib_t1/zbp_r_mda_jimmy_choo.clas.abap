@@ -1,0 +1,5 @@
+CLASS zbp_r_mda_jimmy_choo DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_jimmy_choo.
+ENDCLASS.
+
+CLASS zbp_r_mda_jimmy_choo IMPLEMENTATION.
+ENDCLASS.

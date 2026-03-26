@@ -1,0 +1,49 @@
+@Metadata.layer: #CORE
+
+annotate entity Z_C_RTR_PAYMNT_FILE
+    with 
+{
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  //@Consumption.valueHelpDefinition: [{ entity: { name: '/BSNAGT/H_RECEIVERID', element: 'RicefID'}, useForValidation: true }]
+  BankName;
+  
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @Consumption.filter.hidden: true
+  SequenceNumber;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @Consumption.filter.hidden: true
+  DataType;
+  
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @Consumption.filter.hidden: true
+  DataText;
+    
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 50 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 60 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 70 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 80 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+}

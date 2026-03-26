@@ -1,0 +1,28 @@
+/*&---------------------------------------------------------------------*
+*& Behavior Definision Z_A_MDA_BPOUNASSATTACHIN                         *
+*&---------------------------------------------------------------------*
+*& Title        :  Ounass Vendor Portal Inbound Interface S4 HANA
+*& Item Ref     :  RICEF MDG_MDA-IB-I0007
+*& Date         :  08/07/2025
+*& Author       :  Sharmaan Fakhir / TM6750                            *
+*&---------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                     *
+*&---------------------------------------------------------------------*
+*& Date         Programmer    Request #   Description                  *
+*&---------------------------------------------------------------------*
+*& 18/06/2025   Sharmaan F    DS4K901749  Initial Development          *
+*&---------------------------------------------------------------------*/
+
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_MDA_BPOunassAttachIn with control //alias <alias_name>
+{
+association Itm;
+}
+
+define behavior for Z_A_MDA_BPOunassAttachItmIn with control //alias <alias_name>
+{
+association _Attachment;
+}

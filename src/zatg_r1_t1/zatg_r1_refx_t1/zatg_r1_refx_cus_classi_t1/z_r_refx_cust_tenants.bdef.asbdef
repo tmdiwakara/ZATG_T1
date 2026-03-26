@@ -1,0 +1,17 @@
+managed implementation in class zcl_bp_refx_cust_tenants unique;
+strict ;
+define behavior for Z_R_REFX_CUST_TENANTS
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+ field ( readonly : update ) SourceLedger ;
+ field ( readonly : update ) Ledger ;
+  field ( readonly : update ) FiscalYear ;
+   field ( readonly : update ) AccountingDocument ;
+    field ( readonly : update ) CompanyCode ;
+  create;
+  update;
+
+
+}

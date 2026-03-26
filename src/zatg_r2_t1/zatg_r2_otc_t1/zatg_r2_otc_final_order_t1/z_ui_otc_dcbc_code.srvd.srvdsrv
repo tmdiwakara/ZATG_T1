@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_OTC_DCBC_CODE'
+define service Z_UI_OTC_DCBC_CODE {
+  expose Z_C_OTC_DCBC_CODE as BPCodes_DCBC;
+}

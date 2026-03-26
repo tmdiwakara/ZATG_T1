@@ -1,0 +1,29 @@
+managed implementation in class zcl_bp_ptp_damagewfuser unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DAMAGEWFUSER alias WFUser
+persistent table zptp_dmg_wf_user
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) WFType, ResponsiblePerson, WFUserRole;
+  field ( readonly ) Createdat, Createdby, Lastchangedat, Lastchangedby;
+  create;
+  update;
+  delete;
+
+  determination after_create on save { create; }
+
+  mapping for zptp_dmg_wf_user
+    {
+      WFType            = wf_type;
+      WFUserRole        = wf_urole;
+      ResponsiblePerson = responsible_person;
+      Manager           = manager;
+      WFUser            = wf_user;
+      Createdby         = createdby;
+      Createdat         = createdat;
+      Lastchangedby     = lastchangedby;
+      Lastchangedat     = lastchangedat;
+    }
+}

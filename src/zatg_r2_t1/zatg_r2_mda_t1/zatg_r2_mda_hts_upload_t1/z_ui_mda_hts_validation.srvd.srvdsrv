@@ -1,0 +1,6 @@
+@EndUserText.label: 'HTS Data Validation Service'
+define service Z_UI_MDA_HTS_VALIDATION {
+  expose Z_C_HTS_VALIDATION          as HTSValidation;
+  expose Z_I_HTS_VALIDATION_TEMPLATE as HTSValidationUpload;
+  expose Z_I_HTS_VALIDATION_REPORT   as HTSValidationDownload;
+}

@@ -1,0 +1,16 @@
+@EndUserText.label: 'PO Mass Upload - All Upload Types'
+define service Z_UI_PTP_POMASS {
+  expose Z_C_PTP_PROD_REG               as ProductRegistration;
+  expose Z_I_PTP_PURCHINFO              as PurchasingInfoRecords;
+  expose Z_I_PTP_STO                    as StockTransportOrders;
+  expose Z_I_PTP_PO                     as PurchaseOrders;
+  expose Z_I_PTP_COND_CONTRACT          as ConditionContracts;
+  expose Z_I_PTP_REORDER_PO             as ReOrderPurchaseOrders;
+  expose Z_I_PTP_MATERIAL_UPDATE        as MaterialUpdate;
+  expose Z_C_PTP_MATERIAL_MASTER        as MaterialMaster;
+  expose Z_C_PTP_MATERIAL_POS           as MaterialPOS;
+  expose Z_C_PTP_MATERIAL_PLANT         as MaterialPlant;
+  expose Z_C_PTP_MaterialCharacteristic as MaterialCharacteristic;
+  expose Z_C_PTP_MATERIAL_SITEWISE      as MaterialSiteWise;
+  expose Z_I_PTP_PoUploadJob            as PoUploadJob;
+}

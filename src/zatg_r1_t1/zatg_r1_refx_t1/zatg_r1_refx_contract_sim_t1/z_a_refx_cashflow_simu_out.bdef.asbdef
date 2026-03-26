@@ -1,0 +1,13 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_REFX_CASHFLOW_SIMU_OUT  //alias <alias_name>
+{
+association _CashflowDetail;
+}
+
+define behavior for Z_A_REFX_CASHFLOW_DET
+{
+
+}

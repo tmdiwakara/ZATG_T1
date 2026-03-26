@@ -1,0 +1,5 @@
+CLASS zcl_bp_ca_file_upload DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_ca_file_upload.
+ENDCLASS.
+
+CLASS zcl_bp_ca_file_upload IMPLEMENTATION.
+ENDCLASS.

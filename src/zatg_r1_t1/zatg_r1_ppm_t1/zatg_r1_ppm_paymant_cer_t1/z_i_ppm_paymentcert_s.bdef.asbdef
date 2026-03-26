@@ -1,0 +1,70 @@
+managed with additional save implementation in class Z_BP_I_PPM_PAYMENTCERT_S unique;
+strict;
+with draft;
+
+define behavior for Z_I_PPM_PaymentCert_S alias PpmPaymentCertifAll
+draft table ZPPM_PCSTATU_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _PpmPaymentCert { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_PPM_PaymentCert alias PpmPaymentCert
+persistent table ZPPM_PCSTATUS
+draft table ZPPM_PCSTATUS_D
+etag master LastChangedAt
+lock dependent by _PpmPaymentCertifAll
+authorization dependent by _PpmPaymentCertifAll
+
+{
+  field ( mandatory : create )
+   PcStatus;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   PcStatus;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZPPM_PCSTATUS
+  {
+    PcStatus = PC_STATUS;
+    Descr = DESCR;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _PpmPaymentCertifAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Srv Def for Company & its Taxcode'
+define service Z_UI_RTL_COMP_TAXCODE {
+  expose Z_C_RTL_COMP_TAXCODE as CompanyTaxCode;
+}

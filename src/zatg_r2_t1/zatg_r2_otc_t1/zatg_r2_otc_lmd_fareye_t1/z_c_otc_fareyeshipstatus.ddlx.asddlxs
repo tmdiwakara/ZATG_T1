@@ -1,0 +1,107 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'FareyeShippingStatu', 
+    typeNamePlural: 'FareyeShippingStatus', 
+    title: {
+      type: #STANDARD, 
+      label: 'FAREYE Shipping status', 
+      value: 'Code'
+    }
+  }
+}
+annotate view Z_C_OTC_FAREYESHIPSTATUS with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyFareyeShippingStatu', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_OTC_FAREYESHIPSTATUS', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'FAREYE Shipping status', 
+    position: 1 
+  } ]
+  Code;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  StatusDescription;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Priority;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  FinalUpdate;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  @UI.lineItem: [ {
+    position: 5 
+  } ]
+  Active;
+  
+  @UI.identification: [ {
+    position: 6,
+    label: 'Created By' 
+  } ]
+  @UI.lineItem: [ {
+    position: 6,
+    label: 'Created By' 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 7,
+    label: 'Created At' 
+  } ]
+  @UI.lineItem: [ {
+    position: 7,
+    label: 'Created At' 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 8,
+    label: 'Last Changed By' 
+  } ]
+  @UI.lineItem: [ {
+    position: 8,
+    label: 'Last Changed By' 
+  } ]
+  LastChangedBy;
+  
+  @UI.identification: [ {
+    position: 9,
+    label: 'Last Changed At' 
+  } ]
+  @UI.lineItem: [ {
+    position: 9,
+    label: 'Last Changed At'
+  } ]
+  LastChangedAt;
+}

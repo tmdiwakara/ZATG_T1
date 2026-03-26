@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition For BrandCode'
+define service Z_ui_mda_BrandCode {
+  expose Z_C_MDA_BrandCode as BrandCode;
+}

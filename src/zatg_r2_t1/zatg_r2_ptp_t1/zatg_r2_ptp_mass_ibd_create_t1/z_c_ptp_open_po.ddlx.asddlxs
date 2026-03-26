@@ -1,0 +1,283 @@
+/*-----------------------------------------------------------*
+*CDS-View Change Tracking------------------------------------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_PTP_OPEN_PO                                  *
+*CDS Description : Annotation view for Open PO               *
+*------------------------------------------------------------*
+*Created/Changed by        |  Date      |Change#/Transport   *
+*Rishabh Agarwal (TM6751)  |  20250601  | DS4K901619         *
+*Description : Annotation view to control UI interface       *
+*------------------------------------------------------------*/
+@Metadata.layer: #CORE
+
+@UI: {
+    headerInfo: {
+        typeName: 'Open PO',
+        typeNamePlural: 'Open POs',
+        title: {
+            type: #STANDARD, value: 'PurchaseOrder'
+        },
+        description: { value: 'OrdItm' }
+    }
+ }
+@UI.updateHidden: true
+@UI.createHidden: true
+annotate entity Z_C_PTP_OPEN_PO with
+{
+
+  @UI.facet: [
+       {
+           id: 'Open PO',
+           purpose: #HEADER,
+           type: #HEADERINFO_REFERENCE,
+           position: 10,
+           targetQualifier: 'PurchaseOrder'
+       },
+
+       {
+            label: 'Record Information',
+            id: 'GeneralInfo',
+            type: #COLLECTION,
+            position: 10
+       },
+
+       {
+  //            label: 'General',
+            id: 'PurchaseOrder',
+            type: #IDENTIFICATION_REFERENCE,
+            purpose: #STANDARD,
+            parentId: 'GeneralInfo',
+            position: 10
+        } ]
+
+
+  @EndUserText.label: 'Purchase Order'
+  @UI.selectionField: [{ position: 90 }]
+  @UI.identification: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Purch. Order', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchaseOrderItemAPI01', element: 'PurchaseOrder'} }]
+  PurchaseOrder;
+
+  @EndUserText.label: 'Order Item'
+  @UI.lineItem: [{ position: 20, importance: #HIGH  }]
+  @UI.identification: [{ position: 20 }]
+  OrdItm;
+
+  @EndUserText.label: 'EAN'
+  @UI.lineItem: [{ position: 30, importance: #HIGH  }]
+  @UI.identification: [{ position: 30 }]
+  EAN11;
+
+//  @EndUserText.label: 'HS Code'
+//  @UI.lineItem: [{ position: 40, importance: #HIGH  }]
+//  @UI.identification: [{ position: 40 }]
+//  HTSCode;
+
+//  @EndUserText.label: 'COO'
+//  @UI.lineItem: [{ position: 50, importance: #HIGH  }]
+//  @UI.identification: [{ position: 50 }]
+//  COO;
+
+  @EndUserText.label: 'Serial number'
+  @UI.lineItem: [{ position: 60, importance: #LOW }]
+  @UI.identification: [{ position: 60 }]
+  SerialNo;
+
+  @EndUserText.label: 'Supplier'
+  @UI.lineItem: [{ position: 70, importance: #HIGH  }]
+  @UI.identification: [{ position: 70 }]
+  @UI.selectionField: [{ position: 20  }]
+  @Consumption.filter:{ mandatory:true, selectionType: #SINGLE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_SUPPLIER', element: 'Supplier'} }]
+  supplier;
+
+  @EndUserText.label: 'Supplier Name'
+  @UI.lineItem: [{ position: 80, importance: #HIGH  }]
+  @UI.identification: [{ position: 80 }]
+  SupplierName;
+
+  @EndUserText.label: 'Purchase Group'
+  @UI.lineItem: [{ position: 90, importance: #HIGH  }]
+  @UI.identification: [{ position: 90 }]
+  @UI.selectionField: [{ position: 60 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchaseOrderAPI01', element: 'PurchasingGroup'} }]
+  PurchGrp;
+
+  @EndUserText.label: 'Purchase Group Desc'
+  @UI.lineItem: [{ position: 100, importance: #LOW  }]
+  @UI.identification: [{ position: 100 }]
+  PurchGrpName;
+
+  @EndUserText.label: 'Brand'
+  @UI.lineItem: [{ position: 110, importance: #LOW  }]
+  @UI.identification: [{ position: 110 }]
+  @UI.selectionField: [{ position: 70 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Brand', element: 'Brand'} }]
+  Brand;
+
+  @EndUserText.label: 'Material'
+  @UI.lineItem: [{ position: 120, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 120 }]
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVH', element: 'Product'} }]
+  Material;
+
+  @EndUserText.label: 'Material Desc.'
+  @UI.lineItem: [{ position: 130, importance: #LOW  }]
+  @UI.identification: [{ position: 130 }]
+  MaterialDesc;
+
+  @EndUserText.label: 'VPN'
+  @UI.lineItem: [{ position: 140, importance: #LOW  }]
+  @UI.identification: [{ position: 140 }]
+  VPN;
+
+  @EndUserText.label: 'Colour'
+  @UI.lineItem: [{ position: 150, importance: #LOW  }]
+  @UI.identification: [{ position: 150 }]
+  Color;
+
+  @EndUserText.label: 'Size'
+  @UI.lineItem: [{ position: 160, importance: #LOW  }]
+  @UI.identification: [{ position: 160 }]
+  Size1;
+
+  @EndUserText.label: 'Season'
+  @UI.lineItem: [{ position: 170, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 170 }]
+  @UI.selectionField: [{ position: 80 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANT', element: 'Plant'} }]
+  ProductSeason;
+
+  @EndUserText.label: 'Collection'
+  @UI.lineItem: [{ position: 180, importance: #LOW  }]
+  @UI.identification: [{ position: 180 }]
+  ProductCollection;
+
+  @EndUserText.label: 'Plant Desc.'
+  @UI.lineItem: [{ position: 200, importance: #LOW  }]
+  @UI.identification: [{ position: 200 }]
+  PlantDesc;
+
+  @EndUserText.label: 'Sloc'
+  @UI.lineItem: [{ position: 210, importance: #LOW }]
+  @UI.identification: [{ position: 210 }]
+  Sloc;
+
+  @EndUserText.label: 'Sloc Name'
+  @UI.lineItem: [{ position: 220, importance: #LOW  }]
+  @UI.identification: [{ position: 220 }]
+  SlocName;
+
+  @EndUserText.label: 'Currency'
+  @UI.lineItem: [{ position: 230, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 230 }]
+  Currency;
+
+  @EndUserText.label: 'PO Price'
+  @UI.lineItem: [{ position: 240, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 240 }]
+  NetPrice;
+
+  @EndUserText.label: 'Order Qty'
+  @UI.lineItem: [{ position: 250, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 250 }]
+  OrderQty;
+  
+  @EndUserText.label: 'Balance Qty'
+  @UI.lineItem: [{ position: 251, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 251 }]
+  BalanceQty;
+
+  @EndUserText.label: 'UoM'
+  @UI.lineItem: [{ position: 251, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 251 }]
+  QuantityUnit;
+
+  @EndUserText.label: 'PO Del Date'
+  @UI.lineItem: [{ position: 260, importance: #MEDIUM  }]
+  @UI.identification: [{ position: 260 }]
+  PODelDate;
+
+  @EndUserText.label: 'Container Id'
+  @UI.lineItem: [{ position: 270, importance: #LOW  }]
+  @UI.identification: [{ position: 270 }]
+  ContainerId;
+
+  @EndUserText.label: 'Delivery Date'
+  @UI.lineItem: [{ position: 280, importance: #LOW  }]
+  @UI.identification: [{ position: 280 }]
+  DeliveryDate;
+
+  @EndUserText.label: 'Bill Of Lading'
+  @UI.lineItem: [{ position: 290, importance: #LOW  }]
+  @UI.identification: [{ position: 290 }]
+  BillOfLading;
+
+  @EndUserText.label: 'Invoice Ref No'
+  @UI.lineItem: [{ position: 300, importance: #LOW  }]
+  @UI.identification: [{ position: 300 }]
+  InvoiceRefNo;
+
+  @EndUserText.label: 'Bill Of Entry'
+  @UI.lineItem: [{ position: 310, importance: #LOW  }]
+  @UI.identification: [{ position: 310 }]
+  BillOfEntry;
+
+  @EndUserText.label: 'Mode Of Shipment'
+  @UI.lineItem: [{ position: 320, importance: #LOW  }]
+  @UI.identification: [{ position: 320 }]
+  ModeOfShip;
+
+  @EndUserText.label: 'Declaration No'
+  @UI.lineItem: [{ position: 330, importance: #LOW  }]
+  @UI.identification: [{ position: 330 }]
+  DeclarationNo;
+
+  @EndUserText.label: 'Hu External ID'
+  @UI.lineItem: [{ position: 340, importance: #LOW  }]
+  @UI.identification: [{ position: 340 }]
+  HuExternalID;
+
+  @EndUserText.label: 'Packing Qty'
+  @UI.lineItem: [{ position: 350, importance: #LOW  }]
+  @UI.identification: [{ position: 350 }]
+  PackingQty;
+
+  @EndUserText.label: 'Plant'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 190, importance: #LOW  }]
+  @UI.identification: [{ position: 190 }]
+  @Consumption.filter:{ mandatory:true, selectionType: #SINGLE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANT', element: 'Plant'} }]
+  Plant;
+
+  @EndUserText.label: 'Po Type'
+  @UI.selectionField: [{ position: 40 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingDocumentType', element: 'PurchasingDocumentType'} }]
+  PoType;
+
+  @EndUserText.label: 'Purchase Org'
+  @UI.selectionField: [{ position: 90 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization'} }]
+  PurchOrg;
+
+  @EndUserText.label: 'Document Date'
+  @UI.selectionField: [{ position: 100 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  DocDate;
+
+  @EndUserText.label: 'Created By'
+  @UI.selectionField: [{ position: 110 }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchaseOrderAPI01', element: 'CreatedByUser'} }]
+  CreatedBy;
+
+}

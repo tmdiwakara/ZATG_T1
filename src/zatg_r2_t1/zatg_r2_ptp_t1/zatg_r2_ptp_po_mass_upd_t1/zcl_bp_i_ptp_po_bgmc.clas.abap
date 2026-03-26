@@ -1,0 +1,5 @@
+CLASS zcl_bp_i_ptp_po_bgmc DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_i_ptp_po.
+ENDCLASS.
+
+CLASS zcl_bp_i_ptp_po_bgmc IMPLEMENTATION.
+ENDCLASS.

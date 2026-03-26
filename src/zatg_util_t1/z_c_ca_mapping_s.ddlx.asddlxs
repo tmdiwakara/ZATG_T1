@@ -1,0 +1,43 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'MappingS'
+  }
+}
+annotate view Z_C_CA_MAPPING_S with
+{
+  @UI.facet: [ {
+    id: 'Transport',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Transport',
+    position: 1 ,
+    hidden: #(HideTransport)
+  },
+  {
+    id: 'Z_I_CA_MAPPING',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'ATG   Mapping Table V2',
+    position: 2 ,
+    targetElement: '_Mapping'
+  } ]
+  @UI.lineItem: [ {
+    position: 1
+  } ]
+  SingletonID;
+
+  @UI.hidden: true
+  HideTransport;
+
+  @UI.identification: [ {
+    position: 2 ,
+    importance: #HIGH
+  },
+  {
+    type: #FOR_ACTION,
+    dataAction: 'SelectCustomizingTransptReq',
+    label: 'Select Transport'
+  } ]
+  TransportRequestID;
+}

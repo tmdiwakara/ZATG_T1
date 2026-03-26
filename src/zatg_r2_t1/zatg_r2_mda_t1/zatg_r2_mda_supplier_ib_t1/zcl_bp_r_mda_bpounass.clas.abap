@@ -1,0 +1,5 @@
+CLASS zcl_bp_r_mda_bpounass DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_bpounass.
+ENDCLASS.
+
+CLASS zcl_bp_r_mda_bpounass IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Source List Create'
+define service Z_UI_OTC_SRCLISTCREATE {
+  expose Z_I_OTC_SOURCELISTMATNRPARAM as SLParam;
+  expose Z_I_OTC_SOURCELISTMATERIAL   as ExcelUpload;
+}

@@ -1,0 +1,33 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_ProjCostValuationData with
+{
+  @EndUserText.label: 'Report Number'
+  ReportNumber;
+  @EndUserText.label: 'WBS Element'
+  WBSElement;
+  @EndUserText.label: 'Cumulative Certified to Date'
+  CumulCertifToDate;
+  @EndUserText.label: 'Previously Certified'
+  PreviouslyCertified;
+  @EndUserText.label: 'Movement'
+  Movement;
+  @EndUserText.label: 'Cumulative Internal Value '
+  CumulInternalValuation;
+  @EndUserText.label: 'Previous Internal Valuation'
+  PrevInternalValuation;
+  @EndUserText.label: 'Current Month Value'
+  CurrentMonthValue;
+  @EndUserText.label: 'Work in Progress (WIP)'
+  WorkInProgress;
+  @EndUserText.label: 'Interdivision Certification Deduction '
+  InterDivCertifDeduction;
+  @EndUserText.label: 'Overclaims'
+  Overclaims;
+  @EndUserText.label: 'Underclaims'
+  Underclaims;
+  @EndUserText.label: 'Sundry Income '
+  SundryIncome;
+
+
+
+}

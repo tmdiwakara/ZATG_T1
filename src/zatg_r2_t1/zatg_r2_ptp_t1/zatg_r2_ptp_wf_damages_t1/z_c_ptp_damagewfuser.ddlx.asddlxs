@@ -1,0 +1,93 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo:{
+    title:{ type: #STANDARD, value: 'WFUserRole'},
+    description:{type: #STANDARD, value: 'ResponsiblePersonName'},
+    typeName: 'Incident User',
+    typeNamePlural: 'Incident Users'
+}
+
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'Lastchangedat', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+ }]
+annotate entity Z_C_PTP_DAMAGEWFUSER with
+{
+  @UI.facet: [
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  },
+  {
+  id: 'SysInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'System Information',
+  position: 20,
+  targetQualifier: 'SysGroup'
+  }]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGEWFTYPEVH', element: 'WFType' }, useForValidation: false}]
+  WFType;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  WFUserRole;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true,
+                                additionalBinding: [{ element: 'DefaultEmailAddress', localElement: 'WFUser', usage: #RESULT }]}]
+  @UI.selectionField: [{ position: 30 }]
+  ResponsiblePerson;
+
+  @UI.hidden: true
+  ResponsiblePersonName;
+  
+  @UI.hidden: true
+  ManagerName;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 31 }]
+  WFUser;
+  
+  @UI.selectionField: [{ position: 32 }]
+  @UI.lineItem: [{ position: 32 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 32 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Manager;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Createdby;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Createdat;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Lastchangedby;
+
+  @UI.lineItem: [{ position: 80 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  Lastchangedat;
+
+  @UI.hidden: true
+  CreatedbyName;
+
+  @UI.hidden: true
+  LastchangedbyName;
+
+}

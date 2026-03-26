@@ -1,0 +1,44 @@
+@Metadata.layer: #CUSTOMER
+annotate entity Z_C_OTC_MNGDECLMAIL with
+{
+  @UI.facet: [ {
+  id: 'MNGDECLMAIL',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Manage Declaration Emails',
+  position: 1
+  } ]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10, importance: #HIGH }]
+   @Consumption.valueHelpDefinition:
+    [{ distinctValues: true , label: 'Customer', entity: {   name: 'I_Customer' ,   element: 'Customer'  } ,
+    additionalBinding: [{ localElement: 'CaName' , element: 'BusinessPartnerName1' }]
+  }]
+  @Consumption.filter.selectionType: #SINGLE
+  @EndUserText.label: 'Customer'
+  Carrier;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  CaName;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  Email;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  CreatedBy;
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  CreatedAt;
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  LastChangedBy;
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  LastChangedAt;
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  @EndUserText.label: 'Active'
+//  @Consumption.filter.defaultValue: 'true'
+  Active;
+
+}

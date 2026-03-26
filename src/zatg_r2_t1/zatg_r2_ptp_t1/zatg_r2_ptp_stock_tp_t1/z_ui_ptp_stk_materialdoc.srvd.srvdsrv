@@ -1,0 +1,5 @@
+@EndUserText.label: 'Serv Def Material Doc Stock'
+define service Z_UI_PTP_STK_MATERIALDOC {
+  expose Z_C_PTP_STK_MATERIALDOC as MaterialDocStock;
+  expose Z_I_PTP_PLANTS          as Plants;
+}

@@ -1,0 +1,24 @@
+managed implementation in class zcl_r_bp_refx_cust_noted_item unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_CUST_NOTED_ITEM //alias <alias_name>
+//persistent table <???>
+with unmanaged save
+lock master
+authorization master ( global )
+//etag master <field_name>
+{
+  //create;
+  //update;
+  //delete;
+
+field ( readonly )
+    CompanyCode,
+    AccountNumber,
+    DocumentNumber,
+    FiscalYear,
+    SplGLIndicator,
+    Item;
+
+  static action PostNotedItem deep parameter z_a_refx_noteditem_formin result [0..*] z_a_refx_noteditem_formout;
+}

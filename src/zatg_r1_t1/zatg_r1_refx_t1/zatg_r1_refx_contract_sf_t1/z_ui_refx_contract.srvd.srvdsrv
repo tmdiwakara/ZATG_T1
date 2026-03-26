@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for contract'
+define service Z_UI_REFX_CONTRACT {
+  expose Z_R_REFX_CONTRACT as Contract;
+}

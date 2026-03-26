@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Partner Function update'
+define service Z_UI_OTC_PARNR_ADDRS_UPD {
+  expose Z_C_OTC_PARNR_ADDRS_UPD as PartnerAddress;
+}

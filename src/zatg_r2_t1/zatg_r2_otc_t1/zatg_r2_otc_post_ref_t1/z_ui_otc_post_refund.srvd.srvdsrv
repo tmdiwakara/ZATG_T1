@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Post refund'
+define service Z_UI_OTC_POST_REFUND {
+  expose Z_C_OTC_POST_REFUND as PostRefund;
+}

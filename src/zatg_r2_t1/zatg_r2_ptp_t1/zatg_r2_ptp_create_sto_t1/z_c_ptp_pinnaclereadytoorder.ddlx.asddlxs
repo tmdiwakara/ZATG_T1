@@ -1,0 +1,130 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Ready-To-Order',
+    typeNamePlural: 'Ready-To-Order Items',
+    title: {
+      type: #STANDARD,
+      value: 'VariantMaterial'
+    }
+  }
+}
+annotate view Z_C_PTP_PinnacleReadyToOrder with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      type: #COLLECTION,
+      label: 'General Information'
+    },
+    {
+      id: 'MaterialDetails',
+      type: #FIELDGROUP_REFERENCE,
+      targetQualifier: 'MaterialInfo',
+      label: 'Material Details'
+    }
+  ]
+
+  @UI.hidden: true
+  NodeId;
+
+  @UI.hidden: true
+  ParentNodeId;
+
+  @UI.hidden: true
+  HierarchyLevel;
+
+  @UI.hidden: true
+  GenericMaterial;
+
+  @UI.hidden: true
+  DrillState;
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 10 }]
+  VariantMaterial;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  @UI.identification: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 20 }]
+ // @Consumption.filter.mandatory: true
+  Brand;
+
+  //@UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 30 }]
+  //@Consumption.filter.mandatory: true
+  //@Consumption.valueHelpDefinition: 
+  //[{  entity: {   name: 'Z_I_PTP_SupplierPlantVH' ,  element: 'Plant'  }     }] 
+  Plant;
+    
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.identification: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 30 }]
+  //@Consumption.filter.mandatory: true
+  @Consumption.valueHelpDefinition: 
+  [{  entity: {   name: 'Z_I_PTP_SupplierPlantVH' ,  element: 'Plant'  }     }] 
+  SupplierPlant;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @UI.identification: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 40 }]
+  StorageLocation;
+
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem: [{ position: 70, importance: #HIGH }]
+  @UI.identification: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 70 }]
+  MaterialHierarchyCategory;
+
+  @UI.lineItem: [{ position: 50, importance: #MEDIUM }]
+  @UI.identification: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 50 }]
+  Season;
+
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  @UI.identification: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 60 }]
+  ColorSize;
+
+  @UI.lineItem: [{ position: 80, importance: #HIGH }]
+  @UI.identification: [{ position: 80 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 80 }]
+  @Consumption.filter.selectionType: #SINGLE
+  MaterialDescription;
+  
+  @UI.lineItem: [{ position: 81, importance: #HIGH }]
+  @UI.identification: [{ position: 81 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 81 }]
+  ProductImgName;
+
+  @UI.lineItem: [{ position: 90, importance: #MEDIUM }]
+  @UI.identification: [{ position: 90 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 90 }]
+  @Consumption.filter.selectionType: #SINGLE
+  Gender;
+
+  @UI.lineItem: [{ position: 100, importance: #MEDIUM }]
+  @UI.identification: [{ position: 100 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 100 }]
+  @Consumption.filter.selectionType: #SINGLE
+  Colour;
+
+  @UI.lineItem: [{ position: 110, importance: #MEDIUM }]
+  @UI.identification: [{ position: 110 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 110 }]
+  @Consumption.filter.selectionType: #SINGLE
+  Class;
+
+  @UI.lineItem: [{ position: 120, importance: #LOW }]
+  @UI.identification: [{ position: 120 }]
+  @UI.fieldGroup: [{ qualifier: 'MaterialInfo', position: 120 }]
+  @Consumption.filter.selectionType: #SINGLE
+  COO;
+}

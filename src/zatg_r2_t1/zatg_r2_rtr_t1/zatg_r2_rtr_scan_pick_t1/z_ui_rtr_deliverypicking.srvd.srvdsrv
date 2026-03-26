@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition'
+define service Z_UI_RTR_DELIVERYPICKING {
+  expose Z_R_RTR_DELIVERYPICKING as DeliveryPicking;
+  expose Z_CE_RTR_PRINT_OBD_FORM as PrintOBDForm;
+}

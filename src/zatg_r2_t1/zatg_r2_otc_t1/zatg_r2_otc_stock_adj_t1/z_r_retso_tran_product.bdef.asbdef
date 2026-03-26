@@ -1,0 +1,15 @@
+managed implementation in class zcl_bp_retso_tran_product unique;
+strict;
+
+define behavior for Z_R_RETSO_TRAN_PRODUCT //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  action calling_adobe_form;
+
+  field ( readonly : update ) PurchasingDocument;
+  create;
+  update;
+  delete;
+}

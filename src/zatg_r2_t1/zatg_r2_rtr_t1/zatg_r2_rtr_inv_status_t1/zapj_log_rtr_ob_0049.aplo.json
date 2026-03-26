@@ -1,0 +1,14 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Job Log for RTR-OB-I0049",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "subobjects": [
+    {
+      "name": "ZSUBOBJ_I0049",
+      "description": "Subobject for Open Text VIM Status RTR-OB-I0049"
+    }
+  ]
+}

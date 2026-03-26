@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Uda Data Upload'
+define service Z_api_mda_uda_data_upload {
+  expose Z_I_MDA_UDA_DATA_UPLOAD;
+}

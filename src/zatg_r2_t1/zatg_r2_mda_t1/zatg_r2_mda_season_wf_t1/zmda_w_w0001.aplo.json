@@ -1,0 +1,18 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Log Object for MDA-W-W001",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "subobjects": [
+    {
+      "name": "JOB_SN_APPROVE",
+      "description": "Season Approve Job"
+    },
+    {
+      "name": "JOB_SN_UPDATE",
+      "description": "Season Update Job"
+    }
+  ]
+}

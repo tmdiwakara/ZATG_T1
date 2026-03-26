@@ -1,0 +1,12 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_RET_PHYSINVTORY alias ParamEntity
+{
+  //association Materails;
+}
+
+//define behavior for Z_A_RET_PHYSINVTORY_MATNR alias Materails
+//{
+//}

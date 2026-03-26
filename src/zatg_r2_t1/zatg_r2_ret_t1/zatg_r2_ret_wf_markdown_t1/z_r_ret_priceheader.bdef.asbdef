@@ -1,0 +1,20 @@
+managed implementation in class zbp_r_ret_priceheader unique ;
+strict;
+
+define behavior for Z_R_RET_PRICEHEADER alias Price_Plan //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) PricePlanId;
+
+  create;
+  update;
+  delete;
+
+  function get_Consoli_Data result [0..*] Z_A_RET_PRICEPLAN_CONSOLIDATE;
+  function get_Brand_Data result [0..*] Z_A_RET_PRICEPLAN_BRAND;
+  function get_Season_Data result [0..*] Z_A_RET_PRICEPLAN_SEASON;
+  function get_Depth_Data result [0..*] Z_A_RET_PRICEPLAN_DEPTH;
+
+}

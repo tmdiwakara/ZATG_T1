@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Custom Event for Sync Log",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "z",
+  "producer": "P7E1F0350514F6B396D5D597A560077EF",
+  "producerVersion": "0001",
+  "boName": "syncinfo",
+  "boOperation": "create",
+  "producerType": "z.syncinfo.create.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "ZR_CA_SYNC_INFO",
+      "entityEventName": "SYNCINFOEVENT"
+    }
+  ]
+}

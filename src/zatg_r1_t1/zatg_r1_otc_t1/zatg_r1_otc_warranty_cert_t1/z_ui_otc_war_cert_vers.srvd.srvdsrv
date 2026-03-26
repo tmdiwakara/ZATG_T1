@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Definition For BrandCode'
+define service Z_UI_OTC_WAR_CERT_VERS {
+  expose Z_C_OTC_WAR_CERT_VERS;
+  expose Z_C_OTC_WAR_CERT_ITEM_VERS;
+  expose I_DeliveryDocumentStdVH;
+  expose Z_CE_OTC_PRINT_WAR_CERT_FORM as PrintForm;
+  expose Z_C_OTC_WAR_CERT_HEAD;
+}

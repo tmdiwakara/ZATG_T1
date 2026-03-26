@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service definition for Z_C_EWM_PACKLIST'
+define service Z_UI_EWM_PACKLIST {
+  expose Z_C_EWM_PACKLIST     as packlist;
+  expose Z_I_EWM_INV_PREFIXVH as prefixVH;
+  expose Z_I_DELIVERYVH       as delvVH;
+}

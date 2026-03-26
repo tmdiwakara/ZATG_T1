@@ -1,0 +1,52 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Root Entity : Z_I_PTP_STO                                               *
+*Behavior Class : ZCL_BP_I_PTP_STO                                       *
+*Description : STO behavior providing Excel upload/download actions      *
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251021     | DS4K905788        --*
+*------------------------------------------------------------------------*/
+unmanaged implementation in class zcl_bp_i_ptp_sto unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_STO alias StockTransportOrder
+lock master
+authorization master ( global )
+{
+  // Read-only exposure of STO data
+  field ( readonly ) PurchaseOrder,
+                      PurchaseOrderItem,
+                      PurchaseOrderType,
+                      PurchasingOrganization,
+                      PurchasingGroup,
+                      SupplyingPlant,
+                      CompanyCode,
+                      ReceivingPlant,
+                      Material,
+                      OrderQuantity,
+                      PurchaseOrderQuantityUnit,
+                      OrderPriceUnit,
+                      PurchaseOrderItemCategory,
+                      Supplier,
+                      IsReturnsItem,
+                      PurchaseOrderDate,
+                      PurchaseOrderItemText,
+                      NetPriceAmount,
+                      DocumentCurrency,
+                      PurchasingProcessingStatus,
+                      CreatedByUser,
+                      CreationDate,
+                      SupplierNumber;
+
+  // Static action for Excel upload processing
+  static action ProcessSTOExcel
+    parameter Z_A_PTP_STO_PARAM
+    result [0..*] Z_A_PTP_STO_RESULT;
+
+  // Static action for template download
+  static action DownloadSTOTemplate
+    parameter Z_A_PTP_STO_DOWNLOAD
+    result [0..*] Z_A_PTP_STO_DNLD_RSLT;
+}

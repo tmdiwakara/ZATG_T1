@@ -1,0 +1,12 @@
+@EndUserText.label: 'Damage Incident'
+define service Z_UI_PTP_DAMAGEINCIDENT {
+  expose Z_C_PTP_DAMAGEINCIDENTHEADER   as IncidentHeader;
+  expose Z_C_PTP_DAMAGEINCIDENTITEM     as IncidentItem;
+  expose Z_C_PTP_WFDAMAGEHISTORY        as IncidentHistory;
+  expose Z_I_PTP_INCIDENTINDETAIL       as IncidentDetails;
+  expose Z_C_PTP_WFDAMAGEVENDOREMAIL    as VendorEmail;
+  expose Z_I_PTP_DAMAGEITEMSEARCH_PO    as ItemSearchPO;
+  expose Z_I_PTP_DAMAGEITEMSEARCH_SO    as ItemSearchSO;
+  expose Z_I_PTP_DAMAGEITEMSEARCH_DELV  as ItemSearchDELV;
+  expose Z_I_PTP_DAMAGEITEMSEARCH_MATDC as ItemSearchMATDC;
+}

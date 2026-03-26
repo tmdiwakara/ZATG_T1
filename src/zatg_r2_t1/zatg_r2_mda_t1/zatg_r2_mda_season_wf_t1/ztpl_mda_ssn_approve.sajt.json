@@ -1,0 +1,27 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Season Approve Template",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_MDA_SSN_APPROVE"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_ATI",
+        "value": ""
+      },
+      {
+        "name": "P_BEA",
+        "value": ""
+      },
+      {
+        "name": "P_OUN",
+        "value": ""
+      }
+    ]
+  }
+}

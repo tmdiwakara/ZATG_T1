@@ -1,0 +1,173 @@
+@Metadata.layer: #CORE
+
+@UI:{
+    headerInfo:{
+        typeName: 'Parameter Maintenance',
+        typeNamePlural: 'Parameters Maintenance',
+        title:{
+            type: #STANDARD,
+            value: 'RicefID'
+        },
+        description:{
+            value: 'PropSeq'
+        }
+    },
+    presentationVariant: [{ groupBy: [ 'RicefID' ], visualizations: [{type: #AS_LINEITEM}] }]
+}
+
+annotate entity Z_C_CA_PARAMETER with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+    id: 'ParamValInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Parameter Key/Value',
+    position: 20,
+    targetQualifier: 'ParamValGroup'
+  }, {
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_CA_PARAMRICEFVH', element: 'RicefID'}, useForValidation: false }]
+  RicefID;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_CA_PARAMACTIONCODEVH', element: 'ActionCode'}, additionalBinding: [{ element: 'RicefID', localElement: 'RicefID', usage: #FILTER_AND_RESULT }], useForValidation: false }]
+  ActionCode;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @Consumption.filter.hidden: true
+  PropSeq;
+
+  @UI.lineItem: [{ position: 140 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @Consumption.filter.hidden: true
+  PropertyData;
+
+  @UI.lineItem: [{ position: 150 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  @Consumption.filter.hidden: true
+  ParaComment;
+
+  @UI.lineItem: [{ position: 160 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60 }]
+  @Consumption.filter.hidden: true
+  Owner;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 10 }]
+  @Consumption.filter.hidden: true
+  PropName1;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 20 }]
+  @Consumption.filter.hidden: true
+  PropertyVal1;
+
+  @UI.lineItem: [{ position: 55 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 25 }]
+  @Consumption.filter.hidden: true
+  PropertyDesc1;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 30 }]
+  @Consumption.filter.hidden: true
+  PropName2;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 40 }]
+  @Consumption.filter.hidden: true
+  PropertyVal2;
+
+  @UI.lineItem: [{ position: 75 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 45 }]
+  @Consumption.filter.hidden: true
+  PropertyDesc2;
+
+  @UI.lineItem: [{ position: 80 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 50 }]
+  @Consumption.filter.hidden: true
+  PropName3;
+
+  @UI.lineItem: [{ position: 90 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 60 }]
+  @Consumption.filter.hidden: true
+  PropertyVal3;
+
+  @UI.lineItem: [{ position: 95 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 65 }]
+  @Consumption.filter.hidden: true
+  PropertyDesc3;
+
+  @UI.lineItem: [{ position: 100 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 70 }]
+  @Consumption.filter.hidden: true
+  PropName4;
+
+  @UI.lineItem: [{ position: 110 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 80 }]
+  @Consumption.filter.hidden: true
+  PropertyVal4;
+
+  @UI.lineItem: [{ position: 115 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 85 }]
+  @Consumption.filter.hidden: true
+  PropertyDesc4;
+
+  @UI.lineItem: [{ position: 120 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 90 }]
+  @Consumption.filter.hidden: true
+  PropName5;
+
+  @UI.lineItem: [{ position: 130 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 100 }]
+  @Consumption.filter.hidden: true
+  PropertyVal5;
+
+  @UI.lineItem: [{ position: 135 }]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 105 }]
+  @Consumption.filter.hidden: true
+  PropertyDesc5;
+
+  @UI.lineItem: [{ position: 170 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 180 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+}

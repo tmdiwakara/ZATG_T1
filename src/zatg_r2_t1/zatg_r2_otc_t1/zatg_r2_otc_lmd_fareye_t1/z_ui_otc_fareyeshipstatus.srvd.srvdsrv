@@ -1,0 +1,4 @@
+define service Z_UI_OTC_FAREYESHIPSTATUS {
+  expose Z_C_OTC_FAREYESHIPSTATUS_S as FareyeShippingStAll;
+  expose Z_C_OTC_FAREYESHIPSTATUS as FareyeShippingStatu;
+}

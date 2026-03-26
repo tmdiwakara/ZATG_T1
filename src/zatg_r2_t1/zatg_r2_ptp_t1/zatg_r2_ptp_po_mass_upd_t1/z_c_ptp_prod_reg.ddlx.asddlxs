@@ -1,0 +1,121 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Product Registration',
+    typeNamePlural: 'Product Registrations',
+    title: { type: #STANDARD, value: 'Material' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'Material', direction: #ASC }],
+    visualizations: [{type: #AS_LINEITEM}]
+  }]
+}
+
+//---------------------------------------------------------------------
+// Metadata Extension : Z_C_PTP_PROD_REG
+// Description        : UI annotations for Product Registration Upload
+// Transport          : DS4K905788
+// Author             : A.A. Vidura
+// Date               : 20251016
+// Functional Area    : PTP - PO Mass Upload
+//---------------------------------------------------------------------
+
+annotate view Z_C_PTP_PROD_REG with
+{
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.identification: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVH', element: 'Product' } }]
+  Material;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  @EndUserText.label: 'Kuwait MOH Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusKuwait_MOH;
+
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  @EndUserText.label: 'Kuwait PAI Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusKuwait_PAI;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @EndUserText.label: 'Bahrain MOH Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusBahrain_MOH;
+
+  @UI.selectionField: [{ position: 50 }]
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  @EndUserText.label: 'Oman MQC Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusOman_MQC;
+
+  @UI.selectionField: [{ position: 60 }]
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  @EndUserText.label: 'UAE DM Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusUAE_DM;
+
+  @UI.selectionField: [{ position: 70 }]
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  @EndUserText.label: 'UAE MOIAT Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusUAE_MOIAT;
+
+  @UI.selectionField: [{ position: 80 }]
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  @EndUserText.label: 'KSA SABER Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusKSA_SABER;
+
+  @UI.selectionField: [{ position: 90 }]
+  @UI.lineItem: [{ position: 90 }]
+  @UI.identification: [{ position: 90 }]
+  @EndUserText.label: 'KSA GSO Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusKSA_GSO;
+
+  @UI.selectionField: [{ position: 100 }]
+  @UI.lineItem: [{ position: 100 }]
+  @UI.identification: [{ position: 100 }]
+  @EndUserText.label: 'KSA SFDA Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusKSA_SFDA;
+
+  @UI.selectionField: [{ position: 110 }]
+  @UI.lineItem: [{ position: 110 }]
+  @UI.identification: [{ position: 110 }]
+  @EndUserText.label: 'Qatar QOS Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus' } }]
+  RegStatusQatar_QOS;
+
+  @UI.lineItem: [{ position: 120 }]
+  @UI.identification: [{ position: 120 }]
+  @UI.hidden: true
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 130 }]
+  @UI.identification: [{ position: 130 }]
+  @UI.hidden: true
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 140 }]
+  @UI.identification: [{ position: 140 }]
+  @UI.hidden: true
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 150 }]
+  @UI.identification: [{ position: 150 }]
+  @UI.hidden: true
+  LastChangedAt;
+
+}

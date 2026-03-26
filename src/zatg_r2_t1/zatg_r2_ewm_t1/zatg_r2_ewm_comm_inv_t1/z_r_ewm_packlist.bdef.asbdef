@@ -1,0 +1,60 @@
+managed implementation in class ZCL_BP_R_EWM_PACKLIST unique;
+strict;
+
+define behavior for Z_R_EWM_PACKLIST alias packlist
+persistent table zewmpacklist
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   InvoiceNo,
+   OrderNo,
+   FromLoc,
+   ToLoc;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   InvoiceNo,
+   OrderNo,
+   FromLoc,
+   ToLoc;
+
+
+  create;
+  update;
+  delete;
+
+
+  mapping for ZEWMPACKLIST
+  {
+    InvoiceNo = invoice_no;
+    OrderNo = order_no;
+    FromLoc = from_loc;
+    ToLoc = to_loc;
+    TotQty = tot_qty;
+    Meins = meins;
+    Pallets = pallets;
+    NoOfCartons = no_of_cartons;
+    GrossWeight = gross_weight;
+    Gewei = gewei;
+    Volum = volum;
+    Voleh = voleh;
+    Length = length;
+    Width = width;
+    Height = height;
+    Meabm = meabm;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

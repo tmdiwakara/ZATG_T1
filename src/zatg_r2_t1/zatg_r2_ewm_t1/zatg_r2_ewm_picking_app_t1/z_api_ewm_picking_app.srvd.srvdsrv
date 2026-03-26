@@ -1,0 +1,4 @@
+@EndUserText.label: 'SD for EWM Picking Application'
+define service Z_api_ewm_picking_app {
+  expose Z_I_EWM_PICKING_APP;
+}

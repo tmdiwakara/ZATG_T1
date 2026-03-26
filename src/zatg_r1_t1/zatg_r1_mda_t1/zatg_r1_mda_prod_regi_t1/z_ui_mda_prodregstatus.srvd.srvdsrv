@@ -1,0 +1,4 @@
+define service Z_UI_MDA_PRODREGSTATUS {
+  expose Z_C_MDA_PRODREGSTATUS_S as ProdRegStatusAll;
+  expose Z_C_MDA_PRODREGSTATUS as ProdRegStatus;
+}

@@ -1,0 +1,15 @@
+@EndUserText.label: 'Delivery Doc. Srv. Definition'
+define service Z_UI_OTC_OUTBDELIVERY {
+  expose Z_C_OTC_OUTBDELIVERY           as OutbDeliveries;
+  expose I_DeliveryDocumentItem;
+  expose I_Supplier;
+  expose Z_I_OTC_SHIPMENTEXIT           as ShipmentExit;
+  expose Z_I_OTC_SALESDOCUMENTITEM      as SalesDocumentItem;
+  expose Z_I_OTC_SALESORDERVALADDEDSRVC as SalesOrdValueAddedService;
+  expose Z_I_OTC_RETDEL_GATEPASS        as GatePass;
+  expose Z_I_OTC_RETDELITEM_DETAILS     as ReturnDeliveryItem;
+  expose Z_I_OTC_RETURN_ORDER           as ReturnOrder;
+  expose Z_I_PTP_DELIVERYDOCUMENT       as StockDetails;
+  expose Z_I_PTP_PLANTS                 as Plants;
+  expose Z_I_OTC_DELITEM_HSCODE_CUNTRY  as ItemHs;
+}

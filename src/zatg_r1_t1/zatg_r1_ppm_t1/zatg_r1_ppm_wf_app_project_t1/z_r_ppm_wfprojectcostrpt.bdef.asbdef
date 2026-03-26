@@ -1,0 +1,30 @@
+managed implementation in class zcl_bp_ppm_wfprojectcostrpt unique;
+strict;
+
+define behavior for Z_R_PPM_WFPROJECTCOSTRPT alias CostRpt
+persistent table zppm_hcvr
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) ReportNumber, ProjectNumber, ReportingMonth;
+
+  create;
+  update;
+  delete;
+
+  action journalEntryPost;
+
+  determination sendApprovalResultEmail on modify { field ReportStatus; }
+
+  mapping for zppm_hcvr
+    {
+      ReportNumber          = zhcvrnum;
+      ProjectNumber         = psphi;
+      ReportingMonth        = zhcvrmon;
+      ReportStatus          = zhcvrstat;
+      RemarksFromWorkflow   = ZHCVRREM1;
+      FinanceDocumentNumber = zhcvrfdc;
+      LastChangedBy         = last_changed_by;
+      LastChangedAt         = last_changed_at;
+    }
+}

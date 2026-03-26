@@ -1,0 +1,66 @@
+managed with additional save implementation in class ZCL_BP_PTP_JCSUPPLIER unique;
+strict;
+with draft;
+
+define behavior for Z_R_PTP_JCSUPPLIER_S alias JimmyChooSupplieAll
+draft table ZPTP_JIMMY_S_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _JimmyChooSupplierTa { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_PTP_JCSUPPLIER alias JimmyChooSupplierTa
+persistent table ZPTP_JIMMY_SUPP
+draft table ZPTP_JIMMY_SUP_D
+lock dependent by _JimmyChooSupplieAll
+authorization dependent by _JimmyChooSupplieAll
+
+{
+  field ( mandatory : create )
+   ZjcSupplier;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   ZjcSupplier;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyJimmyChooSupplierTa parameter Z_A_PTP_COPYJCSUPPLIER [1];
+
+  mapping for ZPTP_JIMMY_SUPP
+  {
+    ZjcSupplier = ZJC_SUPPLIER;
+    ZjcEkorg = ZJC_EKORG;
+    Werks = WERKS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+  association _JimmyChooSupplieAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

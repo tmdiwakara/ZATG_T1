@@ -1,0 +1,220 @@
+managed implementation in class zcl_bp_r_ppm_projcostrpt unique;
+strict ( 2 );
+
+define behavior for Z_R_PPM_ProjectCostRptHeader alias CostRptHeader
+//persistent table zppm_hcvr
+lock master
+with unmanaged save
+authorization master ( instance )
+{
+  field ( readonly : update )
+  ReportNumber;
+  create;
+  update;
+  delete;
+  association _HeaderItem { create; }
+  association _Valuation { create; }
+  association _CostDetail { create; }
+  association _CostItem { create; }
+
+
+  static action AuthorizationCheck parameter Z_A_PPM_PCR_AUTH_IN result [1] Z_A_PPM_PCR_AUTH_OUT;
+  determination detReportStatus on save { create; }
+  validation validateStatus on save { create; update; }
+
+  mapping for zppm_hcvr
+    {
+      ReportStatus                = ZHCVRSTAT;
+      ReportNumber                = ZHCVRNUM;
+      MainContractNo              = VBELN;
+      ClientName                  = businesspartner;
+      ProjectStatus               = istat;
+      ProjectNumber               = PSPHI;
+      ProjectManager              = BNAME;
+      ProjectQS                   = ZZQC;
+      RevisedCompletionDate       = ZHCVRCDAT;
+      DelayInDays                 = zhcvrdel_2;
+      ReportingMonth              = ZHCVRMON;
+      ValuationDate               = ZHCVRVDAT;
+      MainContractCurrentSell     = ZHCVRMCCS;
+      TenderMarginOnRevenue       = ZHCVRTMOR;
+      TenderMarginCombined_F      = ZHCVRTMCP_2;
+      AprvVariationCurrentSell    = ZHCVRAVCS;
+      UnaprvVariationCurrentSell  = ZHCVRUVCS;
+      ProjFinalAccountCurrentSell = ZHCVRPACS;
+      PotFinalAccountCurrentSell  = ZHCVRPFACS;
+      TenderMarginTurnkey_F       = ZHCVRTMTP_2;
+      TenderMarginJoinery_F       = ZHCVRTMJP_2;
+      Remarks                     = ZHCVRREM;
+      TurnkeyTenderValue          = ZHCVRTTV;
+      JoineryTenderValue          = ZHCVRJTV;
+      TransactionCurrency         = waerk;
+      ItemReport                  = itemreport;
+    }
+}
+
+define behavior for Z_I_PPM_ProjectCostHeaderItem alias CostHeaderItem
+persistent table zppm_hcvr1
+//with unmanaged save
+lock dependent by _Header
+authorization dependent by _Header
+{
+
+  field ( readonly : update )
+  WBSElement,
+  ReportNumber,
+  ProjectType;
+
+  update;
+  delete;
+  association _Header;
+
+  mapping for zppm_hcvr1
+    {
+      ReportNumber          = ZHCVRNUM;
+      WBSElement            = PSPNR;
+      ProjectType           = PRART;
+      CumulCertifToDate     = ZHCVR1CCTD;
+      CumulInternalValue    = ZHCVR1CIVL;
+      WorkInProgress        = ZHCVR1WIP;
+      ForecastFinalValue    = ZHCVR1FFV;
+      ForecastFinalCost     = ZHCVR1FFC;
+      ForecastFinalMargin   = ZHCVR1FFM;
+      ForecastFinalMargin_F = ZHCVR1FFMP;
+      CumulValueToDate      = ZHCVR1CVTD;
+      PreviousMonthValue    = ZHCVR1PMVL;
+      CurrentMonthValue     = ZHCVR1CMVL;
+      CumulMarginToDate     = ZHCVR1CMTD;
+      PreviousMargin        = ZHCVR1PM;
+      CurrentMonthMargin    = ZHCVR1CMM;
+      FinishingFund         = ZHCVR1FF;
+    }
+}
+
+define behavior for Z_I_PPM_ProjectCostValuation alias CostValuation
+persistent table zppm_vcvr
+lock dependent by _Header
+authorization dependent by _Header
+{
+
+  field ( readonly : update )
+  WBSElement,
+  ReportNumber;
+
+  update;
+  delete;
+  association _Header;
+
+  mapping for zppm_vcvr
+    {
+      ReportNumber            = ZHCVRNUM;
+      WBSElement              = ZVCVRWBS1;
+      CumulCertifToDate       = ZVCVRCCTD;
+      PreviouslyCertified     = ZVCVRPC;
+      Movement                = ZVCVRMM;
+      CumulInternalValuation  = ZVCVRCIV;
+      PrevInternalValuation   = ZVCVRPIV;
+      CurrentMonthValue       = ZVCVRCMV;
+      WorkInProgress          = ZVCVRWIP;
+      InterDivCertifDeduction = ZVCVRICD;
+      Overclaims              = ZVCVROVC;
+      Underclaims             = ZVCVRUNC;
+      SundryIncome            = ZVCVRSND;
+    }
+}
+
+define behavior for Z_I_PPM_ProjectCostDetail alias CostDetail
+//persistent table zppm_ccvr
+with unmanaged save
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly : update )
+  ReportNumber,
+  WBSLevel2,
+  WBSLevel3,
+  WBSLevel4,
+  PONumber,
+  counter;
+  //HierarchyLevel;
+
+  update;
+  delete;
+  association _Header;
+  mapping for zppm_ccvr
+    {
+      ReportNumber              = zhcvrnum;
+      WBSLevel2                 = zccvrwbs1;
+      WBSLevel3                 = zccvrwbs2;
+      WBSLevel4                 = zccvrwbs3;
+      PONumber                  = ebeln;
+      TenderCost                = zccvrtc;
+      RevisedBudget             = zccvrrb;
+      PotentialFinalAccountCost = zccvrpfac;
+      ActualCostPO              = zccvracpo;
+      ActualCostSO              = zccvracso;
+      CommitedCostPO            = zccvrpoc;
+      TotalPOCost               = zccvrtpc;
+      CostToComplete            = zccvrctc;
+      ProjectedFinalCost        = zccvrpfc;
+      Variance                  = zccvrvar;
+      Remarks                   = zccvrtxt;
+      Item                      = zccvritem;
+      ItemText                  = zccvritxt;
+      POValue                   = orgwtk;
+      UnderCost                 = zccvruc;
+      OverCost                  = zccvroc;
+      PreviousTotalLiability    = zccvrptl;
+      MonthsMovement            = zccvrmm;
+      TransactionCurrency       = waerk;
+      counter                   = sequence;
+    }
+}
+
+
+define behavior for Z_I_PPM_ProjectCostItem alias CostItem
+//persistent table zppm_ccvr
+with unmanaged save
+lock dependent by _Header
+authorization dependent by _Header
+{
+  field ( readonly : update )
+  ReportNumber,
+  WBSLevel2,
+  WBSLevel3,
+  WBSLevel4,
+  PONumber,
+  counter,
+  HierarchyLevel;
+  update;
+  delete;
+  association _Header;
+  mapping for zppm_ccvr
+    {
+      ReportNumber              = zhcvrnum;
+      WBSLevel2                 = zccvrwbs1;
+      WBSLevel3                 = zccvrwbs2;
+      WBSLevel4                 = zccvrwbs3;
+      PONumber                  = ebeln;
+      TenderCost                = zccvrtc;
+      RevisedBudget             = zccvrrb;
+      PotentialFinalAccountCost = zccvrpfac;
+      ActualCostPO              = zccvracpo;
+      ActualCostSO              = zccvracso;
+      CommitedCostPO            = zccvrpoc;
+      TotalPOCost               = zccvrtpc;
+      CostToComplete            = zccvrctc;
+      ProjectedFinalCost        = zccvrpfc;
+      Variance                  = zccvrvar;
+      Remarks                   = zccvrtxt;
+      Item                      = zccvritem;
+      ItemText                  = zccvritxt;
+      POValue                   = orgwtk;
+      UnderCost                 = zccvruc;
+      OverCost                  = zccvroc;
+      PreviousTotalLiability    = zccvrptl;
+      MonthsMovement            = zccvrmm;
+      TransactionCurrency       = waerk;
+      counter                   = sequence;
+    }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for return order cancellation'
+define service Z_UI_OTC_RETURN_CANCEL {
+  expose Z_R_OTC_RETURN_CANCEL as ReturnCancellation;
+}

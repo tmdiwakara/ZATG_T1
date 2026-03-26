@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_MDA_HTSCODES'
+define service Z_UI_MDA_HTSCODES {
+  expose Z_C_MDA_HTSCODES as HtsCodes;
+}

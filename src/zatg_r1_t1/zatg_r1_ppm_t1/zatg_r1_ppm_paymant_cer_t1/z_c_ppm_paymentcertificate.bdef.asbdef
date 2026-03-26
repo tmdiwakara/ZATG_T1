@@ -1,0 +1,23 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Consumption view for Payment Cert----------------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_PPM_PAYMENTCERTIFICATE ---------------------*
+*CDS Description :Behv view for Payment Cert Create----------*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+projection;
+strict ( 2 );
+//use draft;
+
+define behavior for Z_C_PPM_PAYMENTCERTIFICATE alias PaymentCertificate
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+  use action CreateBulkPayCert;
+}

@@ -1,0 +1,15 @@
+managed implementation in class zcl_bp_otc_sourcelistmaterial unique;
+strict;
+
+define behavior for Z_I_OTC_SOURCELISTMATERIAL //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+
+{
+  create;
+  update;
+  delete;
+
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO result [0..*] Z_A_MDM_PRODREG_DNLD_RSLT;
+}

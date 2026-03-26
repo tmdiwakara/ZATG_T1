@@ -1,0 +1,12 @@
+projection;
+strict;
+
+define behavior for Z_C_CA_PARAMETER alias Param
+{
+  use create;
+  use update;
+  use delete;
+
+  use action load_excel_content external 'LoadExcelContent';
+  use action assign_customizing_transpt external 'AssignCustomizingTransport';
+}

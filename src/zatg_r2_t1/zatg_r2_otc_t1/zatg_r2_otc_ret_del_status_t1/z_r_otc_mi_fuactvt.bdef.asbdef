@@ -1,0 +1,29 @@
+managed implementation in class zcl_bp_r_otc_mi_fuactvt unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_MI_FUACTVT alias MI_FU_Activity
+persistent table zotc_mi_fuactvt
+lock master
+authorization master ( instance )
+
+{
+
+  field ( readonly ) CreatedBy, CreatedAt, LastChangedBy, LastChangedAt, Locallastchangedat;
+
+  field ( readonly : update ) FuCode, FuCodeDescription;
+
+  create;
+  update;
+  delete;
+
+  mapping for zotc_mi_fuactvt
+  {
+    FuCode              = fu_code;
+    FuCodeDescription   = fu_code_desc;
+    CreatedBy           = created_by;
+    CreatedAt           = created_at;
+    LastChangedBy       = last_changed_by;
+    LastChangedAt       = last_changed_at;
+    Locallastchangedat  = locallastchangedat;
+  }
+}

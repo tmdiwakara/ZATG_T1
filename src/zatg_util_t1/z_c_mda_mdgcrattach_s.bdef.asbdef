@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_MDA_MDGCrAttach_S alias MdgChangeRequestAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _MdgChangeRequestAtt { create; with draft; }
+}
+
+define behavior for Z_C_MDA_MDGCrAttach alias MdgChangeRequestAtt
+
+{
+  use update;
+  use delete;
+
+  use action CopyMdgChangeRequestAtt;
+
+  use association _MdgChangeRequestAll { with draft; }
+}

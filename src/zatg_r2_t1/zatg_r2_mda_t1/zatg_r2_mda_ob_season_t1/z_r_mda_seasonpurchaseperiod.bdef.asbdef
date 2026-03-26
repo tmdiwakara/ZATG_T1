@@ -1,0 +1,26 @@
+managed implementation in class zcl_bp_seasonpurchaseperiod unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_SEASONPURCHASEPERIOD alias SEASONPURCHASEPERIOD_RBH
+//persistent table fsh_mm_periods
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly ) ConditionRecord;
+  field ( readonly : update ) ProductSeasonYear;
+  field ( readonly : update ) ProductSeason;
+  field ( readonly : update ) ProductCollection;
+  field ( readonly : update ) ProductTheme;
+
+  action Action_StatusChange;
+  // events
+  event Created parameter Z_A_PARAMETER;
+  event Changed parameter Z_A_PARAMETER;
+//  event Deleted parameter Z_A_PARAMETER;
+}

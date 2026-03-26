@@ -1,0 +1,32 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Consumption View for Project PO Item-------------*
+*------------------------------------------------------------*
+*CDS Name :Z_C_PPM_ProjectPOItem ----------------------------*
+*CDS Description :Behv Consumption View for Project PO Item -*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PPM_ProjectPOItem //alias <alias_name>
+{
+//   use create;
+//  use update;
+//   use delete;
+
+  use association _SubContractorPayCert {
+  create;
+   }
+}
+
+define behavior for Z_C_PPM_SubContractorPayCert //alias <alias_name>
+{
+//  use update;
+//  use delete;
+
+  //use action myaction;
+
+  use association _ProjectPOItem;
+}

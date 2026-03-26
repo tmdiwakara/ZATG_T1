@@ -1,0 +1,4 @@
+define service Z_UI_PPM_PAY_CERT_TYPE {
+  expose Z_C_PPM_PAY_CERT_TYPE_S as PpmPaymentCertifAll;
+  expose Z_C_PPM_PAY_CERT_TYPE as PpmPaymentCertifica;
+}

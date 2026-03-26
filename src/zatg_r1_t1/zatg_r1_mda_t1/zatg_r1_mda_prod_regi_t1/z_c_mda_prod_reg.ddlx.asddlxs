@@ -1,0 +1,369 @@
+@Metadata.layer: #CORE
+
+@UI:{
+    headerInfo:{
+        typeName: 'Product Registration Info',
+        typeNamePlural: 'Product Registration Info',
+        title:{
+            type: #STANDARD,
+            value: 'Material'
+        },
+        description:{
+            value: 'Brand'
+        }
+    },
+    presentationVariant: [{ groupBy: [ 'Brand' ] }]
+}
+
+annotate entity Z_C_MDA_PROD_REG with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+    id: 'KSA',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'KSA Details',
+    position: 20,
+    targetQualifier: 'KSAInfo'
+  }, {
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 1 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 1 }]
+  @UI.selectionField: [{ position: 2 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_ProductStdVH', element: 'Product'}, useForValidation: true }]
+  @EndUserText.label: 'Product'
+  Material;
+
+  @UI.lineItem: [{ position: 3 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 2 }]
+  @UI.selectionField: [{ position: 3 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_PRODUCTTYPEVH', element: 'ProductType'}, useForValidation: true }]
+  ProductType;
+
+  @UI.lineItem: [{ position: 4 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 3 }]
+  @UI.selectionField: [{ position: 4 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_PRODUCTGROUPVH', element: 'ProductGroup'}, useForValidation: true }]
+  ProductGroup;
+
+  @UI.selectionField: [{ position: 1 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_CompanyCode', element: 'CompanyCode'}, useForValidation: true }]
+  @EndUserText.label: 'Company Code'
+  CompanyCode;
+
+  @UI.lineItem: [{ position: 6 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 4 }]
+  @UI.selectionField: [{ position: 5 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_Division', element: 'Division'}, useForValidation: true }]
+  Division;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 5 }]
+  @UI.lineItem: [{ position: 7 }]
+  @UI.selectionField: [{ position: 6 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'I_Brand', element: 'Brand'}, useForValidation: true }]
+  Brand;
+
+  @UI.selectionField: [{ position: 8 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_REGBODIESVH', element: 'RegistrationBody'}, additionalBinding: [{ element: 'Country', localElement: 'CountryOfOrigin', usage: #FILTER_AND_RESULT }], useForValidation: true }]
+  @EndUserText.label: 'Registration Body'
+  RegistrationBody;
+
+  @UI.selectionField: [{ position: 9 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_PRODREGSTATUSVH', element: 'Regstatus'}, useForValidation: true }]
+  @EndUserText.label: 'Registration Status'
+  RegistrationStatus;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 6 }]
+  @UI.lineItem: [{ position: 8 }]
+  @Consumption.filter.hidden: true
+  VPN;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 7 }]
+  @UI.lineItem: [{ position: 9 }]
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Barcode'
+  Barcode;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 8 }]
+  @UI.lineItem: [{ position: 2 }]
+  @Consumption.filter.hidden: true
+  ProductName;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 9 }]
+  @UI.lineItem: [{ position: 10 }]
+  @Consumption.filter.hidden: true
+  CountryOfOrigin;
+
+  @UI.selectionField: [{ position: 7 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_GCCCOUNTRIESVH', element: 'Country'}, label: 'Applicable Countries', useForValidation: true }]
+  @EndUserText.label: 'Applicable Countries'
+  CountryOfOriginVH;
+
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.lineItem: [{ position: 11 }]
+  @EndUserText.label: 'Import Code'
+  @Consumption.filter.hidden: true
+  ImportCode;
+
+  @UI.fieldGroup: [{ qualifier: 'KSAInfo', position: 1 }]
+  @EndUserText.label: 'HS Export Code for KSA'
+  @Consumption.filter.hidden: true
+  HSExportCodeforKSA;
+
+  @EndUserText.label: 'KSA Registration Status SABER/SASO'
+  @Consumption.filter.hidden: true
+  KSARegistrationStatusSABERSA;
+
+  @EndUserText.label: 'KSA Certificate Number SABER/SASO'
+  @Consumption.filter.hidden: true
+  KSACertificateNumberSABERSASO;
+
+  @EndUserText.label: 'KSA Specific Validity SABER/SASO'
+  @Consumption.filter.hidden: true
+  KSASpecificValiditySABERSASO;
+
+  @EndUserText.label: 'KSA Alert SABER'
+  @Consumption.filter.hidden: true
+  KSAAlertSABER;
+
+  @EndUserText.label: 'KSA Registration Status GSO'
+  @Consumption.filter.hidden: true
+  KSARegistrationStatusGSO;
+
+  @EndUserText.label: 'KSA Certificate Number GSO'
+  @Consumption.filter.hidden: true
+  KSACertificateNumberGSO;
+
+  @EndUserText.label: 'KSA Specific Validity GSO'
+  @Consumption.filter.hidden: true
+  KSASpecificValidityGSO;
+
+  @EndUserText.label: 'KSA Alert GSO'
+  @Consumption.filter.hidden: true
+  KSAAlertGSO;
+
+  @EndUserText.label: 'KSA Registration Status SFDA'
+  @Consumption.filter.hidden: true
+  KSARegistrationStatusSFDA;
+
+  @EndUserText.label: 'KSA Certificate Number SFDA'
+  @Consumption.filter.hidden: true
+  KSACertificateNumberSFDA;
+
+  @EndUserText.label: 'KSA Specific Validity SFDA'
+  @Consumption.filter.hidden: true
+  KSASpecificValiditySFDA;
+
+  @EndUserText.label: 'KSA Alert SFDA'
+  @Consumption.filter.hidden: true
+  KSAAlertSFDA;
+
+  @EndUserText.label: 'HS Export Code for Kuwait'
+  @Consumption.filter.hidden: true
+  HSExportCodeforKuwait;
+
+  @EndUserText.label: 'Kuwait MOH Registration Status'
+  @Consumption.filter.hidden: true
+  KuwaitMOHRegistrationStatus;
+
+  @EndUserText.label: 'Kuwait Certificate Number MOH'
+  @Consumption.filter.hidden: true
+  KuwaitCertificateNumberMOH;
+
+  @EndUserText.label: 'Kuwait Specific Validity MOH'
+  @Consumption.filter.hidden: true
+  KuwaitSpecificValidityMOH;
+
+  @EndUserText.label: 'Kuwait Alert MOH'
+  @Consumption.filter.hidden: true
+  KuwaitAlertMOH;
+
+  @EndUserText.label: 'Kuwait PAI Registration Status'
+  @Consumption.filter.hidden: true
+  KuwaitPAIRegistrationStatus;
+
+  @EndUserText.label: 'Kuwait Certificate Number PAI'
+  @Consumption.filter.hidden: true
+  KuwaitCertificateNumberPAI;
+
+  @EndUserText.label: 'Kuwait Specific Validity PAI'
+  @Consumption.filter.hidden: true
+  KuwaitSpecificValidityPAI;
+
+  @EndUserText.label: 'Kuwait Alert PAI'
+  @Consumption.filter.hidden: true
+  KuwaitAlertPAI;
+
+  @EndUserText.label: 'HS Export Code for Bahrain'
+  @Consumption.filter.hidden: true
+  HSExportCodeforBahrain;
+
+  @EndUserText.label: 'Bahrain MOH Registration Status'
+  @Consumption.filter.hidden: true
+  BahrainMOHRegistrationStatus;
+
+  @EndUserText.label: 'Bahrain Certificate Number MOH'
+  @Consumption.filter.hidden: true
+  BahrainCertificateNumberMOH;
+
+  @EndUserText.label: 'Bahrain Specific Validity MOH'
+  @Consumption.filter.hidden: true
+  BahrainSpecificValidityMOH;
+
+  @EndUserText.label: 'Bahrain Alert MOH'
+  @Consumption.filter.hidden: true
+  BahrainAlertMOH;
+
+  @EndUserText.label: 'Qatar QOS Registration Status'
+  @Consumption.filter.hidden: true
+  QatarQOSRegistrationStatus;
+
+  @EndUserText.label: 'HS Export Code for Qatar'
+  @Consumption.filter.hidden: true
+  HSExportCodeforQatar;
+
+  @EndUserText.label: 'Qatar Certificate Number QOS'
+  @Consumption.filter.hidden: true
+  QatarCertificateNumberQOS;
+
+  @EndUserText.label: 'Qatar Specific Validity QOS'
+  @Consumption.filter.hidden: true
+  QatarSpecificValidityQOS;
+
+  @EndUserText.label: 'Qatar Alert QAS'
+  @Consumption.filter.hidden: true
+  QatarAlertQAS;
+
+  @EndUserText.label: 'Oman MQC Registration Status'
+  @Consumption.filter.hidden: true
+  OmanMQCRegistrationStatus;
+
+  @EndUserText.label: 'HS Export Code for Oman'
+  @Consumption.filter.hidden: true
+  HSExportCodeforOman;
+
+  @EndUserText.label: 'Oman Certificate Number MQC'
+  @Consumption.filter.hidden: true
+  OmanCertificateNumberMQC;
+
+  @EndUserText.label: 'Oman Specific Validity MQC'
+  @Consumption.filter.hidden: true
+  OmanSpecificValidityMQC;
+
+  @EndUserText.label: 'Oman Alert MQC'
+  @Consumption.filter.hidden: true
+  OmanAlertMQC;
+
+  @EndUserText.label: 'UAE DM Registration Status'
+  @Consumption.filter.hidden: true
+  UAEDMRegistrationStatus;
+
+  @EndUserText.label: 'HS Export Code for UAE DM'
+  @Consumption.filter.hidden: true
+  HSExportCodeforUAEDM;
+
+  @EndUserText.label: 'UAE Certificate Number DM'
+  @Consumption.filter.hidden: true
+  UAECertificateNumberDM;
+
+  @EndUserText.label: 'UAE Specific Validity DM'
+  @Consumption.filter.hidden: true
+  UAESpecificValidityDM;
+
+  @EndUserText.label: 'UAE Alert DM'
+  @Consumption.filter.hidden: true
+  UAEAlertDM;
+
+  @EndUserText.label: 'UAE MoIAT Registration Status'
+  @Consumption.filter.hidden: true
+  UAEMoIATRegistrationStatus;
+
+  @EndUserText.label: 'HS Export Code for UAE MoIAT'
+  @Consumption.filter.hidden: true
+  HSExportCodeforUAEMoIAT;
+
+  @EndUserText.label: 'UAE Certificate Number MoIAT'
+  @Consumption.filter.hidden: true
+  UAECertificateNumberMoIAT;
+
+  @EndUserText.label: 'UAE Specific Validity MoIAT'
+  @Consumption.filter.hidden: true
+  UAESpecificValidityMoIAT;
+
+  @EndUserText.label: 'UAE Alert MoIAT'
+  @Consumption.filter.hidden: true
+  UAEAlertMoIAT;
+
+  @EndUserText.label: 'PC Number'
+  @Consumption.filter.hidden: true
+  PCNumber;
+
+  @EndUserText.label: 'PC Start Date'
+  @Consumption.filter.hidden: true
+  PCStartDate;
+
+  @EndUserText.label: 'PC End Date'
+  @Consumption.filter.hidden: true
+  PCEndDate;
+
+  @EndUserText.label: 'Notifying Body'
+  @Consumption.filter.hidden: true
+  NotifyingBody;
+
+  @EndUserText.label: 'Test Report Number'
+  @Consumption.filter.hidden: true
+  TestReportNumber;
+
+  @EndUserText.label: 'Test Report Start Date'
+  @UI.selectionField: [{ position: 200 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  TestReportStartDate;
+
+  @EndUserText.label: 'Test Report End Date'
+  @UI.selectionField: [{ position: 210 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  TestReportEndDate;
+
+  @EndUserText.label: 'Testing Body'
+  @UI.selectionField: [{ position: 230 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_TESTINGBODYVH', element: 'TestingBody'}, useForValidation: true }]
+  TestingBody;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Record Status'
+  RecordStatus;
+
+  @EndUserText.label: 'Created By'
+  @Consumption.filter.hidden: true
+  CreatedBy;
+
+  @EndUserText.label: 'Created At'
+  @Consumption.filter.hidden: true
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 100 }]
+  @EndUserText.label: 'Last Changed By'
+  @Consumption.filter.hidden: true
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 110 }]
+  @EndUserText.label: 'Last Changed At'
+  @Consumption.filter.hidden: true
+  LastChangedAt;
+
+}

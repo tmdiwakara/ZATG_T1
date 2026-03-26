@@ -1,0 +1,4 @@
+@EndUserText.label: 'Approval Matrix for Lease-IN contract'
+define service Z_UI_REFX_LEASECONTAPPRMATRX {
+  expose Z_C_REFX_LEASECONTAPPRMATRX as ApprovalMatrix;
+}

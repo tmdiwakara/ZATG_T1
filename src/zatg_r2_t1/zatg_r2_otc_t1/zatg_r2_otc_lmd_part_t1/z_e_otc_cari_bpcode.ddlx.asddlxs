@@ -1,0 +1,39 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_OTC_CARI_BPCODE with
+{
+  @UI.facet: [ {
+  id: 'CARI_BPCODE',
+  purpose: #STANDARD,
+  type: #IDENTIFICATION_REFERENCE,
+  label: 'Carrier Code',
+  position: 1
+  } ]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.identification: [{ position: 10, importance: #HIGH }]
+  @EndUserText.label: 'SerialNo'
+  SlNo;
+  @UI.lineItem: [{ position: 20 }]
+  @UI.identification: [{ position: 20 }]
+  CarrierCode;
+  @UI.lineItem: [{ position: 30 }]
+  @UI.identification: [{ position: 30 }]
+  Carrier;
+  @UI.lineItem: [{ position: 40 }]
+  @UI.identification: [{ position: 40 }]
+  @EndUserText.label: 'BPCode'
+  BpCode;
+  @UI.lineItem: [{ position: 50 }]
+  @UI.identification: [{ position: 50 }]
+  Createdby;
+  @UI.lineItem: [{ position: 60 }]
+  @UI.identification: [{ position: 60 }]
+  Createdat;
+  @UI.lineItem: [{ position: 70 }]
+  @UI.identification: [{ position: 70 }]
+  Lastchangedby;
+  @UI.lineItem: [{ position: 80 }]
+  @UI.identification: [{ position: 80 }]
+  Lastchangedat;
+
+
+}

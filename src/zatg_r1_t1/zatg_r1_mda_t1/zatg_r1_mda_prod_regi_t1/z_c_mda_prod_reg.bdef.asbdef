@@ -1,0 +1,12 @@
+projection;
+strict;
+
+define behavior for Z_C_MDA_PROD_REG alias ProdReg
+{
+  use create;
+  use update;
+  use delete;
+
+  use action LoadExcelContent_ProdRegInfo;
+  use action DeleteUserInvalidRecords;
+}

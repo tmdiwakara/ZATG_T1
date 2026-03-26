@@ -1,0 +1,4 @@
+define service Z_UI_MDA_JCMANDTFLD {
+  expose Z_C_MDA_JCMANDTFLD_S as JimmyChooMandatoAll;
+  expose Z_C_MDA_JCMANDTFLD as JimmyChooMandatoryF;
+}

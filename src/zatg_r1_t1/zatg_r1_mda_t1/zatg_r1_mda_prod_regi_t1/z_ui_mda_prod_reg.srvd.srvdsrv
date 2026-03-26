@@ -1,0 +1,8 @@
+@EndUserText.label: 'Manage Product Registration'
+define service Z_UI_MDA_PROD_REG {
+  expose Z_C_MDA_PROD_REG            as ProdRegInfo;
+  expose Z_I_MDA_PRODREG_EXCEL       as ProdRegExcel;
+  expose Z_I_MDA_PRODREG_EXCEL_ERROR as ProdRegExcelError;
+  expose Z_C_MDA_PRODCOST            as ProdCost;
+  expose Z_R_MDA_PRODCOST_EXCEL      as ProdCostExcel;
+}

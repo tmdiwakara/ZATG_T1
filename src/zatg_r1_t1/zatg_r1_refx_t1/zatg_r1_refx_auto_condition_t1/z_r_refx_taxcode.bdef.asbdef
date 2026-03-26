@@ -1,0 +1,27 @@
+managed implementation in class zcl_bp_refx_taxcode unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_TAXCODE alias ConditionTax
+persistent table zrefx_taxcode
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Country, ConditionType, ContractType;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy, ContractTypeDesc, ConditionTypeDesc;
+
+  create;
+  update;
+  delete;
+
+  mapping for zrefx_taxcode
+    {
+      Country           = land1;
+      ConditionType     = condtype;
+      ContractType      = recntype;
+      PostingParamCode  = termno;
+      CreatedAt         = created_at;
+      CreatedBy         = created_by;
+      LastChangedAt     = last_changed_at;
+      LastChangedBy     = last_changed_by;
+    }
+}

@@ -1,0 +1,22 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event Binding for Price Condition",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P7948CF179E23244DD46526BAA1C27237",
+  "producerVersion": "0001",
+  "boName": "ZPRICECONDITIONS",
+  "boOperation": "CondRecChange",
+  "producerType": "com.atg.event.ZPRICECONDITIONS.CondRecChange.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "eventMinorVersion": 1,
+      "entityName": "Z_R_RET_PRICE_COND",
+      "entityEventName": "CONDRECCHANGE"
+    }
+  ]
+}

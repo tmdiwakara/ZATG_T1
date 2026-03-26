@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for so push",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P5FCEC53F48EE9C93C09E3CE1BE68B548",
+  "producerVersion": "0001",
+  "boName": "ZSO",
+  "boOperation": "SendSO",
+  "producerType": "com.atg.event.ZSO.SendSO.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_SO_PUSH",
+      "entityEventName": "SENDSO"
+    }
+  ]
+}

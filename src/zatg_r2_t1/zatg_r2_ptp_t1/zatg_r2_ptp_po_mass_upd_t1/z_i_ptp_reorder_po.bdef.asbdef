@@ -1,0 +1,45 @@
+unmanaged implementation in class zcl_bp_i_ptp_reorder_po unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_REORDER_PO alias ReOrderPurchaseOrder
+lock master
+authorization master ( global )
+{
+  // Read-only exposure of PO data
+  field ( readonly ) PurchaseOrder,
+                      PurchaseOrderItem,
+                      PurchaseOrderType,
+                      Supplier,
+                      PurchasingOrganization,
+                      PurchasingGroup,
+                      CompanyCode,
+                      Plant,
+                      Material,
+                      ProductType,
+                      Brand,
+                      CountryOfOrigin,
+                      OrderQuantity,
+                      PurchaseOrderQuantityUnit,
+                      PurchaseOrderItemCategory,
+                      PurchaseOrderDate,
+                      PurchaseOrderItemText,
+                      NetPriceAmount,
+                      DocumentCurrency,
+                      PurchasingProcessingStatus,
+                      CreatedByUser,
+                      CreationDate,
+                      LastChangeDateTime,
+                      AccountAssignmentCategory,
+                      MultipleAcctAssgmtDistribution,
+                      PurchasingDocumentOrigin;
+
+  // Static action for Excel upload processing
+  static action ProcessREOrderPOExcel
+    parameter Z_A_PTP_REORDER_PO_PARAM
+    result [0..*] Z_A_PTP_REORDER_PO_RESULT;
+
+  // Static action for template download
+  static action DownloadREOrderPOTemplate
+    parameter Z_A_PTP_REORDER_PO_DNLD_PARAM
+    result [0..*] Z_A_PTP_REORDER_PO_DNLD_RSLT;
+}

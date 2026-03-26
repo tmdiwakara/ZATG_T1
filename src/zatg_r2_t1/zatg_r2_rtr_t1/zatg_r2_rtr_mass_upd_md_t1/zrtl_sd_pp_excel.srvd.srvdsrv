@@ -1,0 +1,4 @@
+@EndUserText.label: 'Excel Template'
+define service ZRTL_SD_PP_EXCEL {
+  expose ZRTL_IR_PP_MASS_EXL;
+}

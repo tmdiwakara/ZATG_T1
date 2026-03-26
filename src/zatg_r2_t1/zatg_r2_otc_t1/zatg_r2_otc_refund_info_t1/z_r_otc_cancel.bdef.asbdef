@@ -1,0 +1,15 @@
+managed implementation in class zcl_bp_r_otc_cancel unique;
+strict ;
+
+define behavior for Z_R_OTC_CANCEL alias cancelSFCC
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) SDDocument ;
+     event OrderCancel parameter Z_A_OTC_CANCEL_PAY_LOAD;
+}

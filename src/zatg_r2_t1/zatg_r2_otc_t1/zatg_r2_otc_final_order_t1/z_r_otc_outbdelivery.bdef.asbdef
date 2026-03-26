@@ -1,0 +1,26 @@
+managed implementation in class zcl_bp_otc_outbdelivery unique;
+strict;
+
+define behavior for Z_R_OTC_OUTBDELIVERY alias OutbDelivery
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) DeliveryDocument;
+
+  create;
+  update;
+  delete;
+
+  action pick_and_post_goods_issue;
+
+  event GIStatusChange parameter Z_A_OUTBDELIVGISTATUSCHANGED;
+
+  event GIStatusCompleted parameter Z_A_OUTBDELIVGISTATUSCHANGED;
+
+  event CreateChanged parameter Z_A_PTP_INVENTORY_FILTER;
+
+  event Create parameter Z_A_OTC_OBD_SO;
+
+  event ReturnDeliveryMaterialInspecWh parameter Z_A_RETURNDELIVERYCREATE;
+}

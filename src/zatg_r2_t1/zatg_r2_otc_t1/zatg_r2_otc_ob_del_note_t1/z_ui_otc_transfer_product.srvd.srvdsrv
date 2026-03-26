@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def For Print Transfer Product'
+define service Z_UI_OTC_TRANSFER_PRODUCT {
+  expose Z_CE_OTC_TRANSFER_PRODUCT as TransferProduct;
+}

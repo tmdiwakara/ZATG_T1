@@ -1,0 +1,6 @@
+@EndUserText.label: 'Promotions & Markdown Summary Report'
+define service Z_UI_RET_PROMO_MKD_SUMMARY {
+  expose Z_C_RET_PROMO_MARKDOWN_SUMMARY as PromoMarkdownSummary;
+  expose Z_I_RET_MARKDOWNEVNTHDR        as Sections;
+  expose Z_I_RET_OFFERLOCATION          as Sites;
+}

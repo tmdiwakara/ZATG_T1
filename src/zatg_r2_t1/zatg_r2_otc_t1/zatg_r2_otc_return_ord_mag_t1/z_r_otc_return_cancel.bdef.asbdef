@@ -1,0 +1,15 @@
+managed implementation in class zcl_otc_return_cancel unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_RETURN_CANCEL alias returnCancel
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  static action ModifyEcomCanc parameter Z_A_OTC_RETURN_CANCEL result [1] $self;
+}

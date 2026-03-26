@@ -1,0 +1,144 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'ParametersForDocume',
+    typeNamePlural: 'ParametersForDocumes',
+    title: {
+      type: #STANDARD,
+      label: 'Parameters for Document Status Update',
+      value: 'BoundApp'
+    }
+  }
+}
+annotate view Z_C_OTC_DOCSTPARA with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Header Information',
+      position: 10,
+      targetQualifier: 'HeaderGroup'
+    },{
+      id: 'ParamValInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Parameter Key/ Value',
+      position: 20,
+      targetQualifier: 'ParamValGroup'
+    }, {
+     id: 'SysInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'System Information',
+      position: 30,
+      targetQualifier: 'SysGroup'
+    }
+    ]
+
+  @UI.identification: [ {
+    position: 1
+  } ]
+  @UI.lineItem: [ {
+    position: 1
+  },
+  {
+    type: #FOR_ACTION,
+    dataAction: 'CopyParametersForDocume',
+    label: 'Copy Selected Entry',
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 1 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DOCSTPARA_BOUNAPPVH', element: 'BoundaryApplication'}, useForValidation: false }]
+  BoundApp;
+
+  @UI.identification: [ {
+    position: 2
+  } ]
+  @UI.lineItem: [ {
+    position: 2
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 2 }]
+  DocCategory;
+
+  @UI.identification: [ {
+    position: 3
+  } ]
+  @UI.lineItem: [ {
+    position: 3
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 3 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DOCSTPARA_STATUSVH', element: 'StatusCode'}, useForValidation: false }]
+  Status;
+
+  @UI.identification: [ {
+    position: 4
+  } ]
+  @UI.lineItem: [ {
+    position: 4
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 4 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DOCSTPARA_PARAMVH', element: 'ParameterName'}, useForValidation: false }]
+  Param;
+
+  @UI.identification: [ {
+    position: 5
+  } ]
+  @UI.lineItem: [ {
+    position: 5
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 5 }]
+  @Consumption.filter.hidden: true
+  SeqNo;
+
+  @UI.identification: [ {
+    position: 6
+  } ]
+  @UI.lineItem: [ {
+    position: 6
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'ParamValGroup', position: 6 }]
+  @Consumption.filter.hidden: true
+  Value;
+
+  @UI.identification: [ {
+    position: 7
+  } ]
+  @UI.lineItem: [ {
+    position: 7
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 7 }]
+  @Consumption.filter.hidden: true
+  CreatedBy;
+
+  @UI.identification: [ {
+    position: 8
+  } ]
+  @UI.lineItem: [ {
+    position: 8
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 8 }]
+  @Consumption.filter.hidden: true
+  CreatedAt;
+
+  @UI.identification: [ {
+    position: 9
+  } ]
+  @UI.lineItem: [ {
+    position: 9
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 9 }]
+  @Consumption.filter.hidden: true
+  LastChangedBy;
+
+  @UI.identification: [ {
+    position: 10
+  } ]
+  @UI.lineItem: [ {
+    position: 10
+  } ]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @Consumption.filter.hidden: true
+  LastChangedAt;
+}

@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_otc_return_magento unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_RETURN_MAGENTO alias returnMagento
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //  create;
+  //  update;
+  //  delete;
+  field ( readonly : update ) DocRelationshipUUID;
+
+  static action CalculateRefund parameter Z_A_OTC_RETURN_MAGENTO deep result [0..*] Z_A_OTC_RETURN_MAGENTO_OUT;
+}

@@ -1,0 +1,22 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Consumption view for Payment Cert Status---------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_PPM_PCSTATUS --------------------------------*
+*CDS Description :Behv Consumption view for Payment Cert Status*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+projection;
+strict ( 2 );
+//use draft;
+
+define behavior for Z_C_PPM_PCSTATUS alias PCStatus
+use etag
+
+{
+  use create;
+  use update;
+  use delete;
+
+}

@@ -1,0 +1,5 @@
+CLASS zcl_bp_otc_ecomcancel DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_ecomcancel.
+ENDCLASS.
+
+CLASS zcl_bp_otc_ecomcancel IMPLEMENTATION.
+ENDCLASS.

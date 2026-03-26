@@ -1,0 +1,6 @@
+@EndUserText.label: 'Service Definition for Material Assortme'
+define service Z_UI_MDA_MATERIAL_ASSORTMENT {
+  expose Z_C_MDA_MATERIAL_ASSORTMENT   as Material_Assortment;
+  expose Z_I_MDA_matassort_LISTINGTMP  as Listing_Template;
+  expose Z_I_MDA_MATASSORT_EXTERNALTMP as External_Template;
+}

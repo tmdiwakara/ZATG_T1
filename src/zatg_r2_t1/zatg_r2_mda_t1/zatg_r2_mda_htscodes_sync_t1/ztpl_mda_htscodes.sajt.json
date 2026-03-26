@@ -1,0 +1,41 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Sync HTS Codes With Vendor PortaL",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_MDA_SYNC_HTSCODES"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_CHKB",
+        "value": ""
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "P_DATE",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_TIME",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_REFX_BANKDETAIL'
+define service Z_UI_REFX_BANKDETAIL {
+  expose Z_C_REFX_BANKDETAIL as BuildingBankDetails;
+}

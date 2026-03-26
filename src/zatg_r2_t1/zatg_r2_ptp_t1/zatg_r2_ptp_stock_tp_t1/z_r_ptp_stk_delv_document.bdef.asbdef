@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_ptp_stk_delv_document unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_STK_DELV_DOCUMENT alias StockInventoryDoc
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) DeliveryDocument;
+  create;
+  update;
+  delete;
+
+  event CreateChanged parameter Z_A_PTP_INVENTORY_FILTER;
+}

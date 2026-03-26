@@ -1,0 +1,43 @@
+abstract;
+strict;
+with hierarchy;
+
+define behavior for z_a_rtr_cst_rcpt_formin with control //alias <alias_name>
+{
+  association rCompCodes;
+  association rCustomers;
+  association rFiscYears;
+  association rDocDates;
+  association racctDocs;
+  association rastCntrts;
+}
+
+define behavior for z_a_rtr_cstrcpt_compcodes with control //alias <alias_name>
+{
+  association Form;
+}
+
+define behavior for z_a_rtr_cstrcpt_customers with control
+{
+  association Form;
+}
+
+define behavior for z_a_rtr_cstrcpt_fiscyears with control
+{
+    association Form;
+}
+
+define behavior for z_a_rtr_cstrcpt_docdates with control
+{
+    association Form;
+}
+
+define behavior for z_a_rtr_cstrcpt_acctdocs with control
+{
+    association Form;
+}
+
+define behavior for z_a_rtr_cstrcpt_astcntrts with control
+{
+    association Form;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def For Luxottica PO Create'
+define service Z_UI_PTP_LuxotticaPurOrder {
+  expose Z_R_PTP_LuxotticaPO as LuxotticaPurchaseOrder;
+}

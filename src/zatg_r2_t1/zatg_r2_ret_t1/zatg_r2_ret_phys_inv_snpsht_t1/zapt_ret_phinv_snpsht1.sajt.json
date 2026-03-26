@@ -1,0 +1,55 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "JARD",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZAJC_RET_INV_SNPSHT"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PIRFDT",
+        "value": "Test_Freez_PID1"
+      },
+      {
+        "name": "P_PLCTDT",
+        "value": ""
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "P_LGORT",
+        "valueRanges": []
+      },
+      {
+        "name": "P_MATNR",
+        "valueRanges": []
+      },
+      {
+        "name": "P_MGROUP",
+        "valueRanges": []
+      },
+      {
+        "name": "P_MTYPES",
+        "valueRanges": []
+      },
+      {
+        "name": "P_STBINS",
+        "valueRanges": []
+      },
+      {
+        "name": "P_WERKS",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": "3197"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_I_EWM_IMAGES alias ProductImages
+{
+  association _ProductURL;
+}
+
+define behavior for Z_I_EWM_IMAGES_URL alias ProductImagesURL
+{
+
+}

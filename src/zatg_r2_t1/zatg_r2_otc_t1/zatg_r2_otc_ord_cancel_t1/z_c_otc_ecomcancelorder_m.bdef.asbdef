@@ -1,0 +1,11 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_ECOMCANCELORDER_M alias ManualCancel
+{
+  //use create;
+  use update;
+  //use delete;
+
+  use action resumeManualCancel;
+}

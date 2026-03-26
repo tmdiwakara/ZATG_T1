@@ -1,0 +1,27 @@
+unmanaged implementation in class zcl_bp_ewm_stock_boe_lgp unique;
+strict ( 2 );
+
+define behavior for Z_I_EWM_CUSTOM_HEAD alias CustomHead
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  association _CustomItem { create; }
+  static action UploadExcel      parameter Z_I_EWM_UPLOAD_EXCEL result [1] Z_I_EWM_UPLOAD_EXCEL;
+  static action UploadCreate     parameter Z_I_EWM_UPLOAD_EXCEL result [1] Z_I_EWM_UPLOAD_EXCEL;
+  static action DownloadTemplate result [1] Z_I_EWM_UPLOAD_EXCEL;
+}
+
+define behavior for Z_I_EWM_CUSTOM_ITEM alias CustomItem
+//late numbering
+lock dependent by _CustomHead
+authorization dependent by _CustomHead
+//etag master <field_name>
+{
+  update;
+  field ( readonly ) WarehouseNumber, CustomReferenceNumber, CustomReferenceType, DutyPaidIndicator, Product, PartyEntitledDispose, ParentGuid;
+  association _CustomHead;
+}

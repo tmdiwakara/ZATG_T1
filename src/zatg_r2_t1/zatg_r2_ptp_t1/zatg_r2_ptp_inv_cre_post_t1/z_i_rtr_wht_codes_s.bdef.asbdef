@@ -1,0 +1,70 @@
+managed with additional save implementation in class ZCL_BP_I_RTR_WHT_CODES unique;
+strict;
+with draft;
+
+define behavior for Z_I_RTR_WHT_CODES_S alias RtrWhtCodesByCouAll
+draft table ZRTR_ALLOC_W_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _RtrWhtCodesByCountr { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_RTR_WHT_CODES alias RtrWhtCodesByCountr
+persistent table ZRTR_ALLOC_WHT
+draft table ZRTR_ALLOC_WHT_D
+etag master LastChangedAt
+lock dependent by _RtrWhtCodesByCouAll
+authorization dependent by _RtrWhtCodesByCouAll
+
+{
+  field ( mandatory : create )
+   Country;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Country;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZRTR_ALLOC_WHT
+  {
+    Country = COUNTRY;
+    WhtCode = WHT_CODE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _RtrWhtCodesByCouAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

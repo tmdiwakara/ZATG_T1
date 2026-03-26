@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_OYC_CARRIERBP {
+  grant select on Z_C_OYC_CARRIERBP
+  where INHERITING CONDITIONS FROM ENTITY Z_I_OYC_CARRIERBP;
+}

@@ -1,0 +1,23 @@
+unmanaged implementation in class zcl_bp_otc_transfer_orders unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_TRANSFER_ORDERS alias TransferOrders
+lock master
+authorization master ( instance )
+{
+  create;
+  field ( readonly : update ) StoreID;
+  field ( readonly : update ) ProductTransferID;
+  field ( readonly : update ) OrderID;
+
+  association HandlingUnits { create; }
+}
+
+define behavior for Z_I_OTC_TRANSFER_ORDERS_HU alias TransferOrdersHu
+lock dependent by _TransferOrder
+authorization dependent by _TransferOrder
+{
+  field ( readonly ) StoreID, ProductTransferID, OrderID;
+  field ( readonly : update ) ProductTransferHandlingUnitID;
+  association _TransferOrder;
+}

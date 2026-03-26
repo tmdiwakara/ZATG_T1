@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Material Document Create Event",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P2E14DA59F7E87F59A27EA4F511A73C21",
+  "producerVersion": "0001",
+  "boName": "ZStockMaterialDoc",
+  "boOperation": "Create",
+  "producerType": "com.atg.event.ZStockMaterialDoc.Create.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PTP_STK_MATERIALDOC",
+      "entityEventName": "CREATE"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+class ZCL_PPM_SWF_WF_APPR definition
+  public
+  final
+  create public .
+
+public section.
+
+  interfaces BI_OBJECT .
+  interfaces BI_PERSISTENT .
+  interfaces IF_WORKFLOW .
+
+  methods WORKITEM_EXECUTE .
+  methods WORKITEM_BGP .
+protected section.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_PPM_SWF_WF_APPR IMPLEMENTATION.
+
+
+  method WORKITEM_BGP.
+  endmethod.
+
+
+  method WORKITEM_EXECUTE.
+  endmethod.
+  METHOD BI_OBJECT~DEFAULT_ATTRIBUTE_VALUE.
+
+  ENDMETHOD.
+
+  METHOD BI_OBJECT~EXECUTE_DEFAULT_METHOD.
+
+  ENDMETHOD.
+
+  METHOD BI_PERSISTENT~FIND_BY_LPOR.
+
+  ENDMETHOD.
+
+  METHOD BI_PERSISTENT~LPOR.
+
+  ENDMETHOD.
+
+  METHOD BI_PERSISTENT~REFRESH.
+
+  ENDMETHOD.
+
+  METHOD BI_OBJECT~RELEASE.
+
+  ENDMETHOD.
+
+ENDCLASS.

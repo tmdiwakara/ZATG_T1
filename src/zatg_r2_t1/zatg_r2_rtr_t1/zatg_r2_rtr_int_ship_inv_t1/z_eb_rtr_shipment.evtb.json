@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for shipment fareyee",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P7BEF9B3EE5707D4C330BABA5C609BA1E",
+  "producerVersion": "0001",
+  "boName": "ZSHIPMENT",
+  "boOperation": "SendShipment",
+  "producerType": "com.atg.event.ZSHIPMENT.SendShipment.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_SHIP_INV",
+      "entityEventName": "SENDSHIPMENT"
+    }
+  ]
+}

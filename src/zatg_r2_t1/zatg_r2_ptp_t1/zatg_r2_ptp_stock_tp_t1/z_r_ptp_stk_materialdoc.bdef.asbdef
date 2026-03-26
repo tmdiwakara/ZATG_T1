@@ -1,0 +1,18 @@
+managed implementation in class zcl_bp_r_ptp_stk_matdoc unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_STK_MATERIALDOC alias MaterialDocStock
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) MaterialDocument;
+  // field ( readonly : update ) MaterialDocumentItem;
+  // field ( readonly : update ) Vendor;
+
+  create;
+  update;
+  delete;
+
+  event Create parameter Z_A_PTP_MaterialDoc_Filter;
+}

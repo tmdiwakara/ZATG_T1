@@ -1,0 +1,39 @@
+/*&---------------------------------------------------------------------*
+*& Basic View Z_I_MDA_BPOUNASSSUP                                       *
+*&---------------------------------------------------------------------*
+*& Title        :  Ounass Vendor Portal Inbound Interface S4 HANA
+*& Item Ref     :  RICEF MDG_MDA-IB-I0007
+*& Date         :  28/05/2025
+*& Author       :  Sharmaan Fakhir / TM6750                            *
+*&---------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                     *
+*&---------------------------------------------------------------------*
+*& Date         Programmer    Request #   Description                  *
+*&---------------------------------------------------------------------*
+*& 18/06/2025   Sharmaan F    DS4K901749  Initial Development          *
+*&---------------------------------------------------------------------*/
+
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Ounass Vendor Portal Supplier data'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #XL,
+    dataClass: #MASTER
+}
+/*Assumption -> Ounass Vendor will have the same details across the company codes hence SELECT DISTINCT */
+define view entity Z_I_MDA_BPOunassSup
+as select distinct from I_Supplier  as Sup
+inner join I_SupplierCompany        as SupComp on Sup.Supplier        = SupComp.Supplier
+inner join Z_I_MDA_BPOunassCompCode as OunComp on SupComp.CompanyCode = OunComp.CompanyCode
+inner join I_SupplierPurchasingOrg  as SupPorg on Sup.Supplier        = SupPorg.Supplier
+
+{
+   key Sup.Supplier as VendorID,
+       SupComp.PaymentMethodsList as IsEFTVendor,
+       SupComp.Currency as InvoiceCurrencyCode,
+       SupComp.PaymentTerms,
+       SupPorg.IncotermsClassification as ShipmentTerms
+       
+} 

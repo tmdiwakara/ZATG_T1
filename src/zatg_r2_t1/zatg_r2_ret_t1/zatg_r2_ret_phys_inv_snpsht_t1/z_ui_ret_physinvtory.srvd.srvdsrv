@@ -1,0 +1,10 @@
+@EndUserText.label: 'Srv. Def. Inventory Snapshot'
+define service Z_UI_RET_PHYSINVTORY {
+  expose Z_C_RET_PHYSINVTORY            as InventorySnapshots;
+  expose I_PlantStdVH                   as PlantStdVH;
+  expose I_ProductStdVH                 as ProductStdVH;
+  expose Z_I_STORAGELOCATIONSTDVH       as StoragelocationStdVh;
+  expose Z_I_PRODUCTTYPEVH              as ProductTypeVH;
+  expose Z_I_PRODUCTGROUPVH             as ProductGroupVH;
+  expose Z_I_FIELDLOGISTICSSTORAGEBINVH as FieldLogisticsStorageBinVH;
+}

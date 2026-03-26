@@ -1,0 +1,318 @@
+@Metadata.layer: #CUSTOMER
+
+annotate entity Z_C_PPM_WFPROJECTCOSTRPT with
+{
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Report Period'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PPM_WFREPORTPERIODVH', element: 'YearMonth' }, useForValidation: true  }]
+  @UI.lineItem: [{ position: 10 }, { dataAction: 'JournalEntryPost', invocationGrouping: #CHANGE_SET, type: #FOR_ACTION, label: 'POST', position: 10 }]
+  YearMonth;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ReportingMonth;
+
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'Project Number'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PPM_WFPROJECTNUMBERVH', element: 'Project' }, useForValidation: true }]
+  Project;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ProjectNumber;
+
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Report Number'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PPM_WFREPORTNUMBERVH', element: 'ReportNumber' }, additionalBinding: [{ element: 'FormattedMonthYear', localElement: 'FormattedMonthYear', usage: #FILTER_AND_RESULT }], useForValidation: true }]
+  ReportNumber;
+
+  @UI.selectionField: [{ position: 40 }]
+  @EndUserText.label: 'Report Prepared By'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PPM_WFREPORTPREPAREDBYVH', element: 'ProjectQS' }, useForValidation: true }]
+  ProjectQS;
+
+  @UI.selectionField: [{ position: 50 }]
+  @EndUserText.label: 'Report Status'
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PPM_WFREPORTSTATUSVH', element: 'ReportStatusDesc' }, useForValidation: true }]
+  ReportStatusDesc;
+
+  @Consumption.filter.hidden: true
+  @UI.multiLineText: true
+  //@UI.hidden: true -  DO NOT HIDE
+  RemarksFromWorkflow;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  HighlightColor;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Value'
+  ForecastFinalValue;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Cost'
+  ForecastFinalCost;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Margin'
+  ForecastFinalMargin;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Margin %'
+  ForecastFinalMarginPer;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Value to Date'
+  CumulativeValuetoDate;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Month Value'
+  PreviousMonthValue;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Value'
+  CurrentMonthValue;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Margin to Date'
+  CumulativeMargintoDate;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Margin'
+  PreviousMargin;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Margin'
+  CurrentMonthMargin;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Finishing Fund'
+  @UI.hidden: true
+  FinishingFund;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Value - Joinery'
+  ForecastFinalValue_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Cost - Joinery'
+  ForecastFinalCost_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Margin - Joinery'
+  ForecastFinalMargin_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Margin % - Joinery'
+  ForecastFinalMarginPer_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Value to Date - Joinery'
+  CumulativeValuetoDate_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Month Value - Joinery'
+  PreviousMonthValue_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Value - Joinery'
+  CurrentMonthValue_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Margin to Date - Joinery'
+  CumulativeMargintoDate_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Margin - Joinery'
+  PreviousMargin_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Margin - Joinery'
+  CurrentMonthMargin_AJ;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Finishing Fund - Joinery'
+  @UI.hidden: true
+  FinishingFund_AJ;
+
+  //Turnkey Figures
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Value - Turnkey'
+  ForecastFinalValue_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Cost - Turnkey'
+  ForecastFinalCost_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Forecast Final Margin - Turnkey'
+  ForecastFinalMargin_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Margin % - Turnkey'
+  ForecastFinalMarginPer_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Value to Date - Turnkey'
+  CumulativeValuetoDate_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Month Value - Turnkey'
+  PreviousMonthValue_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Value - Turnkey'
+  CurrentMonthValue_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Cumulative Margin to Date - Turnkey'
+  CumulativeMargintoDate_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Previous Margin - Turnkey'
+  PreviousMargin_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Current Month Margin - Turnkey'
+  CurrentMonthMargin_AT;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Finishing Fund - Turnkey'
+  @UI.hidden: true
+  FinishingFund_AT;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalValue_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalCost_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalMargin_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalMarginPer_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CumulativeValuetoDate_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  PreviousMonthValue_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CurrentMonthValue_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CumulativeMargintoDate_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  PreviousMargin_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CurrentMonthMargin_CM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  FinishingFund_CM;
+
+  @EndUserText.label: 'Total Actual Cost to Date'
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  TotalActualCostToDate;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalValue_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalCost_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalMargin_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  ForecastFinalMarginPer_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CumulativeValuetoDate_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  PreviousMonthValue_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CurrentMonthValue_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CumulativeMargintoDate_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  PreviousMargin_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  CurrentMonthMargin_PM;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  FinishingFund_PM;
+
+  @EndUserText.label: 'Effect. Cost as Per Current Month Margin'
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  EffectiveCostCurrentMonth;
+
+  @EndUserText.label: 'Effect. Cost as Per Prev. Month Margin'
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  EffectiveCostPreviousMonth;
+
+  @EndUserText.label: 'WIP'
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  WIP;
+
+  @EndUserText.label: 'Accrual'
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  Accrual;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+}

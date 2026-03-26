@@ -1,0 +1,5 @@
+CLASS zbp_r_mdm_stockown DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mdm_stockown.
+ENDCLASS.
+
+CLASS zbp_r_mdm_stockown IMPLEMENTATION.
+ENDCLASS.

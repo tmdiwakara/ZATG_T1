@@ -1,0 +1,14 @@
+managed implementation in class ZCL_BP_RTL_PHY_INV_COUNT unique;
+strict ( 2 );
+
+define behavior for Z_R_RTL_PHY_INV_COUNT alias PhysicalInv
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) PhysicalInventoryDocument, FiscalYear;
+  create;
+  update;
+  delete;
+  static action updateInv;
+}

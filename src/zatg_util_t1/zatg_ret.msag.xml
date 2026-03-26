@@ -1,0 +1,80 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZATG_RET</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ATG Message Class for RET</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>000</MSGNR>
+     <TEXT>The physical file path is not maintained in the logical file path</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Physical Inventory snapshot files created successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>File not found in AL11 directory</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Download file path is not defined in logical path</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>File archiving path is not defined in logical path</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>&quot;Archiving To&quot; is not defined in logical path</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>&quot;Archiving From&quot; is not defined in logical path</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>No data found</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Program rwvkp011 Variant is not maintained in ZCA_PARAMETER</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Duplicate serial number found: &amp;1 for article &amp;2 , sale date &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_RET</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Duplicate POS Invoice Number</TEXT>
+    </T100>
+   </T100>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,6 @@
+abstract;
+strict ( 2 );
+
+define behavior for Z_A_OTC_DECLARATION_OUT //alias <alias_name>
+{
+}

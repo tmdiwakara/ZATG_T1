@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_DEVC" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <DEVC>
+    <CTEXT>RTL-OB-I0017 - Price outbound from S4 to Kiehl&apos;s</CTEXT>
+    <PACKKIND>5</PACKKIND>
+   </DEVC>
+  </asx:values>
+ </asx:abap>
+</abapGit>

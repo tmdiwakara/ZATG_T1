@@ -1,0 +1,60 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo:{
+    title:{type: #STANDARD, value: 'VendorName'},
+    description:{type: #STANDARD, value: 'Email'}
+}
+
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'Lastchangedat', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+}]
+
+annotate entity Z_C_PTP_WFDAMAGEVENDOREMAIL with
+{
+  @UI.facet: [
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  }]
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  IncidentID;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'e-Mail Address'
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  Email;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Name'
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  VendorName;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 40 }]
+  Inactive;
+
+  @Consumption.filter.hidden: true
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Createdby;
+
+  @Consumption.filter.hidden: true
+  @Consumption.filter.selectionType: #INTERVAL
+  Createdat;
+
+  @Consumption.filter.hidden: true
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Lastchangedby;
+
+  @Consumption.filter.hidden: true
+  @Consumption.filter.selectionType: #INTERVAL
+  Lastchangedat;
+
+}

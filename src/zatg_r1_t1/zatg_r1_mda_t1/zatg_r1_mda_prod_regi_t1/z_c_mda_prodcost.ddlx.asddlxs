@@ -1,0 +1,64 @@
+@Metadata.layer: #CUSTOMER
+
+@UI:{
+    headerInfo:{
+        typeName: 'Product Registration Info',
+        typeNamePlural: 'Product Registration Info',
+        title:{
+            type: #STANDARD,
+            value: 'Category'
+        },
+        description:{
+            value: 'Country'
+        }
+    }
+}
+
+annotate entity Z_C_MDA_PRODCOST with
+{
+  @UI.selectionField: [{ position: 1 }]
+  @UI.lineItem: [{ position: 1 }]
+  @EndUserText.label: 'Country'
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_GCCCOUNTRIESVH', element: 'Country'}, useForValidation: true }]
+  Country;
+
+  @UI.lineItem: [{ position: 2 }]
+  @EndUserText.label: 'Cost Detail'
+  CostDetail;
+
+  @UI.selectionField: [{ position: 2 }]
+  @UI.lineItem: [{ position: 3 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_COSTCATEGORYVH', element: 'Category'}, useForValidation: true }]
+  @EndUserText.label: 'Category'
+  Category;
+
+  @UI.selectionField: [{ position: 3 }]
+  @UI.lineItem: [{ position: 4 }]
+  @Consumption.valueHelpDefinition: [ { entity:{ name: 'Z_I_MDA_COSTNTBODYVH', element: 'NotifyingBody'}, useForValidation: true }]
+  @EndUserText.label: 'Notifying Body'
+  NotifyingBody;
+
+  @UI.lineItem: [{ position: 5 }]
+  @EndUserText.label: 'Cost Driver'
+  CostDriver;
+
+  @UI.lineItem: [{ position: 6 }]
+  @EndUserText.label: 'Cost in AED'
+  CostInAed;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+}

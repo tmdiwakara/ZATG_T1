@@ -1,0 +1,75 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'JimmyChooSupplierTa', 
+    typeNamePlural: 'JimmyChooSupplierTas', 
+    title: {
+      type: #STANDARD, 
+      label: 'Jimmy Choo Supplier Table', 
+      value: 'ZjcSupplier'
+    }
+  }
+}
+annotate view Z_C_PTP_JCSUPPLIER with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyJimmyChooSupplierTa', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_PTP_JCSUPPLIER', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Jimmy Choo Supplier Table', 
+    position: 1 
+  } ]
+  ZjcSupplier;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  ZjcEkorg;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Werks;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+
+  LastChangedBy;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+
+  LastChangedAt;
+}

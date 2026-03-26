@@ -1,0 +1,118 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo: {
+  title:          { type: #STANDARD, value: 'WorkflowStepNumber' },
+  description:    { type: #STANDARD, value: 'Createdat' }
+}
+
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'WorkflowStepNumber', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }],
+    maxItems: 10
+ }]
+annotate entity Z_C_PTP_WFDAMAGEHISTORY with
+{
+  @UI.facet: [
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  },
+   {
+  id: 'SysInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'System Information',
+  position: 20,
+  targetQualifier: 'SysGroup'
+  }]
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  IncidentID;
+
+  @Consumption.filter.hidden: true
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  WorkflowStepNumber;
+
+  @UI.lineItem: [{ position: 15 }]
+  @EndUserText.label: 'Resolution'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 15 }]
+  Resolution;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 27 }]
+  RespTeam;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  RespPerson;
+
+  @UI.hidden: true
+  RespPersonName;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 25 }]
+  IncidentTitle;
+
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 26 }]
+  @EndUserText.label: 'Incident Details'
+  IncidentDetails;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 35 }]
+  ActionBy;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  @UI.lineItem: [{ position: 30 }]
+  @EndUserText.label: 'Updated On'
+  ActionDate;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  ActionTime;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 60 }]
+  ActionType;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 70 }]
+  FromRole;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 80 }]
+  ToRole;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 90 }]
+  DecisionNote;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 120 }]
+  DelegatedTo;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Createdby;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @Consumption.filter.selectionType: #INTERVAL
+  Createdat;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  Lastchangedby;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  @Consumption.filter.selectionType: #INTERVAL
+  Lastchangedat;
+
+}

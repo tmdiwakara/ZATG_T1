@@ -1,0 +1,5 @@
+CLASS zbp_r_mda_jimmy_cpi DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_jimmy_cpi.
+ENDCLASS.
+
+CLASS zbp_r_mda_jimmy_cpi IMPLEMENTATION.
+ENDCLASS.

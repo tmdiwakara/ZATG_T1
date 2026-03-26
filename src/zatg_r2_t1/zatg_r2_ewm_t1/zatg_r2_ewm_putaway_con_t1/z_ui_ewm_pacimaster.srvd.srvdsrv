@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for PACI Master'
+define service Z_UI_EWM_PACIMASTER {
+  expose Z_C_EWM_PACIMASTER       as PACIMaster;
+  expose Z_I_EWM_PACIMASTER_EXCEL as PACIMasterExcel;
+}

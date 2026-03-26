@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Jimmy Choo'
+define service Z_UI_MDA_JIMMY_CHOO {
+  expose Z_C_MDA_JIMMY_CPI  as Material;
+  expose Z_C_MDA_JIMMY_CHOO as JimmyChoo;
+}

@@ -1,0 +1,35 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Digital stock sharing calculation",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZAPJ_CAT_OTC_DIGI_SS_CALC"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_DELTA",
+        "value": ""
+      },
+      {
+        "name": "P_FULL",
+        "value": ""
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "SO_DATE",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "between",
+            "low": "20250919"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,116 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Site Mapping',
+    typeNamePlural: 'Site Mappings',
+    title: { type: #STANDARD, value: 'Website' }
+  }
+}
+annotate entity Z_C_OTC_DIGI_PSITES with
+{
+
+  @UI.facet: [
+         {
+             id: 'Site Mapping',
+             purpose: #HEADER,
+             type: #HEADERINFO_REFERENCE,
+             position: 10,
+             targetQualifier: 'Website'
+         },
+          {
+            label: 'Record Information',
+            id: 'GeneralInfo',
+            type: #COLLECTION,
+            position: 10
+       },
+
+       {
+            id: 'Website',
+            type: #IDENTIFICATION_REFERENCE,
+            purpose: #STANDARD,
+            parentId: 'GeneralInfo',
+            position: 10
+        } ]
+
+  @EndUserText.label: 'Website'
+  @UI.selectionField: [{ position: 10 } ]
+  @UI.identification: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Website', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_WEBSITEVH', element: 'PropertyVal1'} }]
+  Website;
+
+  @EndUserText.label: 'Digital Trading Loc'
+  @UI.selectionField: [{ position: 20 } ]
+  @UI.identification: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, label: 'Digital Trading Loc', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANTSTDVH', element: 'Plant'} }]
+  DigitalTradingLoc;
+
+  @EndUserText.label: 'Physical Stock Loc'
+  @UI.selectionField: [{ position: 30 } ]
+  @UI.identification: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, label: 'Physical Stock Loc', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANTSTDVH', element: 'Plant'} }]
+  PhysicalStockLoc;
+
+  @EndUserText.label: 'UAE'
+  @UI.identification: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40, label: 'UAE', importance: #HIGH  }]
+  //  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DIGI_FLAGVH', element: 'Value'}, 
+                                       additionalBinding: [{ localElement: 'RegionUae', element: 'Value' }],
+                                       useForValidation: true  }]
+ 
+  RegionUae;
+
+  @EndUserText.label: 'SAR'
+  @UI.identification: [{ position: 50 }]
+  @UI.lineItem: [{ position: 50, label: 'SAR', importance: #HIGH  }]
+  //  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DIGI_FLAGVH', element: 'Value'}, 
+                                       additionalBinding: [{ localElement: 'RegionUae', element: 'Value' }],
+                                       useForValidation: true  }]
+  RegionSar;
+
+  @EndUserText.label: 'KWT'
+  @UI.identification: [{ position: 60 }]
+  @UI.lineItem: [{ position: 60, label: 'KWT', importance: #HIGH  }]
+  //  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DIGI_FLAGVH', element: 'Value'}, 
+                                       additionalBinding: [{ localElement: 'RegionUae', element: 'Value' }],
+                                       useForValidation: true  }]
+  RegionKwt;
+
+  @EndUserText.label: 'BLM Ounass Mono'
+  @UI.identification: [{ position: 70 }]
+  @UI.lineItem: [{ position: 80, label: 'BLM Ounass Mono', importance: #HIGH  }]
+  //  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DIGI_FLAGVH', element: 'Value'}, 
+                                       additionalBinding: [{ localElement: 'RegionUae', element: 'Value' }],
+                                       useForValidation: true  }]
+  BlmOunassMono;
+
+  @EndUserText.label: 'BLM Ounass'
+  @UI.identification: [{ position: 80 }]
+  @UI.lineItem: [{ position: 80, label: 'BLM Ounass', importance: #HIGH  }]
+  //  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_OTC_DIGI_FLAGVH', element: 'Value'}, 
+                                       additionalBinding: [{ localElement: 'RegionUae', element: 'Value' }],
+                                       useForValidation: true  }]
+  BlmOunass;
+  
+  @EndUserText.label: 'Changed By'
+  @UI.identification: [{ position: 90 }]
+  @UI.lineItem: [{ position: 90, label: 'Changed By', importance: #HIGH  }]
+  LastChangedBy;
+  
+  @EndUserText.label: 'Changed At'
+  @UI.identification: [{ position: 90 }]
+  @UI.lineItem: [{ position: 90, label: 'Changed At', importance: #HIGH  }]
+  LastChangedDate;
+
+
+}

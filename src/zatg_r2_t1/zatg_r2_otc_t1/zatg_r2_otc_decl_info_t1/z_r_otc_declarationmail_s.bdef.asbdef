@@ -1,0 +1,71 @@
+managed with additional save implementation in class ZCL_BP_OTC_DECLARATIONMAIL unique;
+strict;
+with draft;
+
+define behavior for Z_R_OTC_DECLARATIONMAIL_S alias DeclarationEmailAll
+draft table ZOTCDECLEMAI_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _DeclarationEmails { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_OTC_DECLARATIONMAIL alias DeclarationEmails
+persistent table ZOTCDECLEMAIL
+draft table ZOTCDECLEMAIL_D
+lock dependent by _DeclarationEmailAll
+authorization dependent by _DeclarationEmailAll
+
+{
+  field ( mandatory : create )
+   Carrier,
+   CaName,
+   Email;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   Carrier,
+   CaName,
+   Email;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyDeclarationEmails parameter Z_A_OTC_COPYDECLARATIONMAIL [1];
+
+  mapping for ZOTCDECLEMAIL
+  {
+    Carrier = CARRIER;
+    CaName  = CA_NAME;
+    Email = EMAIL;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    Active = ACTIVE;
+  }
+
+  association _DeclarationEmailAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

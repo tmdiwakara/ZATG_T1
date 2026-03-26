@@ -1,0 +1,5 @@
+CLASS zcl_r_otc_digi_psites DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_digi_psites.
+ENDCLASS.
+
+CLASS zcl_r_otc_digi_psites IMPLEMENTATION.
+ENDCLASS.

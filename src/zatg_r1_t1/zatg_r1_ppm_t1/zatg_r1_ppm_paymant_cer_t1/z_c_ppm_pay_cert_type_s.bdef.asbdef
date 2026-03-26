@@ -1,0 +1,25 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_PPM_PAY_CERT_TYPE_S alias PpmPaymentCertifAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _PpmPaymentCertifica { create; with draft; }
+}
+
+define behavior for Z_C_PPM_PAY_CERT_TYPE alias PpmPaymentCertifica
+
+{
+  use update;
+  use delete;
+
+  use association _PpmPaymentCertifAll { with draft; }
+}

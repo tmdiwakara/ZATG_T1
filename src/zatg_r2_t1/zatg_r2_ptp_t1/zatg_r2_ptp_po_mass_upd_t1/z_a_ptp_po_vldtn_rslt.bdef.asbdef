@@ -1,0 +1,15 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define  behavior for Z_A_PTP_PO_VLDTN_RSLT //alias <alias_name>
+with control
+{
+  association _exlRow;
+}
+
+define behavior for Z_A_PTP_PO_RESULT
+with control
+{
+association _uploadFile;
+}

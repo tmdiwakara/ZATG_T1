@@ -1,0 +1,139 @@
+managed implementation in class Zcl_r_bp_MDA_MAT_BRAND unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_MDA_MAT_BRAND alias MatBand
+persistent table ztmda_mat_brand
+//early numbering
+with additional save
+//with unmanaged save
+//draft table ZTMDA_MAT_BRANDD
+//etag master LastChangedAt
+lock master
+authorization master ( global )
+
+{
+  validation dataValidate on save { field HeaderVersionNumber; }
+  //field ( mandatory : create )
+  //Product;
+
+  field ( readonly : update )
+  SupplierId,
+  VendorProductNumber,
+  ProductStandardID,
+  FileLineItemNo,
+  HeaderVersionNumber,
+  CreatedAt,
+  CreatedBy,
+  LocalLastChangedAt,
+  LastChangedAt,
+  LastChangedBy;
+
+  field ( readonly : update )
+  Product;
+
+  create;
+  //create ( features : global );
+  update;
+  delete;
+
+  static action upload_excel;
+  action Process_Staging;
+
+  //  draft action Edit;
+  //  draft action Activate optimized;
+  //  draft action Discard;
+  //  draft action Resume;
+  //  draft determine action Prepare;
+
+  determination CheckMandatoryFields on modify { update; }
+
+  mapping for ztmda_mat_brand
+    {
+      Product                       = Zmatnr;
+      ProductType                   = zmtart;
+      CrossPlantStatus              = zmstae;
+      CrossPlantStatusValidityDate  = zmstde;
+      ProductOldID                  = zbismt;
+      ProductGroup                  = zmatkl;
+      NetWeight                     = zntgew;
+      WarehouseStorageCondition     = zraube;
+      MaterialCategory              = zattyp;
+      CountryOfOrigin               = zwherl;
+      ProdIntlTradeClassification   = zccngn;
+      ProductStandardID             = zean11;
+      InternationalArticleNumberCat = znumtp;
+      ProductDescription            = zmaktx;
+      AlternativeUnit               = zmeinh;
+      QuantityNumerator             = zumrez;
+      QuantityDenominator           = zumren;
+      ProductVolume                 = zvolum;
+      VolumeUnit                    = zvoeh;
+      GrossWeight                   = zbrgew;
+      WeightUnit                    = zgewei;
+      GlobalTradeItemNumber         = zaltean11;
+      GlobalTradeItemNumberCategory = zaltnumtp;
+      UnitSpecificProductLength     = zlaeng;
+      UnitSpecificProductWidth      = zbreit;
+      UnitSpecificProductHeight     = zhoehe;
+      ProductMeasurementUnit        = zmeabm;
+      BaseUnit                      = zmeins;
+      ProfitCenter                  = zprctr;
+      SerialNumberProfile           = zsernp;
+      HazardousProduct              = zstoff;
+      SalesMeasureUnit              = zvrkme;
+      ProductHasAttributeID01       = zprat1;
+      ProductHasAttributeID02       = zprat2;
+      ProductHasAttributeID03       = zprat3;
+      ProductHasAttributeID04       = zprat4;
+      ProductHasAttributeID05       = zprat5;
+      ProductHasAttributeID06       = zprat6;
+      ProductHasAttributeID07       = zprat7;
+      ProductHasAttributeID08       = zprat8;
+      ProductHasAttributeID09       = zprat9;
+      ProductHasAttributeID10       = zprat10;
+      SizeConversionId              = zfsh_sc_midc;
+      BrandID                       = zbrand_id;
+      SeasonYear                    = zfsh_season_year;
+      Season                        = zfsh_season;
+      Collection_                   = zfsh_collection;
+      Theme                         = zfsh_theme;
+      FashionAttribute1             = zfsh_mg_at1;
+      FashionAttribute2             = zfsh_mg_at2;
+      FashionAttribute3             = zfsh_mg_at3;
+      ClassificationDataAttribute1  = zatnam1;
+      ClassificationDataAttribute2  = zatnam2;
+      ClassificationDataAttribute3  = zatnam3;
+      ClassificationDataAttribute4  = zatnam4;
+      ClassificationDataAttribute5  = zatnam5;
+      ColorCharacteristic           = zcolor;
+      SizeCharacteristic            = zsize;
+      ColorCharCode                 = zcolorcode;
+      SizeCharCode                  = zsizecode;
+      VendorProductNumber           = zidnlf;
+      SupplierId                    = zlifnr;
+      CostPrice                     = znerpr;
+      CurrencyKey                   = zwaers;
+      PurchasingOrganisation        = zekorg;
+      ProcessingStatus              = zstatus;
+      ProcessingStatusText          = zstatus_text;
+      ProcesseDate                  = zprodate;
+      ProcessedTime                 = zprotime;
+      HeaderDateandTime             = zheaderdt;
+      HeaderVersionNumber           = zversion;
+      FileLineItemNo                = zlineitemno;
+      GenericMaterialNumber         = zgenericmat;
+      ConfigurationClass            = zconfigclass;
+      ConfigurationClassType        = zconfigclasstype;
+      AtiColorCharacteristic        = zaticolor;
+      AtiSizeCharacteristic         = zatisize;
+      AtiColorCharCode              = zaticolorcode;
+      ATISizeCharCode               = zatisizecode;
+      AtiVpn                        = zativpn;
+      CreatedBy                     = created_by;
+      CreatedAt                     = created_at;
+      LastChangedBy                 = last_changed_by;
+      LastChangedAt                 = last_changed_at;
+      LocalLastChangedAt            = local_last_changed_at;
+    }
+}

@@ -1,0 +1,54 @@
+managed implementation in class zbp_r_mda_ounass unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_OUNASS //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( global )
+{
+
+  field ( readonly ) product;
+  association _attributes;
+  association _hts;
+  association _locations;
+  association _suppsites;
+
+  static action CreateMat deep parameter Z_A_MDA_OunassMatCreateIn deep result [0..1] Z_A_MDA_OunassMatCreateOut;
+
+}
+
+define behavior for Z_I_MDA_OUNASS_ATTRIBUTES //alias <alias_name>
+with unmanaged save
+lock dependent by _ounass
+authorization dependent by _ounass
+{
+  field ( readonly ) product, uda_id;
+  association _ounass;
+}
+
+define behavior for Z_I_MDA_OUNASS_HTS //alias <alias_name>
+with unmanaged save
+lock dependent by _ounass
+authorization dependent by _ounass
+{
+  field ( readonly ) product, hts;
+  association _ounass;
+}
+
+define behavior for Z_I_MDA_OUNASS_LOCATIONS //alias <alias_name>
+with unmanaged save
+lock dependent by _ounass
+authorization dependent by _ounass
+{
+  field ( readonly ) product, location_id;
+  association _ounass;
+}
+
+define behavior for Z_I_MDA_OUNASS_SUPPSITES //alias <alias_name>
+with unmanaged save
+lock dependent by _ounass
+authorization dependent by _ounass
+{
+  field ( readonly ) product, business_partner_id;
+  association _ounass;
+}

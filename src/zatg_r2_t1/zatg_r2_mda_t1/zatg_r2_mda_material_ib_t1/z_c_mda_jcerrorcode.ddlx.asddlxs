@@ -1,0 +1,82 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'JimmyChooErrorCodeT', 
+    typeNamePlural: 'JimmyChooErrorCodeTs', 
+    title: {
+      type: #STANDARD, 
+      label: 'Jimmy Choo Error Code Table', 
+      value: 'ZeeeorCode'
+    }
+  }
+}
+annotate view Z_C_MDA_JCERRORCODE with
+{
+  @UI.identification: [ {
+    position: 1 , 
+    label: 'Error Code'
+  } ]
+  @UI.lineItem: [ {
+    position: 1 , 
+    label: 'Error Code'
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyJimmyChooErrorCodeT', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_MDA_JCERRORCODE', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Jimmy Choo Error Code Table', 
+    position: 1 
+  } ]
+  ZeeeorCode;
+  
+  @UI.identification: [ {
+    position: 2 , 
+    label: 'Description'
+  } ]
+  @UI.lineItem: [ {
+    position: 2 , 
+    label: 'Description'
+  } ]
+  ZerrorDesc;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'Staging Table Field'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'Staging Table Field'
+  } ]
+  ZfieldId;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'Team'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'Team'
+  } ]
+  Zteam;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  LocalLastChangedAt;
+}

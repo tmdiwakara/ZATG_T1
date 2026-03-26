@@ -1,0 +1,188 @@
+/*-----------------------------------------------------------*
+*CDS-View Change Tracking------------------------------------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_RTR_CUST_CORRESPONDENCE----------------------*
+*CDS Description : Annotation CDS used in RAP based Fiori App*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Zuber Khan (TM6533) 20250408--------DS4K901387--------------*
+*Description : Initial Development --------------------------*
+*------------------------------------------------------------*/
+
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Create Correspondence',
+    typeNamePlural: 'Create Correspondence'
+  }
+}
+@UI.presentationVariant: [{ requestAtLeast: [ 'Correspondence' ] }]
+annotate entity Z_C_RTR_CUST_CORRESPONDENCE with
+{
+
+  @UI.identification: [ {
+  position: 10 ,
+  label: 'Company Code'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Company Code',
+    position: 10 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 10}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Company Code', entity: {   name: 'Z_I_RTR_CUST_CC_VH' ,   element: 'CompanyCode'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Company Code'
+  CompanyCode;
+
+  @UI.identification: [ {
+  position: 20 ,
+  label: 'Correspondence'
+  } ]
+  @UI.lineItem: [ {
+  exclude: true,
+  cssDefault.width: '15%',
+  label: 'Correspondence',
+    position: 20 ,
+    importance: #MEDIUM
+    } ]
+  @UI.selectionField: [{position: 20}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Correspondence', entity: {   name: 'Z_I_RTR_CUST_COR_VH' ,   element: 'Correspondence'  }
+  }]
+  @EndUserText.label: 'Correspondence'
+  @Consumption.filter.mandatory: true
+  @Consumption.filter.selectionType: #SINGLE
+  Correspondence;
+
+  @UI.identification: [ {
+  position: 30 ,
+  label: 'Account Type'
+  } ]
+  @UI.selectionField: [{position: 30}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Account Type', entity: {   name: 'Z_I_RTR_CUST_ACC_TYPE_VH' ,   element: 'AccountType'  }
+  }]
+
+  @Consumption.filter.mandatory: true
+  @EndUserText.label: 'Account Type'
+  @Consumption.filter.selectionType: #SINGLE
+  AccountType;
+
+  @UI.identification: [ {
+  position: 40 ,
+  label: 'Account Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Account Number',
+    position: 40 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 40}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Account Number', entity: {   name: 'Z_I_RTR_CUST_CUST_VH' ,   element: 'Customer'  }
+  }]
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Account Number'
+  @Consumption.filter.mandatory: true
+  AccountNumber;
+
+  @UI.identification: [ {
+  position: 50 ,
+  label: 'Fiscal Year'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Fiscal Year',
+    position: 50 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 50}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Fiscal Year', entity: {   name: 'Z_I_RTR_CUST_FISCAL_VH' ,   element: 'FiscalYear'  }
+    }]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Fiscal Year'
+  FiscalYear;
+
+  @UI.identification: [ {
+  position: 70 ,
+  label: 'Document Number'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '18%',
+  label: 'Document Number',
+    position: 70 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 70}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Document Number', entity: {   name: 'Z_I_RTR_CUST_DOC_VH' ,   element: 'DocumentNumber'  }
+  }]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Document Number'
+  DocumentNumber;
+
+//Start of Insertion for IST3 Defect#3- on 10/03/2025 by Zuber Khan
+  @UI.lineItem: [ {
+  cssDefault.width: '20%',
+  label: 'Document Item',
+    position: 80 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Document Item'
+  DocumentItem;
+//End of Insertion for IST3 Defect#3- on 10/03/2025 by Zuber Khan
+
+  @UI.identification: [ {
+  position: 140 ,
+  label: 'WBSElement'
+  } ]
+  @UI.selectionField: [{position: 90}]
+  @Consumption.valueHelpDefinition:
+    [{ distinctValues: true ,label: 'Requestor', entity: {   name: 'Z_I_RTR_CUST_WBS_VH' ,   element: 'WBSElement'  }
+    }]
+    
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'WBSElement'
+  Contract;
+
+  @UI.lineItem: [ {
+  cssDefault.width: '20%',
+  label: 'Amount',
+    position: 150 ,
+    importance: #MEDIUM
+     } ]
+  @EndUserText.label: 'Transaction_Amount'
+  Transaction_Amount;
+  
+
+//Start of Insertion for PTP-OB-I0005 on 10/18/2025 by Zuber Khan
+  @UI.identification: [ {
+  position: 90 ,
+  label: 'Posting Date'
+  } ]
+  @UI.lineItem: [ {
+  cssDefault.width: '15%',
+  label: 'Posting Date',
+    position: 150 ,
+    importance: #MEDIUM
+     } ]
+  @UI.selectionField: [{position: 90}]
+  //@Consumption.valueHelpDefinition:
+  //  [{ distinctValues: true ,label: 'Company Code', entity: {   name: 'Z_I_RTR_CUST_CC_VH' ,   element: 'CompanyCode'  }
+  //}]
+
+  @Consumption.filter.multipleSelections: true
+  @EndUserText.label: 'Posting Date'
+  PostingDate;
+//End of Insertion for PTP-OB-I0005 on 10/18/2025 by Zuber Khan
+}

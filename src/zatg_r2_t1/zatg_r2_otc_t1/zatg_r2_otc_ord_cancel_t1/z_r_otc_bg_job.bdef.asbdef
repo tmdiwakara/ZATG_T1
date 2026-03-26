@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_r_otc_bg_job unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_BG_JOB //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update )
+   OutboundDelivery,
+   SalesOrder,
+   SalesOrderLineItem,
+   ExternalCancelId;
+  update;
+}

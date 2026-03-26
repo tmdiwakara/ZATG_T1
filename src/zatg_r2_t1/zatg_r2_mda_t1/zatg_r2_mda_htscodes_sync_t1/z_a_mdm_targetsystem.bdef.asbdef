@@ -1,0 +1,9 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+
+define  behavior for Z_A_MDM_TargetSystem with control //alias <alias_name>
+{
+field ( mandatory:execute ) Target;
+}

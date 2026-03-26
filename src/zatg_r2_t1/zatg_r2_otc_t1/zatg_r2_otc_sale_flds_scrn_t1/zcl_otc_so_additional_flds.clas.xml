@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_OTC_SO_ADDITIONAL_FLDS</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>ECOM SO Additional fields</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>5</UNICODE>
+   </VSEOCLASS>
+   <TPOOL>
+    <item>
+     <ID>I</ID>
+     <KEY>001</KEY>
+     <ENTRY>You are not authorized to change Material Group fields in Item level</ENTRY>
+     <LENGTH>132</LENGTH>
+    </item>
+   </TPOOL>
+   <DESCRIPTIONS>
+    <SEOCOMPOTX>
+     <CMPNAME>BILL_ITEM_ECOM_ADDI_FIELDS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Enable custom fields in the Billing item</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>CHECK_UPDATE_ECOM_FIELDS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Check authorization to update ECOM fields</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DEL_HED_ECOM_ADDI_FIELDS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Enable custom fields in the Delivery Header item</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>DEL_ITEMS_MODIFY</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery items modify</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>GET_INSTANCE</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Generate the instance</DESCRIPT>
+    </SEOCOMPOTX>
+    <SEOCOMPOTX>
+     <CMPNAME>SALES_ITEM_ECOM_ADDI_FIELDS</CMPNAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Enable custom fields in the Sales Order (SO) item</DESCRIPT>
+    </SEOCOMPOTX>
+   </DESCRIPTIONS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>CHECK_UPDATE_ECOM_FIELDS</CMPNAME>
+     <SCONAME>CT_MESSAGES</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Messages (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHECK_UPDATE_ECOM_FIELDS</CMPNAME>
+     <SCONAME>IS_SALESDOCUMENT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Document (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHECK_UPDATE_ECOM_FIELDS</CMPNAME>
+     <SCONAME>IT_SALESDOCUMENTITEMS</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Document Items (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>CHECK_UPDATE_ECOM_FIELDS</CMPNAME>
+     <SCONAME>IV_PROCESSING_MODE</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Sales Document Processing Mode</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>DEL_ITEMS_MODIFY</CMPNAME>
+     <SCONAME>CS_DELIVERYDOCUMENT_ITEM_OUT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery Item (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>DEL_ITEMS_MODIFY</CMPNAME>
+     <SCONAME>IS_DELIVERYDOCUMENT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery Document (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>DEL_ITEMS_MODIFY</CMPNAME>
+     <SCONAME>IS_DELIVERYDOCUMENT_ITEM_IN</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Delivery Item (Cloud BAdIs)</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

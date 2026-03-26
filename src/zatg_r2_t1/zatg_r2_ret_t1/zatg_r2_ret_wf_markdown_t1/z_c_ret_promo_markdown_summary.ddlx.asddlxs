@@ -1,0 +1,121 @@
+@Metadata.layer: #CUSTOMER
+@UI.headerInfo:{
+    typeName: 'Promotion & Markdown Summary Report',
+    typeNamePlural: 'Promotions & Markdown Summary Report',
+    title:{type: #STANDARD, value: 'EventID'},
+    description:{type: #STANDARD, value: 'EventType'}
+}
+
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'EventID', direction: #DESC },{ by: 'PricePlan', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }],
+    requestAtLeast: [ 'IsComplexPromo', 'isVisibleBrand', 'isVisibleConsolidate', 'isVisibleDepth', 'isVisibleSeason' ]
+ }]
+annotate entity Z_C_RET_PROMO_MARKDOWN_SUMMARY with
+{
+  @UI.facet: [
+  {
+      id: 'headerInfo1',
+      purpose: #HEADER,
+      type: #FIELDGROUP_REFERENCE,
+      position: 10,
+      targetQualifier: 'headerInfo1'
+  },
+  {
+      id: 'headerInfo2',
+      purpose: #HEADER,
+      type: #FIELDGROUP_REFERENCE,
+      position: 20,
+      targetQualifier: 'headerInfo2'
+  },
+  //  {
+  //    id: 'GeneralInfo',
+  //    purpose: #STANDARD,
+  //    type: #FIELDGROUP_REFERENCE,
+  //    label: 'General Information',
+  //    position: 10,
+  //    targetQualifier: 'GeneralGroup'
+  //  },
+    {
+    id: '_association_consoli_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Consolidate Report',
+    position: 20,
+    targetElement: '_Header'
+   },
+  {
+    id: '_association_brand_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Brand Report',
+    position: 30,
+    targetElement: '_Header'
+   },
+   {
+    id: '_association_season_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Season Report',
+    position: 40,
+    targetElement: '_Header'
+   },
+   {
+    id: '_association_depth_im',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Depth Report',
+    position: 50,
+    targetElement: '_Header'
+   }
+  ]
+
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 10 }]
+  EventID;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_RTL_EVENTTYPEVH', element: 'EventType' }, useForValidation: true}]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 20 }]
+  EventType;
+
+  @UI.selectionField: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30 }]
+  PricePlan;
+
+  @UI.selectionField: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo2', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_CA_USERVH', element: 'UserID' }, useForValidation: true}]
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedByName;
+
+  @UI.hidden: true
+  EventTypeDescription;
+
+  @UI.hidden: true
+  RowIndex;
+
+  @UI.hidden: true
+  VersionID;
+
+  @UI.hidden: true
+  IsComplexPromo;
+
+  @UI.hidden: true
+  isVisibleBrand;
+
+  @UI.hidden: true
+  isVisibleConsolidate;
+
+  @UI.hidden: true
+  isVisibleDepth;
+
+  @UI.hidden: true
+  isVisibleSeason;
+
+}

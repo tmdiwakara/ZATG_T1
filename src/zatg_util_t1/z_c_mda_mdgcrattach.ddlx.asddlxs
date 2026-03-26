@@ -1,0 +1,117 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'MdgChangeRequestAtt', 
+    typeNamePlural: 'MdgChangeRequestAtts', 
+    title: {
+      type: #STANDARD, 
+      label: 'MDG Change Request Attachment Handling', 
+      value: 'Model'
+    }
+  }
+}
+annotate view Z_C_MDA_MDGCrAttach with
+{
+  @UI.identification: [ {
+    position: 1 , 
+    label: 'Model'
+  } ]
+  @UI.lineItem: [ {
+    position: 1 , 
+    label: 'Model'
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyMdgChangeRequestAtt', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_MDA_MDGCrAttach', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'MDG Change Request Attachment Handling', 
+    position: 1 
+  } ]
+  Model;
+  
+  @UI.identification: [ {
+    position: 2 , 
+    label: 'Boundary App'
+  } ]
+  @UI.lineItem: [ {
+    position: 2 , 
+    label: 'Boundary App'
+  } ]
+  BoundaryApp;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'DMS Document Type'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'DMS Document Type'
+  } ]
+  DmsDoctyp;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'Counter'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'Counter'
+  } ]
+  Counter;
+  
+  @UI.identification: [ {
+    position: 5 , 
+    label: 'Boundary Label'
+  } ]
+  @UI.lineItem: [ {
+    position: 5 , 
+    label: 'Boundary Label'
+  } ]
+  BoundaryLbl;
+  
+  @UI.identification: [ {
+    position: 6 , 
+    label: 'Mandatory'
+  } ]
+  @UI.lineItem: [ {
+    position: 6 , 
+    label: 'Mandatory'
+  } ]
+  Mandatory;
+  
+  @UI.identification: [ {
+    position: 7 , 
+    label: 'Unique Identifier'
+  } ]
+  @UI.lineItem: [ {
+    position: 7 , 
+    label: 'Unique Identifier'
+  } ]
+  NamingKey;
+  
+  @UI.identification: [ {
+    position: 8 , 
+    label: 'MDG Entity'
+  } ]
+  @UI.lineItem: [ {
+    position: 8 , 
+    label: 'MDG Entity'
+  } ]
+  Entity;
+  
+  @UI.identification: [ {
+    position: 9 , 
+    label: 'Prefix'
+  } ]
+  @UI.lineItem: [ {
+    position: 9 , 
+    label: 'Prefix'
+  } ]
+  prefix;
+}

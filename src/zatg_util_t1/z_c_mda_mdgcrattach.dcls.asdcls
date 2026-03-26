@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_MDA_MDGCrAttach {
+  grant select on Z_C_MDA_MDGCrAttach
+  where INHERITING CONDITIONS FROM ENTITY Z_I_MDA_MDGCrAttach;
+}

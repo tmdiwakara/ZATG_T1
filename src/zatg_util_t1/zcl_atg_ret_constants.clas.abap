@@ -1,0 +1,136 @@
+class ZCL_ATG_RET_CONSTANTS definition
+  public
+  final
+  create public .
+
+public section.
+
+  constants GC_RICEF_ID type ZCA_PARAM_RICEFID value 'SO-IB-I0002' ##NO_TEXT.
+  constants GC_PATH type ZCA_PARA_PROP_NAME1 value 'PATH' ##NO_TEXT.
+  constants GC_FILE type ZCA_PARA_PROP_NAME1 value 'FILE' ##NO_TEXT.
+  constants GC_ARCHIVE type ZCA_PARA_PROP_NAME1 value 'ARCHIVE' ##NO_TEXT.
+  constants GC_EXT_JSON type ZCA_PARA_PROP_NAME1 value '*.json' ##NO_TEXT.                            " JSON file extension
+  constants GC_JSON_F_INITL_NM type ZCHAR40 value 'IN_STOCK_COUNT*.*' ##NO_TEXT.                       "JSON file initial name
+  constants GC_E type STRING value 'E' ##NO_TEXT.
+  constants GC_ERROR type STRING value 'ERROR' ##NO_TEXT.
+  constants GC_F0002_PRICE_LABEL type STRING value 'ZF_RET_PRICE_LABEL' ##NO_TEXT.
+  constants GC_RETSO_F0002_RICEF_ID type ZCA_ENHID value 'RETSO-F0002' ##NO_TEXT.
+  constants GC_RETSO_F0002_ACTION_CODE type ZCA_ENHID value 'DISPLAY' ##NO_TEXT.
+  constants GC_RETSO_F0002_SITE_CODE type ZCA_ENHID value 'SITE_CODE' ##NO_TEXT.
+  constants GC_RETSO_F0002_HIERACHY_DEPT type ZCA_ENHID value 'HIERACHY_LEVEL_DEPT' ##NO_TEXT.
+  constants GC_F0001_BUTTERFLY_LABEL type STRING value 'ZF_RET_BUTTERFLY_LABEL' ##NO_TEXT.
+  constants GC_F0003_EAN_UPC_LABEL type STRING value 'ZF_RET_EAN_UPC_LABEL' ##NO_TEXT.
+  constants GC_RETSO_F0004_ACTION_CODE type ZCA_ENHID value 'DISPLAY' ##NO_TEXT.
+  constants GC_RETSO_F0004_SITE_CODE type ZCA_ENHID value 'SITE_CODE' ##NO_TEXT.
+  constants GC_RETSO_F0004_HIERACHY_DEPT type ZCA_ENHID value 'HIERACHY_LEVEL_DEPT' ##NO_TEXT.
+  constants GC_RETSO_F0004_RICEF_ID type ZCA_ENHID value 'RETSO-F0004' ##NO_TEXT.
+  constants GC_RETSO_F0004_HIERACHY_AREA type ZCA_ENHID value 'HIERACHY_LEVEL_AREA' ##NO_TEXT.
+  constants GC_RETSO_F0004_STATUS_COMP type STRING value 'Completed' ##NO_TEXT.
+  constants GC_RETSO_F0004_STATUS_IP type STRING value 'In Progress' ##NO_TEXT.
+  constants GC_RETSO_F0004_DEL_TYPE_SC type STRING value 'Ship to customer' ##NO_TEXT.
+  constants GC_RETSO_F0004_DEL_TYPE_CC type STRING value 'Click and Collect' ##NO_TEXT.
+  constants GC_RETSO_F0004_PF_CR type STRING value 'CR' ##NO_TEXT.
+  constants GC_RETSO_F0004_CARRIER_O type STRING value 'Others' ##NO_TEXT.
+  constants GC_OTC_F0006_RICEF_ID type STRING value 'OTC-F0006' ##NO_TEXT.
+  constants GC_OTC_F0006_COMP_CODE type STRING value 'COMP_CODE' ##NO_TEXT.
+  constants GC_OTC_F0006_ACTION_CODE type STRING value 'COMP_LOGO' ##NO_TEXT.
+  constants GC_OTC_F0006_LOGO_NAME type STRING value 'LOGO_NAME' ##NO_TEXT.
+  constants GC_PTP_F0006_RICEF_ID type STRING value 'PTP-F0006' ##NO_TEXT.
+  constants GC_PTP_F0006_COMP_CODE type STRING value 'COMP_CODE' ##NO_TEXT.
+  constants GC_PTP_F0006_ACTION_CODE type STRING value 'COMP_LOGO' ##NO_TEXT.
+  constants GC_PTP_F0006_LOGO_NAME type STRING value 'LOGO_NAME' ##NO_TEXT.
+  constants GC_PTP_F0006_ACTION_CODE_1 type STRING value 'FOOTER' ##NO_TEXT.
+  constants GC_PTP_F0006_FOOTER_NAME type STRING value 'FOOTER_NAME' ##NO_TEXT.
+  constants GC_PTP_F0006_FOOTER type STRING value 'COMP_FOOTER' ##NO_TEXT.
+  constants GC_RETSO_F0001_001 type ZCA_ENHID value 'RETSO-F0001-001' ##NO_TEXT.
+  constants GC_RETSO_F0001_002 type ZCA_ENHID value 'RETSO-F0001-002' ##NO_TEXT.
+  constants GC_RE_F0003_RICEF_ID type STRING value 'REFX-RE-F0003' ##NO_TEXT.
+  constants GC_RE_F0003_COMP_CODE type STRING value 'COMP_CODE' ##NO_TEXT.
+  constants GC_RE_F0003_ACTION_CODE type STRING value 'COMP_LOGO' ##NO_TEXT.
+  constants GC_RE_F0003_LOGO_NAME type STRING value 'LOGO_NAME' ##NO_TEXT.
+  constants GC_RE_F0003_ACTION_CODE_1 type STRING value 'FOOTER' ##NO_TEXT.
+  constants GC_RE_F0003_FOOTER_NAME type STRING value 'FOOTER_NAME' ##NO_TEXT.
+  constants GC_RE_F0003_FOOTER type STRING value 'COMP_FOOTER' ##NO_TEXT.
+  constants GC_OTC_F0007_COMP_CODE type ZCA_ENHID value 'COMP_CODE' ##NO_TEXT.
+  constants GC_OTC_F0007_VKORG type ZCA_ENHID value 'VKORG' ##NO_TEXT.
+  constants GC_OTC_F0007_VTWEG type ZCA_ENHID value 'VTWEG' ##NO_TEXT.
+  constants GC_OTC_F0007_SPART type ZCA_ENHID value 'SPART' ##NO_TEXT.
+  constants GC_OTC_I0051_ACTION_CODE type ZCA_ENHID value 'VALIDATE' ##NO_TEXT.
+  constants GC_OTC_I0051_AUART type ZCA_ENHID value 'AUART' ##NO_TEXT.
+  constants GC_OTC_I0051_RICEF_ID type ZCA_ENHID value 'OTC-OB-I0051' ##NO_TEXT.
+  constants GC_OTC_F0007_RICEF_ID type ZCA_ENHID value 'OTC-F0007' ##NO_TEXT.
+  constants GC_OTC_F0007_TEXT_ID type ZCA_ENHID value 'TEXT_ID' ##NO_TEXT.
+  constants GC_OTC_F0007_INITIAL_NOTE_T type ZCA_ENHID value 'INITIAL_NOTE' ##NO_TEXT.
+  constants GC_OTC_F0007_CLOSING_NOTE_T type ZCA_ENHID value 'CLOSING_NOTE' ##NO_TEXT.
+  constants GC_OTC_F0007_DISCLAIMER_T type ZCA_ENHID value 'DISCLAIMER' ##NO_TEXT.
+  constants GC_OTC_F0007_VAT_CLAUSE_T type ZCA_ENHID value 'VAT_CLAUSE' ##NO_TEXT.
+  constants GC_OTC_F0007_OBJECT type ZCA_ENHID value 'OBJECT' ##NO_TEXT.
+  constants GC_OTC_F0007_PROJECT type ZCA_ENHID value 'PROJECT' ##NO_TEXT.
+  constants GC_OTC_F0007_SCOPE_WORK type ZCA_ENHID value 'SCOPE_WORK' ##NO_TEXT.
+  constants GC_OTC_F0007_CANC_POLICY type ZCA_ENHID value 'CANCELATION_POLICY' ##NO_TEXT.
+  constants GC_OTC_F0007_WARRANTY type ZCA_ENHID value 'WARRANTY' ##NO_TEXT.
+  constants GC_OTC_F0007_DELIVERY type ZCA_ENHID value 'DELIVERY' ##NO_TEXT.
+  constants GC_OTC_F0007_EXCLUSIONS type ZCA_ENHID value 'EXCLUSIONS' ##NO_TEXT.
+  constants GC_OTC_F0007_OUR_REF type ZCA_ENHID value 'OURREF' ##NO_TEXT.
+  constants GC_OTC_F0007_ACTION_DISPLAY type ZCA_ENHID value 'DISPLAY' ##NO_TEXT.
+  constants GC_OTC_F0007_COMP_LOGO type ZCA_ENHID value 'COMP_LOGO' ##NO_TEXT.
+  constants GC_OTC_F0007_COMP_FOOTER type ZCA_ENHID value 'COMP_FOOTER' ##NO_TEXT.
+  constants GC_OTC_F0007_COMP_LOGO_HEADER type ZCA_ENHID value 'COMP_HEADER' ##NO_TEXT.
+  constants GC_OTC_F0007_OBJECT_ITEM type ZCA_ENHID value 'OBJECT_ITEM' ##NO_TEXT.
+  constants GC_OTC_F0007_MANUFAC_NAME type ZCA_ENHID value 'MANUFACNAME' ##NO_TEXT.
+  constants GC_OTC_F0007_MANUFAC_PART_NAME type ZCA_ENHID value 'MANUFAC_PART' ##NO_TEXT.
+  constants GC_OTC_F0007_MAKE type ZCA_ENHID value 'MAKE' ##NO_TEXT.
+  constants GC_OTC_F0007_VALIDATION type ZCA_ENHID value 'VALIDATION' ##NO_TEXT.
+  constants GC_OTC_F0007_CATEGORY type ZCA_ENHID value 'CATEGORY' ##NO_TEXT.
+  constants GC_OTC_I0007_RICEF_ID type ZCA_ENHID value 'OTC-I0007' ##NO_TEXT.
+  constants GC_OTC_I0007_VALIDATION type ZCA_ENHID value 'VALIDATION' ##NO_TEXT.
+  constants GC_OTC_I0007_J type ZCA_ENHID value 'J' ##NO_TEXT.
+  constants GC_OTC_I0007_T type ZCA_ENHID value 'T' ##NO_TEXT.
+  constants GC_RTL_I0017__OBJKEY type ZSWFDNAME value '_EVT_OBJKEY' ##NO_TEXT.
+  constants GC_RTL_I0017_PRICE_COND_SRV_ID type ZSERVICE_ID value 'Z_UI_RTL_PRICE_COND' ##NO_TEXT.
+  constants GC_RTL_I0017_PRICCONDSTD_SRVID type ZSERVICE_ID value 'API_SLSPRICINGCONDITIONRECORD_SRV' ##NO_TEXT.
+  constants GC_RTL_I0017_ENTITY_PRICE_COND type ZTARGET_ENTITY value 'PRICECONDITIONRECORD' ##NO_TEXT.
+  constants GC_RTL_I0017_ENTITY_PRCONDVAL type ZTARGET_ENTITY value 'A_SlsPrcgCndnRecdValidity' ##NO_TEXT.
+  constants GC_RTL_I0017_ACTION_NAME_PRICE type ZACTION_NAME value 'AI_8E1D1B33AA04CF04294B025DE52' ##NO_TEXT.
+  constants GC_RTL_I0017_ACTION_CODE type ZCA_ENHID value 'DISPLAY' ##NO_TEXT.
+  constants GC_RTL_I0017_BRAND type ZCA_ENHID value 'BRAND' ##NO_TEXT.
+  constants GC_RTL_I0017_RICEF_ID type ZCA_ENHID value 'RTL-OB-I0017' ##NO_TEXT.
+  constants GC_RTL_E0013_RICEF_ID type ZCA_PARAM_RICEFID value 'RTL-E-E0013' ##NO_TEXT.
+  constants GC_RTL_E0013_EQTYP_RETAIL type EQTYP value 'R' ##NO_TEXT.
+  constants GC_RTL_E0013_WARRTYP_CUST type GAART value '1' ##NO_TEXT.
+  constants GC_RTL_E0013_WARRTYP_MANUF type GAART value '2' ##NO_TEXT.
+  constants GC_RTL_E0013_ACTION_WARR type ZCA_ACTN_CODE value 'WARRANTY' ##NO_TEXT.
+  constants GC_RTL_E0013_PROP_WARR_PER type ZCA_PARA_PROP_NAME1 value 'WARRANTY_PERIOD' ##NO_TEXT.
+  constants GC_PTP_I0002_RICEF_ID type STRING value 'PTP-OB-I0002' ##NO_TEXT.
+  constants GC_PTP_I0002_ACTION_CODE type STRING value 'UPDATE' ##NO_TEXT.
+  constants GC_PTP_I0002_PROP_NAME type STRING value 'SITE_CODE' ##NO_TEXT.
+  constants GC_RTL_I0033_SENDER type STRING value '1006' ##NO_TEXT.
+  constants GC_RTL_I0033_SLSINV type STRING value 'SLSINV' ##NO_TEXT.
+  constants GC_RTL_I0033_SLSTXN type STRING value 'SLSTXN' ##NO_TEXT.
+  constants GC_RTL_I0033_RECIDE type STRING value 'GAPS=' ##NO_TEXT.
+  constants GC_RTL_I0033_FRECID type STRING value 'GAPE=' ##NO_TEXT.
+  constants GC_RTL_I0033_SENQUAL type STRING value '01' ##NO_TEXT.
+  constants GC_RTL_I0033_RECID type STRING value '0486269150' ##NO_TEXT.
+  constants GC_RTL_I0033_TTYPE type STRING value 'ZPT' ##NO_TEXT.
+  constants GC_RTL_I0033_APPLID type STRING value 'FRN' ##NO_TEXT.
+  constants GC_RTL_I0033_FUNCID type STRING value 'CF' ##NO_TEXT.
+  constants GC_RTL_I0033_FCODE type STRING value 'P' ##NO_TEXT.
+  constants GC_RTL_I0033_DCODE type STRING value 'I' ##NO_TEXT.
+  constants GC_RTL_I0033_CLIND type STRING value 'N' ##NO_TEXT.
+  constants GC_RTL_I0033_MARK type STRING value 'M' ##NO_TEXT.
+  constants GC_RTL_I0033_RET type STRING value 'R' ##NO_TEXT.
+  constants GC_RTL_I0033_RICEF_ID type ZCA_PARAM_RICEFID value 'RTL-OB-I0033' ##NO_TEXT.
+  constants GC_RTL_I0033_ACT_CODE type ZCA_ACTN_CODE value 'GAP' ##NO_TEXT.
+  constants GC_RTL_I0033_PROP_NAME type ZCA_PARA_PROP_NAME1 value 'PAGINATION' ##NO_TEXT.
+  constants GC_RTL_IB_I0002_TRNTYPE_CREATE type ZTRANSCNTYPE value 'CREATE' ##NO_TEXT.
+  constants GC_RTL_E0057_RICEF_ID type ZCA_PARAM_RICEFID value 'RTL-E0057' ##NO_TEXT.
+  constants GC_RTL_E0057_ACT_CODE type ZCA_ACTN_CODE value 'SALES ORDER TYPE' ##NO_TEXT.
+  constants GC_RTL_E0057_PROP_NAME type ZCA_PARA_PROP_NAME1 value 'AUART' ##NO_TEXT.
+  PROTECTED SECTION.
+private section.
+ENDCLASS.
+
+
+
+CLASS ZCL_ATG_RET_CONSTANTS IMPLEMENTATION.
+ENDCLASS.

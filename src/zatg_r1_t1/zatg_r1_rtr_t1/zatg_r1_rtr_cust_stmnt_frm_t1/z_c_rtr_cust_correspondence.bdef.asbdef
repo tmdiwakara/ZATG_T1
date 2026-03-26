@@ -1,0 +1,19 @@
+/*-----------------------------------------------------------*
+*Behavior Definitions----------------------------------------*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Zuber Khan (TM6533) 20250408--------DS4K901387--------------*
+*Description : Initial Development --------------------------*
+*------------------------------------------------------------*/
+
+projection;
+strict ( 2 );
+//strict ;
+
+define behavior for Z_C_RTR_CUST_CORRESPONDENCE
+{
+  use action PrintCustCorPdf;
+  use action APPL_LOG_READ_DB;
+
+  use action display_log external 'DisplayLog';
+}

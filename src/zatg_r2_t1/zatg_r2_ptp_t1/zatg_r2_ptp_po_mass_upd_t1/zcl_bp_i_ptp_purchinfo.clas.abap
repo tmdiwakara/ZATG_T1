@@ -1,0 +1,5 @@
+CLASS zcl_bp_i_ptp_purchinfo DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_i_ptp_purchinfo.
+ENDCLASS.
+
+CLASS zcl_bp_i_ptp_purchinfo IMPLEMENTATION.
+ENDCLASS.

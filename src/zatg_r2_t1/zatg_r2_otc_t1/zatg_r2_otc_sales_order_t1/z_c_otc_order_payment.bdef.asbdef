@@ -1,0 +1,19 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_ORDER_PAYMENT alias orderPayment
+{
+  use create;
+  use update;
+  use delete;
+
+  use association _payitem { create; }
+}
+
+define behavior for Z_C_OTC_ORDER_PAY_ITEM alias orderPaymentItem
+{
+  use update;
+  use delete;
+
+  use association _PayHeader;
+}

@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Stock Ownership - MAterial'
+define service Z_UI_MDM_STOCKOWN_MATERIAL {
+  expose Z_C_MDM_STOCKOWN_MATNR        as material;
+  expose Z_I_MDM_STOCKOWN_MAT_TEMPLATE as materialTemplate;
+}

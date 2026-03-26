@@ -1,0 +1,40 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Root Entity : Z_I_PTP_PURCHINFO                                         *
+*Behavior Class : ZCL_BP_I_PTP_PURCHINFO                                 *
+*Description : PIR behavior providing Excel upload/download actions      *
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251019     | DS4K905788        --*
+*------------------------------------------------------------------------*/
+unmanaged implementation in class zcl_bp_i_ptp_purchinfo unique;
+strict ( 2 );
+
+define behavior for Z_I_PTP_PURCHINFO alias PurchaseInfoRecord
+lock master
+authorization master ( global )
+{
+  // Read-only exposure of PIR data
+  field ( readonly ) Plant,
+                      PurchasingInfoRecord,
+                      Supplier,
+                      Material,
+                      PurchasingOrganization,
+                      PurchasingGroup,
+                      PurchasingInfoRecordCategory,
+                      NetPriceAmount,
+                      NetPriceQuantity,
+                      Currency,
+                      PurchaseOrderPriceUnit;
+
+  // Static action for Excel upload processing
+  static action ProcessPurchInfoExcel
+    parameter Z_A_PTP_PURCHINFO_PARAM
+    result [0..*] Z_A_PTP_PURCHINFO_RESULT;
+
+  // Static action for template download
+  static action DownloadPurchInfoTemplate
+    parameter Z_A_PTP_PURCHINFO_DOWNLOAD
+    result [0..*] Z_A_PTP_PURCHINFO_DNLD_RSLT;
+}

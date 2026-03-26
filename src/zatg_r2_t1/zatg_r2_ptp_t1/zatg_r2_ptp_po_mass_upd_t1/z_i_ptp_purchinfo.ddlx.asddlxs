@@ -1,0 +1,128 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_I_PTP_PURCHINFO.ddlx  -------------------------------------*
+*CDS Description : Purchase Info Record UI Annotations ------------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251019     | DS4K905788        --*
+*Description : UI annotations for PIR root projection -------------------*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Info Record',
+    typeNamePlural: 'Purchase Info Records',
+    title: { type: #STANDARD, value: 'PurchasingInfoRecord' },
+    description: { type: #STANDARD, value: 'Material' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'PurchasingInfoRecord', direction: #ASC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate view Z_I_PTP_PURCHINFO with
+{
+  @UI.facet: [{
+    id: 'PurchaseInfoRecord',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Purchase Info Record',
+    position: 10
+  }]
+
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  @EndUserText.label: 'Info Record'
+  PurchasingInfoRecord;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #MEDIUM }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  @EndUserText.label: 'Info Record Category'
+  PurchasingInfoRecordCategory;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #HIGH }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }]
+  }
+  @EndUserText.label: 'Material'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVH', element: 'Product' } }]
+  Material;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #HIGH }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 40 }]
+  }
+  @EndUserText.label: 'Supplier'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Supplier_VH', element: 'Supplier' } }]
+  Supplier;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #MEDIUM }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 50 }]
+  }
+  @EndUserText.label: 'Purchasing Organization'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization' } }]
+  PurchasingOrganization;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM }],
+    identification: [{ position: 60 }],
+    selectionField: [{ position: 60 }]
+  }
+  @EndUserText.label: 'Purchasing Group'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PurchasingGroup', element: 'PurchasingGroup' } }]
+  PurchasingGroup;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #MEDIUM }],
+    identification: [{ position: 70 }],
+    selectionField: [{ position: 70 }]
+  }
+  @EndUserText.label: 'Plant'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PlantStdVH', element: 'Plant' } }]
+  Plant;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #MEDIUM }],
+    identification: [{ position: 80 }]
+  }
+  @EndUserText.label: 'ATI VPN'
+  atiVPN;
+
+  @UI: {
+    lineItem: [{ position: 90, importance: #MEDIUM }],
+    identification: [{ position: 90 }]
+  }
+  @EndUserText.label: 'Supplier VPN'
+  SupplierVPN;
+
+  @UI: {
+    lineItem: [{ position: 100, importance: #HIGH }],
+    identification: [{ position: 100 }]
+  }
+  @EndUserText.label: 'Net Price Amount'
+  NetPriceAmount;
+
+  @UI: {
+    lineItem: [{ position: 110, importance: #MEDIUM }],
+    identification: [{ position: 110 }]
+  }
+  @EndUserText.label: 'Price Unit'
+  NetPriceQuantity;
+
+  @UI.hidden: true
+  Currency;
+
+  @EndUserText.label: 'Order Unit'
+  PurchaseOrderPriceUnit;
+}

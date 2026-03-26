@@ -1,0 +1,45 @@
+managed implementation in class zcl_bp_otc_ecomcancelorder_b unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_ECOMCANCELORDER_B alias BoundaryCancel
+persistent table zotc_ecomcanc
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SalesOrder, SalesOrderLineItem, OutboundDeliveryNumber, ExternalCancelId;
+  create;
+  update;
+  delete;
+
+  action continueBoundaryCancel;
+
+  mapping for zotc_ecomcanc
+    {
+      CustomerReference      = customer_reference;
+      SalesOrder             = sales_order;
+      SalesOrderLineItem     = line_item;
+      OutboundDeliveryNumber = outbound_delivery;
+      CancelReference        = cancel_reference;
+      ExternalCancelID       = external_cancel_id;
+      OrderJourneyStatus     = order_journey_status;
+      SourceLocation         = source_location;
+      ProductDescription     = product_description;
+      OrderQuantity          = order_qty;
+      OrderQuantityUnit      = order_qty_unit;
+      Waerk                  = waerk;
+      OrderType              = order_type;
+      IsPartialCancel        = is_partial_cancel;
+      CancelStatus           = cancel_status;
+      ErrorDescription       = error_description;
+      CancelSource           = cancel_source;
+      CancelSourceName       = cancel_source_name;
+      CancelDate             = cancel_date;
+      CancelReasonCode       = cancel_reason_code;
+      CreatedBy              = created_by;
+      CreatedDate            = created_date;
+      LastChangedBy          = last_changed_by;
+      LastChangedAt          = last_changed_at;
+      LocalLastChangedAt     = local_last_changed_at;
+    }
+
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Purchase Order Service Definition'
+define service Z_UI_PTP_PURCHASEORDER {
+  expose Z_C_PTP_PURCHASEORDER as PurchaseOrders;
+}

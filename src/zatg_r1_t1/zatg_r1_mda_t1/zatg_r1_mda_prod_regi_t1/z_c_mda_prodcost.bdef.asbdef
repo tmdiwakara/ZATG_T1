@@ -1,0 +1,11 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_MDA_PRODCOST alias ProdCost
+{
+  use create;
+  use update;
+  use delete;
+
+  use action LoadExcelContent_ProdCost;
+}

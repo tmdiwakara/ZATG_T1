@@ -1,0 +1,5 @@
+CLASS zcl_r_otc_declare_inf DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_declare_inf.
+ENDCLASS.
+
+CLASS zcl_r_otc_declare_inf IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Zap object node type for ZPURCHASEORDER",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZPURCHASEORDER",
+  "sapObjectType": "ZPURCHASEORDER",
+  "rootNode": true
+}

@@ -1,0 +1,34 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain RTR Company Code CIT Groups",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_RTR_CC_CIT_O4",
+    "serviceName": "Z_UI_RTR_CC_CIT_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "RtrCompanyCodeCiAll",
+    "name": "RTR Company Code CIT Groups",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "RtrCompanyCodeCiAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "RtrCompanyCodeCitGr",
+        "tableType": "gridTable",
+        "creationModeName": "creationRow",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

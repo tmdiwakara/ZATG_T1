@@ -1,0 +1,18 @@
+managed implementation in class zcl_bp_r_ret_price_cond unique;
+strict ( 2 );
+
+define behavior for Z_R_RET_PRICE_COND alias PriceConditionRec
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) ConditionRecord;
+  create;
+  update;
+  delete;
+
+  action CondRecChange_Act;
+
+  event CondRecChange parameter Z_A_RET_PRICE_COND_PAYLOAD;
+}

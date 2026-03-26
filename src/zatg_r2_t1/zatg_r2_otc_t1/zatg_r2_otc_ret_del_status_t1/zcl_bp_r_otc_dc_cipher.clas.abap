@@ -1,0 +1,5 @@
+CLASS zcl_bp_r_otc_dc_cipher DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_dc_cipher.
+ENDCLASS.
+
+CLASS zcl_bp_r_otc_dc_cipher IMPLEMENTATION.
+ENDCLASS.

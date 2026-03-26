@@ -1,0 +1,40 @@
+managed implementation in class ZCL_BP_R_PTP_EMAIL_RECIP unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_EMAIL_RECIPIENT alias EmailRecipient
+persistent table zptp_email_recip
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   StudioLocID;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   StudioLocID;
+
+
+  create;
+  update;
+  delete;
+
+
+  mapping for ZPTP_EMAIL_RECIP
+  {
+    StudioLocID = studio_loc_id;
+    EmailAddress = email_address;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

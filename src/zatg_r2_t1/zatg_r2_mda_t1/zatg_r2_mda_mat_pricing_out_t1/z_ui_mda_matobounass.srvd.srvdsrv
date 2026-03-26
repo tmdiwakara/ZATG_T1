@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Definition for Final Model'
+define service Z_UI_MDA_MATOBOUNASS {
+  expose Z_C_MDA_FINALMODEL           as ProductDescDefinition;
+  expose Z_R_MDA_productsdeschts      as ProductDescHts;
+  expose Z_R_MDA_productDeslocations  as ProductDescLocations;
+  expose Z_R_MDA_ProductDesAttributes as ProductDescAttributes;
+  expose Z_R_MDA_ProductDescSuppSites as ProductDescSuppSites;
+}

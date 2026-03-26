@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for cancel",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "PE56570E81F749219C8AFB92746F4D722",
+  "producerVersion": "0001",
+  "boName": "ZCANCEL",
+  "boOperation": "OrderCancel",
+  "producerType": "com.atg.event.ZCANCEL.OrderCancel.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_CANCEL",
+      "entityEventName": "ORDERCANCEL"
+    }
+  ]
+}

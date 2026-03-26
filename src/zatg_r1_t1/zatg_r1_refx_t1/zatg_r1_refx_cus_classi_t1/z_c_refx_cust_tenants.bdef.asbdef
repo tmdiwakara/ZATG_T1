@@ -1,0 +1,8 @@
+projection;
+//strict ( 1 );
+strict ;
+define behavior for Z_C_REFX_CUST_TENANTS //alias <alias_name>
+{
+  use create;
+  use update;
+}

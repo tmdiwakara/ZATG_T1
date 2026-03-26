@@ -1,0 +1,15 @@
+managed implementation in class zcl_ptp_bp_r_po_sa unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_PO_SA alias PurchaseOrder
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) PurchaseOrder;
+  create;
+  update;
+  delete;
+
+  event Approved parameter Z_A_PTP_PO_SA_PARAM;
+}

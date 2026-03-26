@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def for Payment Filename'
+define service Z_UI_RTR_PAYMNT_FILE {
+  expose Z_C_RTR_PAYMNT_FILE as PaymentFilename;
+}

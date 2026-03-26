@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Job template for POS sales sync",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZJCAT_OTC_POS_SALES_SYNC"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PDATE",
+        "value": ""
+      }
+    ]
+  }
+}

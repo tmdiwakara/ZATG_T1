@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for price condition'
+define service Z_UI_RTL_PRICE_COND {
+  expose Z_C_RTL_PRICE_COND as PriceConditionRecord;
+}

@@ -1,0 +1,17 @@
+managed implementation in class zcl_bp_otc_inspection_det unique;
+strict;
+
+define behavior for Z_R_OTC_INSPECTION_DET alias InspectionData
+with unmanaged save with full data
+//persistent table /spe/inspecresh
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) DeliveryNumber, DeliveryItem;
+
+  event RetInspectionData parameter Z_A_OTC_INSPECTION_DET;
+}

@@ -1,0 +1,58 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'PtpEmailDistributio', 
+    typeNamePlural: 'PtpEmailDistributios', 
+    title: {
+      type: #STANDARD, 
+      label: 'PTP Email Distribution List', 
+      value: 'StudioLocId'
+    }
+  }
+}
+annotate view Z_C_PTP_EMAILDIST with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyPtpEmailDistributio', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_PTP_EMAILDIST', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'PTP Email Distribution List', 
+    position: 1 
+  } ]
+  StudioLocId;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  EmailAddress;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  LocalLastChangedAt;
+}

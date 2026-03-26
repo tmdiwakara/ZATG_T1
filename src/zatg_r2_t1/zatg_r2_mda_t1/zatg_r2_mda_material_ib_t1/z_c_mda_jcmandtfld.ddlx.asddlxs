@@ -1,0 +1,47 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'JimmyChooMandatoryF', 
+    typeNamePlural: 'JimmyChooMandatoryFs', 
+    title: {
+      type: #STANDARD, 
+      label: 'Jimmy Choo Mandatory Fields', 
+      value: 'ZfldName'
+    }
+  }
+}
+annotate view Z_C_MDA_JCMANDTFLD with
+{
+  @UI.identification: [ {
+    position: 1 , 
+    label: 'Field Name'
+  } ]
+  @UI.lineItem: [ {
+    position: 1 , 
+    label: 'Field Name'
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyJimmyChooMandatoryF', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_MDA_JCMANDTFLD', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Jimmy Choo Mandatory Fields', 
+    position: 1 
+  } ]
+  ZfldName;
+  
+  @UI.identification: [ {
+    position: 2 , 
+    label: 'Mandatory Flag'
+  } ]
+  @UI.lineItem: [ {
+    position: 2 , 
+    label: 'Mandatory Flag'
+  } ]
+  Zmandatory;
+}

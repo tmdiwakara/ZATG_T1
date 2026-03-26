@@ -1,0 +1,20 @@
+managed implementation in class zcl_ptp_open_po_bdef_imp unique;
+strict ( 1 );
+
+define behavior for Z_R_PTP_OPEN_PO alias Open_po
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+//  update (features:instance);
+//  update;
+  //  delete;
+
+  //  static action fileUpload parameter Z_A_PTP_OPEN_PO_UPLOAD_EXCL;
+//  field ( readonly ) PurchaseOrder, OrdItm, Material;
+  validation ContainerIdCheck on save { create; update; }
+  validation DataValidate on save { create; update; }
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO result [0..*] Z_A_PTP_RESPONSE ;
+}

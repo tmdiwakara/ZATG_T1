@@ -1,0 +1,257 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_MSAG" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <T100A>
+    <ARBGB>ZATG_OTC</ARBGB>
+    <MASTERLANG>E</MASTERLANG>
+    <STEXT>ATG Message Class for OTC</STEXT>
+   </T100A>
+   <T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>000</MSGNR>
+     <TEXT>Duplicate Customer Order Reference</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>001</MSGNR>
+     <TEXT>Article is not Valid &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>002</MSGNR>
+     <TEXT>Site is not valid &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>003</MSGNR>
+     <TEXT>Vendor is not valid &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>004</MSGNR>
+     <TEXT>Threshold value is blank or not valid &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>005</MSGNR>
+     <TEXT>Duplicate record found &amp;1 &amp;2 &amp;3 &amp;4</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>006</MSGNR>
+     <TEXT>Task Id &amp;1 not exists.</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>007</MSGNR>
+     <TEXT>Digital sharing location is not valid &amp;1 &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>008</MSGNR>
+     <TEXT>Physical stock location is not valid &amp;1 &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>009</MSGNR>
+     <TEXT>Article &amp;1 is not valid</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>010</MSGNR>
+     <TEXT>Key Fields must have data!!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>011</MSGNR>
+     <TEXT>Key Fields Combination &amp;1 already exists!!</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>012</MSGNR>
+     <TEXT>Created: &amp;</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>013</MSGNR>
+     <TEXT>Insert failed for &amp;</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>014</MSGNR>
+     <TEXT>Invalid Sales order</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>015</MSGNR>
+     <TEXT>Duplicate Reference No. &amp;1 for company code &amp;2</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>016</MSGNR>
+     <TEXT>AirwayBill number &amp;1 doenot exist or Return Order</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>017</MSGNR>
+     <TEXT>Shipping Information  required for FORWARD</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>018</MSGNR>
+     <TEXT>Invalid Shipment ID</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>019</MSGNR>
+     <TEXT>Shipping Information  required for REVERSE</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>020</MSGNR>
+     <TEXT>Incorrect Shipment Type</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>021</MSGNR>
+     <TEXT>Website is invalid &amp;1 &amp;2 &amp;3</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>022</MSGNR>
+     <TEXT>Forward Shipper required for FORWARD</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>023</MSGNR>
+     <TEXT>Reverse Shipper required for Reverse</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>024</MSGNR>
+     <TEXT>Cancellation failed for return order &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>025</MSGNR>
+     <TEXT>No Payment related FI Document was found. System cannot generate a doc</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>026</MSGNR>
+     <TEXT>Invalid Reason Code - &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>027</MSGNR>
+     <TEXT>Record &amp;1 updated successfully</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>028</MSGNR>
+     <TEXT>Failed to update record &amp;1</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>029</MSGNR>
+     <TEXT>Delivery document &amp;1 not found in system</TEXT>
+    </T100>
+    <T100>
+     <SPRSL>E</SPRSL>
+     <ARBGB>ZATG_OTC</ARBGB>
+     <MSGNR>030</MSGNR>
+     <TEXT>Blockchain not enabled for delivery &amp;1</TEXT>
+    </T100>
+   </T100>
+   <LONGTEXTS>
+    <item>
+     <DOKIL>
+      <ID>NA</ID>
+      <OBJECT>ZATG_OTC025</OBJECT>
+      <LANGU>E</LANGU>
+      <TYP>E</TYP>
+      <VERSION>0001</VERSION>
+      <MASTERLANG>X</MASTERLANG>
+      <TXTLINES>00002</TXTLINES>
+     </DOKIL>
+     <HEAD>
+      <TDOBJECT>DOKU</TDOBJECT>
+      <TDNAME>ZATG_OTC025</TDNAME>
+      <TDID>NA</TDID>
+      <TDSPRAS>E</TDSPRAS>
+      <TDFORM>S_DOCU_SHOW</TDFORM>
+      <TDSTYLE>S_DOCUS1</TDSTYLE>
+      <TDVERSION>00001</TDVERSION>
+      <TDLINESIZE>072</TDLINESIZE>
+     </HEAD>
+     <LINES>
+      <TLINE>
+       <TDFORMAT>U1</TDFORMAT>
+       <TDLINE>&amp;CAUSE&amp;</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>AS</TDFORMAT>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>U1</TDFORMAT>
+       <TDLINE>&amp;SYSTEM_RESPONSE&amp;</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>AS</TDFORMAT>
+       <TDLINE>No Payment related FI Document was found. System cannot generate a</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDLINE>document for this the Sales Order</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>U1</TDFORMAT>
+       <TDLINE>&amp;WHAT_TO_DO&amp;</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>AS</TDFORMAT>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>U1</TDFORMAT>
+       <TDLINE>&amp;SYS_ADMIN&amp;</TDLINE>
+      </TLINE>
+      <TLINE>
+       <TDFORMAT>AS</TDFORMAT>
+      </TLINE>
+     </LINES>
+    </item>
+   </LONGTEXTS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,48 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PPM_ProjectCostRptHeader
+{
+  use create;
+  use update;
+  use delete;
+
+  use action AuthorizationCheck;
+
+  use association _HeaderItem { create; }
+  use association _Valuation { create; }
+  use association _CostDetail { create; }
+  use association _CostItem { create; }
+}
+
+define behavior for Z_C_PPM_ProjectCostHeaderItem
+{
+  use update;
+  use delete;
+
+  use association _Header;
+}
+
+define behavior for Z_C_PPM_ProjectCostValuation
+{
+  use update;
+  use delete;
+
+  use association _Header;
+}
+
+define behavior for Z_C_PPM_ProjectCostDetail
+{
+  use update;
+  use delete;
+
+  use association _Header;
+}
+
+define behavior for Z_C_PPM_ProjectCostItem
+{
+  use update;
+  use delete;
+
+  use association _Header;
+}

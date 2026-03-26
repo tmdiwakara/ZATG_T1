@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_OYC_CARRIERBP_S alias CarrierBpCodeAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _CarrierBpCode { create; with draft; }
+}
+
+define behavior for Z_C_OYC_CARRIERBP alias CarrierBpCode
+
+{
+  use update;
+  use delete;
+
+  use action CopyCarrierBpCode;
+
+  use association _CarrierBpCodeAll { with draft; }
+}

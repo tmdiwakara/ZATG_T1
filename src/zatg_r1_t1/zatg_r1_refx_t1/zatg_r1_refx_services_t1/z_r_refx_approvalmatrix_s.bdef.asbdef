@@ -1,0 +1,76 @@
+managed with additional save implementation in class ZCL_BP_APPROVALMATRIX_S unique;
+strict;
+with draft;
+
+define behavior for Z_R_REFX_APPROVALMATRIX_S alias ApprovalMatrixAll
+draft table ZRE_SERV_WF_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _ApprovalMatrix { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_REFX_APPROVALMATRIX alias ApprovalMatrix
+persistent table ZRE_SERV_WF
+draft table ZRE_SERV_WF_D
+lock dependent by _ApprovalMatrixAll
+authorization dependent by _ApprovalMatrixAll
+
+{
+  field ( mandatory : create )
+   Bukrs,
+   ContractType,
+   ApprLevel;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   Bukrs,
+   ContractType,
+   Condtype,
+   ApprLevel;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyApprovalMatrix parameter Z_A_REFX_COPYAPPROVALMATRIX [1];
+
+  mapping for ZRE_SERV_WF
+  {
+    Bukrs = BUKRS;
+    ContractType = CONTRACT_TYPE;
+    Condtype = CONDTYPE;
+    ApprLevel = APPR_LEVEL;
+    LimitMin = LIMIT_MIN;
+    LimitMax = LIMIT_MAX;
+    Localcurr = LOCALCURR;
+    User1 = USER1;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+  association _ApprovalMatrixAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

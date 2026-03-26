@@ -1,0 +1,313 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_I_PTP_PO.ddlx  --------------------------------------------*
+*CDS Description : Purchase Order UI Annotations ------------------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251024     | DS4K905788        --*
+*Description : UI annotations for PO root view --------------------------*
+*Phase 1: Simple PO Creation (Existing Materials Only - No MDG)          *
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Purchase Order',
+    typeNamePlural: 'Purchase Orders',
+    title: { type: #STANDARD, value: 'PurchaseOrder' },
+    description: { type: #STANDARD, value: 'PurchaseOrderType' }
+  },
+  presentationVariant: [{
+    sortOrder: [
+      { by: 'PurchaseOrder', direction: #DESC },
+      { by: 'PurchaseOrderItem', direction: #ASC }
+    ],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate view Z_I_PTP_PO with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Header Information',
+      targetQualifier: 'HeaderData',
+      position: 10
+    },
+    {
+      id: 'ItemInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Item Information',
+      targetQualifier: 'ItemData',
+      position: 20
+    },
+    {
+      id: 'PricingInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Pricing Information',
+      targetQualifier: 'PricingData',
+      position: 30
+    }
+  ]
+
+  // ========================================================================
+  // KEY FIELDS
+  // ========================================================================
+
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 10 }]
+  }
+  @EndUserText.label: 'PO Number'
+  PurchaseOrder;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 10 }]
+  }
+  @EndUserText.label: 'Item'
+  PurchaseOrderItem;
+
+  // ========================================================================
+  // HEADER FIELDS - SUGGESTIVE FILTERS
+  // ========================================================================
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #HIGH }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 20 }]
+  }
+  @EndUserText.label: 'Document Type'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchaseOrderType', element: 'PurchaseOrderType' }
+  }]
+  PurchaseOrderType;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #HIGH }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 30 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 30 }]
+  }
+  @EndUserText.label: 'Supplier'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Supplier_VH', element: 'Supplier' }
+  }]
+  Supplier;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #MEDIUM }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 40 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 40 }]
+  }
+  @EndUserText.label: 'Purchasing Organization'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization' }
+  }]
+  PurchasingOrganization;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM }],
+    identification: [{ position: 60 }],
+    selectionField: [{ position: 50 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 50 }]
+  }
+  @EndUserText.label: 'Purchasing Group'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingGroup', element: 'PurchasingGroup' }
+  }]
+  PurchasingGroup;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #MEDIUM }],
+    identification: [{ position: 70 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 60 }]
+  }
+  @EndUserText.label: 'Company Code'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_CompanyCode', element: 'CompanyCode' }
+  }]
+  CompanyCode;
+
+  // ========================================================================
+  // ITEM FIELDS - SUGGESTIVE FILTERS
+  // ========================================================================
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #HIGH }],
+    identification: [{ position: 80 }],
+    selectionField: [{ position: 60 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 20 }]
+  }
+  @EndUserText.label: 'Plant'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Plant', element: 'Plant' }
+  }]
+  Plant;
+
+  @UI: {
+    lineItem: [{ position: 90, importance: #HIGH }],
+    identification: [{ position: 90 }],
+    selectionField: [{ position: 70 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 30 }]
+  }
+  @EndUserText.label: 'Material'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_ProductStdVH', element: 'Product' }
+  }]
+  Material;
+
+  @UI: {
+    lineItem: [{ position: 95, importance: #MEDIUM }],
+    identification: [{ position: 95 }],
+    selectionField: [{ position: 75 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 35 }]
+  }
+  @EndUserText.label: 'Material Type'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_ProductType', element: 'ProductType' }
+  }]
+  ProductType;
+
+  @UI: {
+    lineItem: [{ position: 97, importance: #MEDIUM }],
+    identification: [{ position: 97 }],
+    selectionField: [{ position: 77 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 37 }]
+  }
+  @EndUserText.label: 'Brand'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Brand', element: 'Brand' }
+  }]
+  Brand;
+
+  @UI: {
+    lineItem: [{ position: 98, importance: #MEDIUM }],
+    identification: [{ position: 98 }],
+    selectionField: [{ position: 78 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 38 }]
+  }
+  @EndUserText.label: 'Country of Origin'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Country', element: 'Country' }
+  }]
+  CountryOfOrigin;
+
+  @UI: {
+    lineItem: [{ position: 100, importance: #HIGH }],
+    identification: [{ position: 100 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 40 }]
+  }
+  @EndUserText.label: 'Article Description'
+  PurchaseOrderItemText;
+
+  @UI: {
+    lineItem: [{ position: 110, importance: #HIGH }],
+    identification: [{ position: 110 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 50 }]
+  }
+  @EndUserText.label: 'Quantity'
+  OrderQuantity;
+
+  @UI: {
+    lineItem: [{ position: 120, importance: #MEDIUM }],
+    identification: [{ position: 120 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 60 }]
+  }
+  @EndUserText.label: 'Unit of Measure'
+  PurchaseOrderQuantityUnit;
+
+  @UI: {
+    lineItem: [{ position: 130, importance: #MEDIUM }],
+    identification: [{ position: 130 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 70 }]
+  }
+  @EndUserText.label: 'Item Category'
+  PurchaseOrderItemCategory;
+
+  // ========================================================================
+  // PRICING FIELDS
+  // ========================================================================
+
+  @UI: {
+    lineItem: [{ position: 140, importance: #MEDIUM }],
+    identification: [{ position: 140 }],
+    fieldGroup: [{ qualifier: 'PricingData', position: 10 }]
+  }
+  @EndUserText.label: 'Net Price'
+  NetPriceAmount;
+
+  @UI: {
+    lineItem: [{ position: 150, importance: #LOW }],
+    identification: [{ position: 150 }],
+    fieldGroup: [{ qualifier: 'PricingData', position: 20 }]
+  }
+  @EndUserText.label: 'Currency'
+  DocumentCurrency;
+
+  // ========================================================================
+  // ADMINISTRATIVE FIELDS
+  // ========================================================================
+
+  @UI: {
+    lineItem: [{ position: 160, importance: #LOW }],
+    identification: [{ position: 160 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 70 }]
+  }
+  @EndUserText.label: 'PO Date'
+  PurchaseOrderDate;
+
+  @UI: {
+    lineItem: [{ position: 170, importance: #LOW }],
+    identification: [{ position: 170 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 80 }]
+  }
+  @EndUserText.label: 'Status'
+  PurchasingProcessingStatus;
+
+  @UI: {
+    lineItem: [{ position: 180, importance: #LOW }],
+    identification: [{ position: 180 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 90 }]
+  }
+  @EndUserText.label: 'Created By'
+  CreatedByUser;
+
+  @UI: {
+    lineItem: [{ position: 190, importance: #LOW }],
+    identification: [{ position: 190 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 100 }]
+  }
+  @EndUserText.label: 'Created On'
+  CreationDate;
+
+  @UI: {
+    lineItem: [{ position: 200, importance: #LOW }],
+    identification: [{ position: 200 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 110 }]
+  }
+  @EndUserText.label: 'Changed On'
+  LastChangeDateTime;
+
+  // ========================================================================
+  // HIDDEN FIELDS (Technical/Additional)
+  // ========================================================================
+
+  @UI.hidden: true
+  AccountAssignmentCategory;
+
+  @UI.hidden: true
+  MultipleAcctAssgmtDistribution;
+
+  @UI.hidden: true
+  PurchasingDocumentOrigin;
+}

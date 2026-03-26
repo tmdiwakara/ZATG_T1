@@ -1,0 +1,59 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'ProdRegStatus',
+    typeNamePlural: 'ProdRegStatuss',
+    title: {
+      type: #STANDARD,
+      label: 'Product Registration Statuses',
+      value: 'Regstatus'
+    }
+  }
+}
+annotate view Z_C_MDA_PRODREGSTATUS with
+{
+  @UI.identification: [ {
+    position: 1
+  } ]
+  @UI.lineItem: [ {
+    position: 1
+  },
+  {
+    type: #FOR_ACTION,
+    dataAction: 'CopyProdRegStatus',
+    label: 'Copy Selected Entry',
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_MDA_PRODREGSTATUS',
+    purpose: #STANDARD,
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Product Registration Statuses',
+    position: 1
+  } ]
+  @EndUserText.label: 'Registration Status'
+  Regstatus;
+
+  @UI.identification: [ {
+    position: 2
+  } ]
+  @UI.lineItem: [ {
+    position: 2
+  } ]
+  Description;
+
+  @UI.identification: [ {
+    position: 3
+  } ]
+  Createdby;
+
+  @UI.identification: [ {
+    position: 4
+  } ]
+  Createdat;
+
+  @UI.identification: [ {
+    position: 5
+  } ]
+  Locallastchangedat;
+}

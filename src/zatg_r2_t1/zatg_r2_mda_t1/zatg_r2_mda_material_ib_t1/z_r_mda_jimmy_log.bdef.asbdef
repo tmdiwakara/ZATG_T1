@@ -1,0 +1,63 @@
+managed implementation in class zbp_r_mda_jimmy_log unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_JIMMY_LOG //alias <alias_name>
+persistent table ztmda_jimmy_log
+with additional save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  field ( readonly : update )
+//  GUID,
+  FileName,
+  LineNumber;
+
+  create;
+  update;
+  delete;
+
+  mapping for ztmda_jimmy_log
+    {
+//      GUID            = zguid;
+      FileName        = zfile_id;
+      LineNumber      = zline_id;
+      Counter         = zcounter;
+      RecordDate      = zdate_time;
+      ErrorCode       = zerror_code;
+      MessageType     = zmsg_type;
+      GenericMaterial = zsatnr;
+      VariantMaterial = zmatnr;
+      DepartmentID    = zdept_id;
+      ClassID         = zclass_id;
+      SubclassID      = zsubclass_id;
+      VPN             = zativpn;
+      ColorGroup      = zcolor_group;
+      SizeGroup       = zsize_group;
+      ColorID         = zcolor;
+      SizeID          = zsize;
+      VendorFabric    = zven_fabric;
+      VendorColor     = zven_color;
+      ItemDescription = zitem_txt;
+      Barcode         = zbarcode;
+      ZsupplierSite   = zsupplier_site;
+      SeasonID        = zseason_id;
+      PhaseID         = zphase_id;
+      TicketTypeID    = zticket_type;
+    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

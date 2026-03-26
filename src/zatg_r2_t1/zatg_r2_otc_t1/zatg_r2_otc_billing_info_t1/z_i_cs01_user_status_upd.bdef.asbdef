@@ -1,0 +1,15 @@
+managed implementation in class zcl_cs01_user_status_upd unique;
+strict;
+
+define behavior for Z_I_CS01_USER_STATUS_UPD alias UserStatus
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  //  delete;
+  field ( readonly ) ServiceDocument;
+  validation validateServiceDoc on save { create; update; }
+}

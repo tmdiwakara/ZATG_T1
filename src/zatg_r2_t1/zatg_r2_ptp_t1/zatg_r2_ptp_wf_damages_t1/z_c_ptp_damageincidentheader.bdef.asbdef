@@ -1,0 +1,37 @@
+projection;
+strict;
+use side effects;
+
+define behavior for Z_C_PTP_DAMAGEINCIDENTHEADER alias IncHeader
+{
+  use create;
+  use update;
+  use delete;
+
+  use action mark_as_complete external 'MarkasComplete';
+  use action submit_to_next external 'SubmitToNext';
+
+  use function advance_search external 'AdvancedSearch';
+  use function report_preview external 'ReportPreview';
+
+  use association _Item { create; }
+  use association _VendorEmail { create; }
+}
+
+define behavior for Z_C_PTP_DAMAGEINCIDENTITEM alias IncItem
+{
+  use update;
+  //use delete;
+
+  use action item_delete external 'itemDelete';
+
+  use association _IncHDR;
+}
+
+define behavior for Z_C_PTP_WFDAMAGEVENDOREMAIL alias VendorEmail
+{
+  use update;
+  use delete;
+
+  use association _IncHDR;
+}

@@ -1,0 +1,72 @@
+managed with additional save implementation in class ZCL_BP_I_PTP_EMAILDIST_S unique;
+strict;
+with draft;
+
+define behavior for Z_I_PTP_EMAILDIST_S alias PtpEmailDistribuAll
+draft table ZPTP_EMAIL_R_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _PtpEmailDistributio { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_PTP_EMAILDIST alias PtpEmailDistributio
+persistent table ZPTP_EMAIL_RECIP
+draft table ZPTP_EMAIL_REC_D
+etag master LastChangedAt
+lock dependent by _PtpEmailDistribuAll
+authorization dependent by _PtpEmailDistribuAll
+
+{
+  field ( mandatory : create )
+   StudioLocId;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   StudioLocId;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyPtpEmailDistributio parameter ZD_CopyPtpEmailDistributioP [1];
+
+  mapping for ZPTP_EMAIL_RECIP
+  {
+    StudioLocId = STUDIO_LOC_ID;
+    EmailAddress = EMAIL_ADDRESS;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _PtpEmailDistribuAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

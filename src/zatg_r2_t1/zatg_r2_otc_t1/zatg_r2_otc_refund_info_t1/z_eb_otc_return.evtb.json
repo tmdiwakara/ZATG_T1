@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for return",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P57699376B6A82E2F6F6C5DF957C1987A",
+  "producerVersion": "0001",
+  "boName": "ZRETURN",
+  "boOperation": "CMRCreate",
+  "producerType": "com.atg.event.ZRETURN.CMRCreate.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_RETURN",
+      "entityEventName": "CMRCREATE"
+    }
+  ]
+}

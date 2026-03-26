@@ -1,0 +1,69 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'CarrierBpCode', 
+    typeNamePlural: 'CarrierBpCodes', 
+    title: {
+      type: #STANDARD, 
+      label: 'Carrier BP code', 
+      value: 'SlNo'
+    }
+  }
+}
+annotate view Z_C_OYC_CARRIERBP with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyCarrierBpCode', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_OYC_CARRIERBP', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Carrier BP code', 
+    position: 1 
+  } ]
+  SlNo;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  CarrierCode;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Carrier;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  BpCode;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  Createdby;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  Createdat;
+}

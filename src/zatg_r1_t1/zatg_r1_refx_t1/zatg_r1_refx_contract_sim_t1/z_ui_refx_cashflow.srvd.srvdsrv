@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service for Cashflow Simulation'
+define service Z_UI_REFX_CASHFLOW {
+  expose Z_R_REFX_CASHFLOW_SIMU as CashFlow;
+}

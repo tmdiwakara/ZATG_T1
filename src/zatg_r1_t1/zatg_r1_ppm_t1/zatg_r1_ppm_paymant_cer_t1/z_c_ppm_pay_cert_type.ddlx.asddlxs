@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'PpmPaymentCertifica', 
+    typeNamePlural: 'PpmPaymentCertificas', 
+    title: {
+      type: #STANDARD, 
+      label: 'PPM Payment Certificate Type', 
+      value: 'PcType'
+    }
+  }
+}
+annotate view Z_C_PPM_PAY_CERT_TYPE with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_PPM_PAY_CERT_TYPE', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'PPM Payment Certificate Type', 
+    position: 1 
+  } ]
+  PcType;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Descr;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  LocalLastChangedAt;
+}

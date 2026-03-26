@@ -1,0 +1,195 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Material Season Record',
+    typeNamePlural: 'Material Season Records',
+    title: {
+      type: #STANDARD,
+      value: 'MaterialNumber'
+    },
+    description: {
+      type: #STANDARD,
+      value: 'UploadId'
+    }
+  }
+}
+annotate view Z_C_MDA_Material_Season with
+{
+  @UI.facet: [
+    {
+      id: 'GeneralInfo',
+      type: #COLLECTION,
+      label: 'General Information'
+    },
+    {
+      id: 'GeneralInfoGroup',
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'GeneralInfo',
+      targetQualifier: 'GeneralInfo'
+    },
+    {
+      id: 'SeasonInfo',
+      type: #COLLECTION,
+      label: 'Season Information'
+    },
+    {
+      id: 'OldSeasonGroup',
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'SeasonInfo',
+      targetQualifier: 'OldSeason',
+      label: 'Old Season Data'
+    },
+    {
+      id: 'NewSeasonGroup',
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'SeasonInfo',
+      targetQualifier: 'NewSeason',
+      label: 'New Season Data'
+    },
+    {
+      id: 'StatusInfo',
+      type: #COLLECTION,
+      label: 'Status Information'
+    },
+    {
+      id: 'StatusGroup',
+      type: #FIELDGROUP_REFERENCE,
+      parentId: 'StatusInfo',
+      targetQualifier: 'Status'
+    }
+  ]
+
+  @UI: {
+    lineItem: [ { position: 10, importance: #HIGH } ],
+    identification: [ { position: 10 } ],
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 10 } ],
+    selectionField: [ { position: 10 } ]
+  }
+  MaterialNumber;
+
+  @UI: {
+    lineItem: [ { position: 20, importance: #HIGH } ],
+    identification: [ { position: 20 } ],
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 20 } ],
+    selectionField: [ { position: 20 } ]
+  }
+  UploadID;
+
+  @UI: {
+    lineItem: [ { position: 30, importance: #MEDIUM } ],
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 30 } ],
+    selectionField: [ { position: 30 } ]
+  }
+  Department;
+
+  @UI: {
+    lineItem: [ { position: 40, importance: #MEDIUM } ],
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 40 } ]
+  }
+  UploadDate;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 50 } ]
+  }
+  UploadTime;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'GeneralInfo', position: 60 } ]
+  }
+  UserId;
+
+  // Old Season Fields
+  @UI: {
+    lineItem: [ { position: 8, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'OldSeason', position: 9 } ]
+  }
+  OldReqSegment;
+  @UI: {
+    lineItem: [ { position: 9, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'OldSeason', position: 10 } ]
+  }
+  OldSeasonYear;
+
+  @UI: {
+    lineItem: [ { position: 10, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'OldSeason', position: 20 } ]
+  }
+  OldSeason;
+
+    @UI: {
+    lineItem: [ { position: 20, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'OldSeason', position: 30 } ]
+  }
+  OldCollection;
+
+  @UI: {
+    lineItem: [ { position: 30, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'OldSeason', position: 40 } ]
+  }
+  OldTheme;
+
+  // New Season Fields
+  
+  // New Season Fields
+  @UI: {
+    lineItem: [ { position: 40, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'NewSeason', position: 1 } ],
+    selectionField: [ { position: 40 } ]
+  }
+  NewReqSegment;
+  
+  @UI: {
+    lineItem: [ { position: 50, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'NewSeason', position: 10 } ],
+    selectionField: [ { position: 40 } ]
+  }
+  NewSeasonYear;
+
+  @UI: {
+    lineItem: [ { position: 60, importance: #HIGH } ],
+    fieldGroup: [ { qualifier: 'NewSeason', position: 20 } ],
+    selectionField: [ { position: 50 } ]
+  }
+  NewSeason;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'NewSeason', position: 30 } ]
+  }
+  NewCollection;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'NewSeason', position: 40 } ]
+  }
+  NewTheme;
+
+  // Status Fields
+  @UI: {
+    lineItem: [ { position: 70, importance: #HIGH, criticality: 'ProcessingStatus' } ],
+    fieldGroup: [ { qualifier: 'Status', position: 10 } ],
+    selectionField: [ { position: 60 } ]
+  }
+  ProcessingStatusText;
+
+  @UI: {
+    lineItem: [ { position: 80, importance: #MEDIUM } ],
+    fieldGroup: [ { qualifier: 'Status', position: 20 } ]
+  }
+  SeasonUpdateStatusText;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'Status', position: 30 } ]
+  }
+  SeasonUpdateDate;
+
+  @UI: {
+    fieldGroup: [ { qualifier: 'Status', position: 40 } ]
+  }
+  SeasonUpdateTime;
+
+  @UI: {
+    lineItem: [ { position: 90, importance: #MEDIUM } ],
+    fieldGroup: [ { qualifier: 'Status', position: 50 } ]
+  }
+  OverallStatus;
+
+}

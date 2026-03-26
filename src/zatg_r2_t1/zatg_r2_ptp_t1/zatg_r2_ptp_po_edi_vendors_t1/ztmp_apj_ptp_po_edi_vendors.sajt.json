@@ -1,0 +1,33 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Output to EDI Vendors-PTP_OB_I0022",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_APJ_PTP_PO_EDI_VENDORS"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_IDOCTY",
+        "value": "FSHORD03"
+      },
+      {
+        "name": "P_IDONO",
+        "value": "2000"
+      },
+      {
+        "name": "P_MSGTY",
+        "value": "ORDERS"
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "P_UPDDTE",
+        "valueRanges": []
+      }
+    ]
+  }
+}

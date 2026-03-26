@@ -1,0 +1,15 @@
+managed implementation in class zcl_bp_r_otc_return unique;
+strict;
+
+define behavior for Z_R_OTC_RETURN alias return
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update ) DocRelationshipUUID;
+  event CMRCreate parameter Z_A_OTC_RETURN_PAY_LOAD;
+}

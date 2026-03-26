@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_SPRX" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <PROXY_HEADER>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZMDA_AMOUNT1</OBJ_NAME>
+     <OBJECT_M>TABL</OBJECT_M>
+     <OBJ_NAME_M>ZMDA_VENDOR_PRICE_SPECIFICATI1</OBJ_NAME_M>
+     <HASH_ID>13E72F0A58594E2D41A667A812C533F14FD479A4</HASH_ID>
+     <ID>&lt;type&gt; Amount &lt;element&gt; Amount &lt;type&gt; VendorPriceSpecificationTP urn:altayer.com:mda:outbound urn:altayer.com:mda:outbound</ID>
+     <IFR_TYPE>type</IFR_TYPE>
+     <IFR_NAME>Amount</IFR_NAME>
+     <IFR_NSPCE>urn:altayer.com:mda:outbound</IFR_NSPCE>
+     <IFR_GNSPCE>urn:altayer.com:mda:outbound</IFR_GNSPCE>
+     <GEN_VERS>0001</GEN_VERS>
+     <PREFIX>ZMDA_</PREFIX>
+     <CATEGORY>ifmtypedef</CATEGORY>
+     <GEN_APPL>BACKENDMDR</GEN_APPL>
+     <X-ML_NSPCE>urn:altayer.com:mda:outbound</X-ML_NSPCE>
+     <X-ML_NAME>Amount</X-ML_NAME>
+    </item>
+   </PROXY_HEADER>
+   <PROXY_DATA>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZMDA_AMOUNT1</OBJ_NAME>
+     <OBJECT1>FIEL</OBJECT1>
+     <OBJ_NAME1>CONTENT</OBJ_NAME1>
+     <OBJECT2>FIEL</OBJECT2>
+     <OBJ_NAME2>CONTENT</OBJ_NAME2>
+     <ID>&lt;simpleContent&gt; content &lt;type&gt; Amount &lt;element&gt; Amount &lt;type&gt; VendorPriceSpecificationTP urn:altayer.com:mda:outbound urn:altayer.com:mda:outbound</ID>
+     <IFR_TYPE>simpleContent</IFR_TYPE>
+     <IFR_NAME>content</IFR_NAME>
+     <IFR_XSDTYP>decimal</IFR_XSDTYP>
+     <IFR_PREC>11</IFR_PREC>
+     <IFR_SCALE>2</IFR_SCALE>
+     <R3_TYPE>FIEL</R3_TYPE>
+     <R3_NAME>CONTENT</R3_NAME>
+     <R3_DATATYP>DEC</R3_DATATYP>
+     <R3_LENGTH>000011</R3_LENGTH>
+     <R3_DECIMAL>000002</R3_DECIMAL>
+     <R3_SEQNUM>000001</R3_SEQNUM>
+    </item>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZMDA_AMOUNT1</OBJ_NAME>
+     <OBJECT1>FIEL</OBJECT1>
+     <OBJ_NAME1>CURRENCY_CODE</OBJ_NAME1>
+     <OBJECT2>FIEL</OBJECT2>
+     <OBJ_NAME2>CURRENCY_CODE</OBJ_NAME2>
+     <ID>&lt;attribute&gt; currencyCode &lt;type&gt; Amount &lt;element&gt; Amount &lt;type&gt; VendorPriceSpecificationTP urn:altayer.com:mda:outbound urn:altayer.com:mda:outbound</ID>
+     <IFR_TYPE>attribute</IFR_TYPE>
+     <IFR_NAME>currencyCode</IFR_NAME>
+     <IFR_TAGTYP>A</IFR_TAGTYP>
+     <IFR_OPTNL>X</IFR_OPTNL>
+     <IFR_XSDTYP>string</IFR_XSDTYP>
+     <IFR_LENGTH>3</IFR_LENGTH>
+     <IFR_SCALE>-2</IFR_SCALE>
+     <R3_TYPE>FIEL</R3_TYPE>
+     <R3_NAME>CURRENCY_CODE</R3_NAME>
+     <R3_DATATYP>CHAR</R3_DATATYP>
+     <R3_LENGTH>000003</R3_LENGTH>
+     <R3_SEQNUM>000002</R3_SEQNUM>
+    </item>
+    <item>
+     <OBJECT>TABL</OBJECT>
+     <OBJ_NAME>ZMDA_AMOUNT1</OBJ_NAME>
+     <OBJECT1>TABL</OBJECT1>
+     <OBJ_NAME1>ZMDA_AMOUNT1</OBJ_NAME1>
+     <OBJECT2>TABL</OBJECT2>
+     <OBJ_NAME2>ZMDA_AMOUNT1</OBJ_NAME2>
+     <ID>&lt;type&gt; Amount &lt;element&gt; Amount &lt;type&gt; VendorPriceSpecificationTP urn:altayer.com:mda:outbound urn:altayer.com:mda:outbound</ID>
+     <IFR_TYPE>type</IFR_TYPE>
+     <IFR_NAME>Amount</IFR_NAME>
+     <IFR_SCALE>-2</IFR_SCALE>
+     <R3_TYPE>TABL</R3_TYPE>
+     <R3_NAME>ZMDA_AMOUNT1</R3_NAME>
+     <CATEGORY>ifmtypedef</CATEGORY>
+    </item>
+   </PROXY_DATA>
+  </asx:values>
+ </asx:abap>
+</abapGit>

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Return Delivery Srv.Defintion'
+define service Z_UI_OTC_RET_DELIVERY {
+  expose Z_C_OTC_RET_DELIVERY as ReturnDelivery;
+}

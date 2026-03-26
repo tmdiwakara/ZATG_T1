@@ -1,0 +1,103 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_ProjCostHeaderItemData with
+{
+//@UI.lineItem: [ {
+//position: 10 ,
+//importance: #MEDIUM,
+//label: 'Project Number'
+//// ,
+//// cssDefault.width: '6rem'
+//} ]
+//ProjectInternalID;
+//@UI.lineItem: [ {
+//position: 20 ,
+//importance: #MEDIUM,
+//label: 'Details'
+//} ]
+//WBSElement;
+//
+//@UI.lineItem: [ {
+//position: 40 ,
+//importance: #MEDIUM,
+//label: 'Project Description'
+//} ]
+//ProjectDescription;
+//@UI.lineItem: [ {
+//position: 50 ,
+//importance: #MEDIUM,
+//label: 'Total'
+//} ]
+//Total;
+
+//@UI.lineItem: [ {position:10,importance: #MEDIUM,label:' Report Number '} ]
+//ReportNumber;
+//@UI.lineItem: [ {position:11,importance: #MEDIUM,label:' WBS Element'} ]
+//WBSElement;
+//@UI.lineItem: [ {position:12,importance: #MEDIUM,label:' Project Type'} ]
+//ProjectType;
+//@UI.lineItem: [ {position:13,importance: #MEDIUM,label:' Cumulative Certified to Date'} ]
+//CumulCertifToDate;
+//@UI.lineItem: [ {position:14,importance: #MEDIUM,label:' Cumulative Internal Value '} ]
+//CumulInternalValue;
+//@UI.lineItem: [ {position:15,importance: #MEDIUM,label:' WIP'} ]
+//WorkInProgress;
+//@UI.lineItem: [ {position:16,importance: #MEDIUM,label:' Forecast Final Value'} ]
+//ForecastFinalValue;
+//@UI.lineItem: [ {position:17,importance: #MEDIUM,label:' Forecast Final Cost'} ]
+//ForecastFinalCost;
+//@UI.lineItem: [ {position:18,importance: #MEDIUM,label:' Forecast Final Margin '} ]
+//ForecastFinalMargin;
+//@UI.lineItem: [ {position:19,importance: #MEDIUM,label:' Forecast Final Margin %'} ]
+//ForecastFinalMargin_F;
+//@UI.lineItem: [ {position:20,importance: #MEDIUM,label:' Cumulative Value to date'} ]
+//CumulValueToDate;
+//@UI.lineItem: [ {position:21,importance: #MEDIUM,label:' Previous Month Value'} ]
+//PreviousMonthValue;
+//@UI.lineItem: [ {position:22,importance: #MEDIUM,label:' Current Month Value'} ]
+//CurrentMonthValue;
+//@UI.lineItem: [ {position:23,importance: #MEDIUM,label:' Cumulative Margin to date '} ]
+//CumulMarginToDate;
+//@UI.lineItem: [ {position:24,importance: #MEDIUM,label:' Previous Margin'} ]
+//PreviousMargin;
+//@UI.lineItem: [ {position:25,importance: #MEDIUM,label:' Current Month Margin'} ]
+//CurrentMonthMargin;
+//@UI.lineItem: [ {position:26,importance: #MEDIUM,label:' Finishing Fund'} ]
+//FinishingFund;
+
+@EndUserText.label: 'Report Number'
+ReportNumber;
+@EndUserText.label: 'WBS Element'
+WBSElement;
+@EndUserText.label: 'Project Type'
+ProjectType;
+@EndUserText.label: 'Cumulative Certified to Date.'
+CumulCertifToDate;
+@EndUserText.label: 'Cumulative Internal Value   .'
+CumulInternalValue;
+@EndUserText.label: 'Work in Progress (WIP)      .'
+WorkInProgress;
+@EndUserText.label: 'Forecast Final Value        .'
+ForecastFinalValue;
+@EndUserText.label: 'Forecast Final Cost         .'
+ForecastFinalCost;
+@EndUserText.label: 'Forecast Final Margin '
+ForecastFinalMargin;
+@EndUserText.label: 'Forecast Final Margin %'
+ForecastFinalMargin_F;
+@EndUserText.label: 'Cumulative Value to date'
+CumulValueToDate;
+@EndUserText.label: 'Previous Month Value'
+PreviousMonthValue;
+@EndUserText.label: 'Current Month Value'
+CurrentMonthValue;
+@EndUserText.label: 'Cumulative Margin to date '
+CumulMarginToDate;
+@EndUserText.label: 'Previous Margin'
+PreviousMargin;
+@EndUserText.label: 'Current Month Margin'
+CurrentMonthMargin;
+@EndUserText.label: 'Finishing Fund'
+FinishingFund;
+
+
+}

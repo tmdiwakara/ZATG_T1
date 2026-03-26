@@ -1,0 +1,40 @@
+@Metadata.layer: #CORE
+@UI.presentationVariant: [
+  {
+    sortOrder: [
+      { by: 'counter', direction: #ASC }
+    ]
+  }
+  ]
+annotate entity Z_C_PPM_ProjCostDetailData with
+{
+  @EndUserText.label: 'WBS Level 2'
+  WBSLevel2Descr;
+  @EndUserText.label: 'WBS Level 3'
+  WBSLevel3Descr;
+  @EndUserText.label: 'WBS Level 4'
+  WBSLevel4Descr;
+  @EndUserText.label: 'Tender Cost'
+  TenderCost;
+  @EndUserText.label: 'Revised Budget'
+  RevisedBudget;
+  @EndUserText.label: 'Potential Final Cost'
+  PotentialFinalAccountCost;
+  @EndUserText.label: 'Actual Cost(PO)'
+  ActualCostPO;
+  @EndUserText.label: 'Actual Cost(SO)'
+  ActualCostSO;
+  @EndUserText.label: 'Commited Cost(PO)'
+  CommitedCostPO;
+  @EndUserText.label: 'Total PO Cost'
+  TotalPOCost;
+  @EndUserText.label: 'Cost To Complete'
+  CostToComplete;
+  @EndUserText.label: 'Projected Final Cost'
+  ProjectedFinalCost;
+  @EndUserText.label: 'Variance'
+  Variance;
+  @EndUserText.label: 'Remarks'
+  Remarks;
+
+}

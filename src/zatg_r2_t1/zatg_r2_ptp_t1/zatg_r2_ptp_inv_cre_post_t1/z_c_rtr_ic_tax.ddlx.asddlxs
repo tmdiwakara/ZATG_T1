@@ -1,0 +1,68 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'RtrInterCompanyTaxC', 
+    typeNamePlural: 'RtrInterCompanyTaxCs', 
+    title: {
+      type: #STANDARD, 
+      label: 'RTR Inter Company Tax Codes', 
+      value: 'FromBukrs'
+    }
+  }
+}
+annotate view Z_C_RTR_IC_TAX with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_RTR_IC_TAX', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'RTR Inter Company Tax Codes', 
+    position: 1 
+  } ]
+  FromBukrs;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  ToBukrs;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  InputTax;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  OutputTax;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  LocalLastChangedAt;
+}

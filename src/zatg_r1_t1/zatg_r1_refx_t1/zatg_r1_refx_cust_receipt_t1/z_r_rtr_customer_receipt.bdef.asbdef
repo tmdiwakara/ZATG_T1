@@ -1,0 +1,23 @@
+managed implementation in class zcl_r_bp_rtr_customer_receipt unique;
+strict;
+
+define behavior for Z_R_RTR_CUSTOMER_RECEIPT //alias <alias_name>
+//persistent table <???>
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+//  create;
+//  update;
+//  delete;
+  field ( readonly )
+    CompanyCode,
+    FiscalYear,
+    AccountingDocument,
+    AccountingDocumentItem,
+    Customer,
+    AddresseeName1;
+
+    static action PrintCstRcptPdf deep parameter z_a_rtr_cst_rcpt_formin result[1] z_a_rtr_cst_rcpt_formout;
+}

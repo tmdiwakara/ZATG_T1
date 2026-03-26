@@ -1,0 +1,56 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Digital stock Fix calculation value',
+    typeNamePlural: 'Digital stock Fix calculation values',
+    title: {
+      type: #STANDARD,
+      value: 'Region'
+    }
+  }
+}
+annotate entity Z_C_OTC_DIGI_SS_FIX
+    with 
+{
+    @UI.facet: [{
+    id: 'GeneralInfo',
+    type: #COLLECTION,
+    label: 'General Information'
+  }, {
+    id: 'FieldGroup',
+    type: #FIELDGROUP_REFERENCE,
+    parentId: 'GeneralInfo',
+    targetQualifier: 'FieldGroup1'
+  }]
+  
+  @EndUserText.label: 'Region'
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 10 }]
+  Region;
+  
+  @EndUserText.label: 'Digital Platform'
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 20 }]
+  DigiPlatform;
+  
+  @EndUserText.label: 'Ounass'
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 30 }]
+  Ounass;
+  
+  @EndUserText.label: 'BLM'
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 40 }]
+  Blm;
+  
+  @EndUserText.label: 'Mono'
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 50 }]
+  Mono;
+  
+  @EndUserText.label: 'Split Count'
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'FieldGroup1', position: 60 }]
+  SplitCount;
+    
+}

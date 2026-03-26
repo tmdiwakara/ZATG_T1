@@ -1,0 +1,14 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_OTC_RETURN_CANCEL_SFCC //alias <alias_name>
+{
+association LineItems;
+}
+
+define behavior for Z_A_OTC_LINE_ITEM  with control//alias <alias_name>
+{
+ association  _SFCC;
+
+}

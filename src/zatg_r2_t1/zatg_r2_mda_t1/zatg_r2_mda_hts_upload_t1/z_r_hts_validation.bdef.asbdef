@@ -1,0 +1,52 @@
+managed implementation in class zbp_r_hts_validation unique;
+strict ( 2 );
+
+define behavior for Z_R_HTS_VALIDATION alias HtsValidation
+with additional save
+persistent table zhts_validation
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) HashKey;
+  create;
+  update;
+  delete;
+  static action read_excel_file parameter Z_A_FILE_UPLOAD result [0..*] Z_A_FILE_UPLOAD_RESULT;
+
+  mapping for zhts_validation
+    {
+      HashKey         = hash_key;
+      L1Hierarchy     = l1_hierarchy;
+      L2Hierarchy     = l2_hierarchy;
+      L3Hierarchy     = l3_hierarchy;
+      L4Hierarchy     = l4_hierarchy;
+      L5Hierarchy     = l5_hierarchy;
+      L6Hierarchy     = l6_hierarchy;
+      L7Hierarchy     = l7_hierarchy;
+      L8Hierarchy     = l8_hierarchy;
+      L9Hierarchy     = l9_hierarchy;
+      L1HierarchyDesc = l1_hierarchy_desc;
+      L2HierarchyDesc = l2_hierarchy_desc;
+      L3HierarchyDesc = l3_hierarchy_desc;
+      L4HierarchyDesc = l4_hierarchy_desc;
+      L5HierarchyDesc = l5_hierarchy_desc;
+      L6HierarchyDesc = l6_hierarchy_desc;
+      L7HierarchyDesc = l7_hierarchy_desc;
+      L8HierarchyDesc = l8_hierarchy_desc;
+      L9HierarchyDesc = l9_hierarchy_desc;
+      Ae              = ae;
+      Sa              = sa;
+      Kw              = kw;
+      Qa              = qa;
+      Bh              = bh;
+      Om              = om;
+      DescEn          = desc_en;
+      DescAr          = desc_ar;
+      IsHtsUpdated = ishtsupdated;
+      Createdby       = createdby;
+      Createdat       = createdat;
+      Lastchangedby   = lastchangedby;
+      Lastchangedat   = lastchangedat;
+    }
+}

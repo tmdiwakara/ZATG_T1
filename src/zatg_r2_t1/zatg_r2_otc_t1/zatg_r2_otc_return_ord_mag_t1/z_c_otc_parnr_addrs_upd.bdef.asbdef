@@ -1,0 +1,8 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_PARNR_ADDRS_UPD alias PartnerAddress
+{
+  use create;
+  use update;
+}

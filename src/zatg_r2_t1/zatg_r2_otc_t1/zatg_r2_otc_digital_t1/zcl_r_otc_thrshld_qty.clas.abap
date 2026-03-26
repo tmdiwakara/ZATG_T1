@@ -1,0 +1,5 @@
+CLASS zcl_r_otc_thrshld_qty DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_thrshld_qty.
+ENDCLASS.
+
+CLASS zcl_r_otc_thrshld_qty IMPLEMENTATION.
+ENDCLASS.

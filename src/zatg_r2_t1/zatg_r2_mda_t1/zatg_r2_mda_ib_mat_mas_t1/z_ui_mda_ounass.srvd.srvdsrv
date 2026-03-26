@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service definition for Ounass'
+define service Z_ui_mda_ounass {
+  expose Z_C_MDA_OUNASS            as Ounass;
+  expose Z_C_MDA_OUNASS_ATTRIBUTES as Attributes;
+  expose Z_C_MDA_OUNASS_LOCATIONS  as Locations;
+  expose Z_C_MDA_OUNASS_HTS        as Hts;
+  expose Z_C_MDA_OUNASS_SUPPSITES  as SuppSites;
+}

@@ -1,0 +1,12 @@
+projection;
+strict;
+
+define behavior for Z_C_RETSO_TRAN_STOCK //alias <alias_name>
+{
+  use create;
+  use update;
+  //use delete;
+
+  use action calling_adobe_form_TS external 'CallFormTrnStk';
+
+}

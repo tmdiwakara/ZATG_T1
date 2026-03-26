@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_return_cancel_sfcc unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_RETURN_CANCEL_SFCC alias returnCancelSFCC
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+   field ( readonly : update )    DocRelationshipUUID  ;
+
+static action CalculateRefund   deep parameter Z_A_OTC_RETURN_CANCEL_SFCC deep result [0..*] Z_A_OTC_RETURN_CANCEL_SFCC_OUT;
+}

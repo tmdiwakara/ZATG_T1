@@ -1,0 +1,25 @@
+managed implementation in class ZCL_BP_R_MDA_HTSCodes unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_HTSCODES alias HtsCodes
+with unmanaged save
+lock master
+authorization master( global )
+
+{
+
+  field ( readonly )
+   HtsCode,
+   HtsDesc,
+   CreatedAt,
+   UpdatedAt;
+
+
+  create;
+  update;
+  delete;
+
+  action  SyncInfoAction;
+  event SyncHTSCode;
+
+}

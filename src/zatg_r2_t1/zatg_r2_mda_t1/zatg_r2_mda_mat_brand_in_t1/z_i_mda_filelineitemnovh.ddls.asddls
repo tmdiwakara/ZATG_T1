@@ -1,0 +1,20 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'File Line Item No Help'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}@Search.searchable: true
+define view entity Z_I_MDA_FILELINEITEMNOVH
+  as select from Z_R_MDA_MAT_BRAND
+{
+      @Search:{defaultSearchElement: true,
+      fuzzinessThreshold: 0.8,
+      ranking: #HIGH}
+  key FileLineItemNo
+
+}
+group by
+  FileLineItemNo

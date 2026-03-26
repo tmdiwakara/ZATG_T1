@@ -1,0 +1,94 @@
+managed with additional save implementation in class ZCL__BP_OTC_ORDPAYMNT unique;
+strict;
+with draft;
+
+define behavior for Z_R_OTC_ORDPAYMNT_S alias OrderPaymentDetaAll
+draft table ZOTC_ORDPAYM_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _OrderPaymentDetails { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_OTC_ORDPAYMNT alias OrderPaymentDetails
+persistent table ZOTC_ORDPAYMNT
+draft table ZOTC_ORDPAYMNT_D
+lock dependent by _OrderPaymentDetaAll
+authorization dependent by _OrderPaymentDetaAll
+
+{
+  field ( mandatory : create )
+   SalesOrder,
+   OrderType,
+   SalesOrg,
+   TranscnType,
+   PaymentSeq,
+   PaymentType;
+
+  field ( readonly )
+   SingletonID,
+   Createdby,
+   Createdat,
+   Changedby,
+   Changedat;
+
+  field ( readonly : update )
+   SalesOrder,
+   OrderType,
+   SalesOrg,
+   TranscnType,
+   PaymentSeq,
+   PaymentType;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyOrderPaymentDetails parameter Z_A_OTC_ORDPAYMNT [1];
+
+  mapping for ZOTC_ORDPAYMNT
+  {
+    SalesOrder = SALES_ORDER;
+    OrderType = ORDER_TYPE;
+    SalesOrg = SALES_ORG;
+    TranscnType = TRANSCN_TYPE;
+    PaymentSeq = PAYMENT_SEQ;
+    PaymentType = PAYMENT_TYPE;
+    Amount = AMOUNT;
+    CurrencyCode = CURRENCY_CODE;
+    PayMethodid = PAY_METHODID;
+    TranscnId = TRANSCN_ID;
+    AuthDate = AUTH_DATE;
+    AuthTime = AUTH_TIME;
+    PmntInstrmntId = PMNT_INSTRMNT_ID;
+    FidocpostStatus = FIDOCPOST_STATUS;
+    FiDocnumber = FI_DOCNUMBER;
+    FiPostingmsg = FI_POSTINGMSG;
+    InvOpTriggerd = INV_OP_TRIGGERD;
+    Createdby = CREATEDBY;
+    Createdat = CREATEDAT;
+    Changedby = CHANGEDBY;
+    Changedat = CHANGEDAT;
+  }
+
+  association _OrderPaymentDetaAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

@@ -1,0 +1,13 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_OTC_RETURN_MAGENTO_OUT with control//alias <alias_name>
+{
+ association  DetailDescription;
+}
+
+define behavior for Z_A_OTC_DETAIL_DESCRIPTION  with control//alias <alias_name>
+{
+ association  _MagentoOut;
+}

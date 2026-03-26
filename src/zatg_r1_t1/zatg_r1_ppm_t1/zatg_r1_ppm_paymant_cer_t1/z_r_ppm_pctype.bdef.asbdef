@@ -1,0 +1,50 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Root view for Payment Cert Type------------------*
+*------------------------------------------------------------*
+*CDS Name : Z_R_PPM_PCTYPE ----------------------------------*
+*CDS Description :Behv Root view for Payment Cert Type ------*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+managed implementation in class ZCL_BP_R_PPM_PCTYPE unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_PPM_PCTYPE alias PcType
+persistent table zppm_pctype
+//draft table ZPPM_PCTYPE_D
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   PcType;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   PcType;
+
+
+  create;
+  update;
+  delete;
+
+  mapping for ZPPM_PCTYPE
+  {
+    PcType = pc_type;
+    Descr = descr;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event Binding for Ecom Order Status Changed",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P5566DFFF409ECFCB5BBA9C06D493CB3D",
+  "producerVersion": "0001",
+  "boName": "ZECOMORDER",
+  "boOperation": "StatusChanged",
+  "producerType": "com.atg.event.ZECOMORDER.StatusChanged.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_SALESORDERSTATUS",
+      "entityEventName": "SALESORDERSTATUSCHANGED"
+    },
+    {
+      "eventVersion": "0002",
+      "entityName": "Z_R_OTC_DELIVERYSTATUS",
+      "entityEventName": "DELIVERYSTATUSCHANGED"
+    },
+    {
+      "eventVersion": "0003",
+      "entityName": "Z_R_OTC_CRMEMOREQUESTSTATUS",
+      "entityEventName": "CRMEMOREQUESTSTATUSCHANGED"
+    },
+    {
+      "eventVersion": "0004",
+      "entityName": "Z_R_OTC_CREDITMEMOSTATUS",
+      "entityEventName": "CREDITMEMOSTATUSCHANGED"
+    }
+  ]
+}

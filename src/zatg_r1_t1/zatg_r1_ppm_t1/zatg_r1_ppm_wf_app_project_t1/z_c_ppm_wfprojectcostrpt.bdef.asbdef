@@ -1,0 +1,11 @@
+projection;
+strict;
+
+define behavior for Z_C_PPM_WFPROJECTCOSTRPT alias CostRpt
+{
+  use create;
+  use update;
+  use delete;
+
+  use action journalEntryPost external 'JournalEntryPost';
+}

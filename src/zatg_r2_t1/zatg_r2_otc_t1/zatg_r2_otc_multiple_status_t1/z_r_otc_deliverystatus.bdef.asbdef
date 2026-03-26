@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_otc_deliverystatus unique;
+strict;
+
+define behavior for Z_R_OTC_DELIVERYSTATUS alias DeliveryStatus
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) SDDocument, SDDocumentItem;
+
+  create;
+  update;
+  delete;
+
+  event DeliveryStatusChanged parameter Z_A_OTC_ECOMORDERSTATUS;
+}

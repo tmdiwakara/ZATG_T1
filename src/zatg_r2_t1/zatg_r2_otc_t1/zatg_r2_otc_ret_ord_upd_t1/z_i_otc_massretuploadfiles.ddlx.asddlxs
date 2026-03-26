@@ -1,0 +1,43 @@
+@Metadata.layer: #CUSTOMER
+@UI.presentationVariant: [{ sortOrder: [{ by: 'CreatedAt', direction: #DESC } ], visualizations: [{ type: #AS_LINEITEM }] }]
+annotate entity Z_I_OTC_MASSRETUPLOADFILES with
+{
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  FileId;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  RicefId;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  Attachment;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  MimeType;
+
+  @EndUserText.label: 'File Name'
+  @UI.lineItem: [{ position: 30 }]
+  FileName;
+
+  @UI.lineItem: [{ position: 40 }]
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 50 }]
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 60 }]
+  @EndUserText.label: 'Log File Records Count'
+  LogCount;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.hidden: true
+  LastChangedAt;
+
+}

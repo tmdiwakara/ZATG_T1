@@ -1,0 +1,31 @@
+unmanaged implementation in class zcl_bp_ewm_picking_app unique;
+strict ( 2 );
+
+define behavior for Z_I_EWM_PICKING_APP alias Picking
+lock master
+authorization master ( instance )
+{
+  create;
+
+  //Screen 1 Actions
+  action CreateHu                     parameter Z_I_EWM_CREATE_HU               result [1] $self;
+  static action Screen1F1Details deep parameter Z_I_EWM_SCREEN1_F1_DETAILS deep result [1] Z_I_EWM_SCREEN1_F1_DETAILS;
+  static action ProductImages    deep parameter Z_I_EWM_IMAGES             deep result [1] Z_I_EWM_IMAGES;
+  action ValidateHU                   parameter Z_I_EWM_VALIDATE_HU             result [1] $self;
+
+
+  //Screen 2 Actions
+  action ConfirmQty                   parameter Z_I_EWM_CONFIRM_QTY             result [1] $self;
+  action GetUpc                       parameter Z_I_EWM_GET_UPC                 result [1] $self;
+  action ConfirmResource              parameter Z_I_EWM_CONFIRM_WT         deep result [1] Z_I_EWM_SCREEN2_F4_BIDf;
+  static action Screen2F4Details deep parameter Z_I_EWM_SCREEN2_F4_WT_LIST deep result [1] Z_I_EWM_SCREEN2_F4_WT_LIST;
+  static action Screen2F12Screen deep parameter Z_I_EWM_SCREEN2_F12_SERAIL deep result [1] Z_I_EWM_SCREEN2_F12_SERAIL;
+
+  //Screen3 Actions
+  action ConfirmWt                    parameter Z_I_EWM_CONFIRM_WT              result [1] $self;
+  static action Screen3F1Details deep parameter Z_I_EWM_SCREEN3_F1_DETAILS deep result [1] Z_I_EWM_SCREEN3_F1_DETAILS;
+  static action Screen3F10Print       parameter Z_I_EWM_SCREEN3_F10_PRINT;
+
+  field ( readonly ) WarehouseNumber;
+  field ( readonly ) WarehouseOrder;
+}

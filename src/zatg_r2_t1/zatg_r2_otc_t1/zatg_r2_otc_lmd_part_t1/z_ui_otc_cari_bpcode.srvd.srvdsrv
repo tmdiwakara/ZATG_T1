@@ -1,0 +1,4 @@
+@EndUserText.label: 'Servc.Defintion for Carrier BPCode'
+define service Z_UI_OTC_CARI_BPCODE {
+  expose Z_C_OTC_CARI_BPCODE as CarrierBpCode;
+}

@@ -1,0 +1,108 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'Stock Transfer Order',
+    typeNamePlural: 'Stock Transfer Orders',
+    title: {
+      type: #STANDARD,
+      value: 'StockTransferOrderNo'
+    }
+  }
+}
+annotate view Z_C_PTP_PinnacleStkTransOrder with
+{
+  @EndUserText.label: 'STO No'
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @UI.selectionField: [{ position: 10 }]
+  StockTransferOrderNo;
+
+  @EndUserText.label: 'STO Item'
+  @UI.lineItem: [{ position: 20, importance: #HIGH }]
+  StockTransferOrderItemNo;
+
+  @EndUserText.label: 'Material'
+  @UI.lineItem: [{ position: 30, importance: #HIGH }]
+  @UI.selectionField: [{ position: 20 }]
+  Material;
+
+  @EndUserText.label: 'Supplying Plant'
+  @UI.lineItem: [{ position: 40, importance: #MEDIUM }]
+  @UI.selectionField: [{ position: 30 }]
+  SupplyingPlant;
+
+  @EndUserText.label: 'Receiving Plant'
+  @UI.lineItem: [{ position: 50, importance: #HIGH }]
+  ReceivingPlant;
+
+  @EndUserText.label: 'Storage Location'
+  @UI.lineItem: [{ position: 60, importance: #MEDIUM }]
+  StorageLocation;
+
+  @EndUserText.label: 'STO Type'
+  @UI.lineItem: [{ position: 70, importance: #MEDIUM }]
+  @UI.selectionField: [{ position: 40 }]
+  POType;
+
+  @EndUserText.label: 'Brand'
+  @UI.lineItem: [{ position: 80, importance: #HIGH }]
+  @UI.selectionField: [{ position: 50 }]
+  Brand;
+
+  @EndUserText.label: 'Purchase Organization'
+  @UI.lineItem: [{ position: 90, importance: #MEDIUM }]
+  PurOrg;
+
+  @EndUserText.label: 'Gender'
+  @UI.lineItem: [{ position: 100, importance: #MEDIUM }]
+  Gender;
+
+  @EndUserText.label: 'Material Hierarchy Category'
+  @UI.lineItem: [{ position: 110, importance: #HIGH }]
+  MaterialHierarchyCategory;
+
+  @EndUserText.label: 'Material Description'
+  @UI.lineItem: [{ position: 120, importance: #HIGH }]
+  MaterialDescription;
+
+  @EndUserText.label: 'Product Image Name'
+  @UI.lineItem: [{ position: 125, importance: #HIGH }]
+  ProductImgName;
+
+  @EndUserText.label: 'Color'
+  @UI.lineItem: [{ position: 130, importance: #MEDIUM }]
+  Colour;
+
+  @EndUserText.label: 'Size'
+  @UI.lineItem: [{ position: 140, importance: #MEDIUM }]
+  ColorSize;
+
+  @EndUserText.label: 'Season'
+  @UI.lineItem: [{ position: 150, importance: #MEDIUM }]
+  @UI.selectionField: [{ position: 60 }]
+  Season;
+
+  @EndUserText.label: 'Class'
+  @UI.lineItem: [{ position: 160, importance: #MEDIUM }]
+  Class;
+
+  @EndUserText.label: 'Country of Origin'
+  @UI.hidden: true
+  COO;
+
+  @EndUserText.label: 'Created By'
+  @UI.lineItem: [{ position: 170, importance: #LOW }]
+  CreatedBy;
+
+  @EndUserText.label: 'Created Date'
+  @UI.lineItem: [{ position: 180, importance: #LOW }]
+  @UI.selectionField: [{ position: 70 }]
+  CreatedDate;
+
+  @EndUserText.label: 'Studio Issuance Date (GI)'
+  @UI.lineItem: [{ position: 200, importance: #MEDIUM }]
+  StudioIssuanceDate;
+
+  @EndUserText.label: 'Studio Received Date (GR)'
+  @UI.lineItem: [{ position: 210, importance: #MEDIUM }]
+  StudioReceivedDate;
+}

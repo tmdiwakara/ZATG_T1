@@ -1,0 +1,12 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_MDA_MAT_BRAND alias MaterialBand
+{
+  use create;
+  use update;
+  use delete;
+
+  use action upload_excel;
+  use action Process_Staging;
+}

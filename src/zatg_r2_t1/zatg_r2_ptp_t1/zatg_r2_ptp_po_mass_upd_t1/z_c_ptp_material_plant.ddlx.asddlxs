@@ -1,0 +1,97 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_C_PTP_MATERIAL_PLANT.ddlx --------------------------------*
+*CDS Description : Material Plant - UI Annotations ---------------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251031     | DS4K905788        --*
+*Description : UI annotations for Material Master view (Global/SiteWise/Char)*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material',
+    typeNamePlural: 'Materials',
+    title: { type: #STANDARD, value: 'Material' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'Material', direction: #ASC }],
+    visualizations: [{type: #AS_LINEITEM}]
+  }]
+}
+annotate view Z_C_PTP_MATERIAL_PLANT with
+{
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    selectionField: [{ position: 10 }]
+  }
+  @EndUserText.label: 'Material'
+  Material;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH }],
+    selectionField: [{ position: 20 }]
+  }
+  @EndUserText.label: 'Material Type'
+  MaterialType;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #MEDIUM }],
+    selectionField: [{ position: 30 }]
+  }
+  @EndUserText.label: 'Material Group'
+  MaterialGroup;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #MEDIUM }]
+  }
+  @EndUserText.label: 'Material Status'
+  MaterialStatus;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #MEDIUM }],
+    selectionField: [{ position: 40 }]
+  }
+  @EndUserText.label: 'Plant'
+  Plant;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM }]
+  }
+  @EndUserText.label: 'MRP Controller'
+  MRPController;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #LOW }]
+  }
+  @EndUserText.label: 'Country of Origin'
+  CountryOfOrigin;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #LOW }]
+  }
+  @EndUserText.label: 'Rounding Profile'
+  roundingprofile;
+
+  @UI: {
+    lineItem: [{ position: 90, importance: #LOW }]
+  }
+  @EndUserText.label: 'Brand'
+  Brand;
+
+  @UI.hidden: true
+  CreatedOn;
+
+  @UI.hidden: true
+  ChangedOn;
+
+  @UI.hidden: true
+  OldMaterialNumber;
+
+  @UI: {
+    lineItem: [{ position: 100, importance: #LOW }]
+  }
+  @EndUserText.label: 'Base Unit'
+  BaseUnitOfMeasure;
+}

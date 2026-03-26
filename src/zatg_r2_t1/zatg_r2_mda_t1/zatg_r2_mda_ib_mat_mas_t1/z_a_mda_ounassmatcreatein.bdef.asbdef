@@ -1,0 +1,47 @@
+/*&---------------------------------------------------------------------*
+*& Behavior Definition Z_A_MDA_OunassMatCreateIn                       *
+*&---------------------------------------------------------------------*
+*& Title        :  Material master Inbound Integration from Ounass marketplace
+*&                 (Vendor Portal) to S/4HANA
+*& Item Ref     :  RICEF MDA-IB-I0016
+*& Date         :  29/08/2025
+*& Author       :  Shivam Singh / TM7080                               *
+*&---------------------------------------------------------------------*
+*& M O D I F I C A T I O N   L O G                                     *
+*&---------------------------------------------------------------------*
+*& Date         Programmer    Request #   Description                  *
+*&---------------------------------------------------------------------*
+*& 29/08/2025   Shivam Singh  DS4K903769  Initial Development          *
+*&---------------------------------------------------------------------*/
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_MDA_OunassMatCreateIn with control //alias <alias_name>
+{
+  association attributes;
+  association locations;
+  association suppsite;
+  association hts;
+
+}
+
+define behavior for Z_A_MDA_OunassCreateAttributes with control
+{
+  association _material;
+}
+
+define behavior for Z_A_MDA_OunassCreateLocations with control
+{
+  association _material;
+}
+
+define behavior for Z_A_MDA_OunassCreateSuppSite with control
+{
+  association _material;
+}
+
+define behavior for Z_A_MDA_OunassCreateHTS with control
+{
+  association _material;
+}

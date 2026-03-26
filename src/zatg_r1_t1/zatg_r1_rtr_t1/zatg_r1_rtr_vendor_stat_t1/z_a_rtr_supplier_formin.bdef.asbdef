@@ -1,0 +1,15 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_RTR_SUPPLIER_FORMIN with control //alias <alias_name>
+{
+ association FormData;
+}
+
+define behavior for Z_A_RTR_SUPPLIER_PARAMS with control //alias <alias_name>
+{
+
+  association Form;
+
+ }

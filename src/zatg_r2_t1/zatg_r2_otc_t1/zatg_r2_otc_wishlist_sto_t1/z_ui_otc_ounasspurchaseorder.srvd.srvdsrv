@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Definition for Ounass PO'
+define service Z_UI_OTC_OUNASSPURCHASEORDER {
+  expose Z_C_OTC_OUNASSPO_header;
+  expose Z_C_OTC_OUNASS_itm;
+}

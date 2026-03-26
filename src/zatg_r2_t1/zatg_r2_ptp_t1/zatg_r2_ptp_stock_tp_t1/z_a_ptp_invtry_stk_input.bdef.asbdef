@@ -1,0 +1,13 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_PTP_INVTRY_STK_INPUT with control
+{
+  association StockData;
+}
+
+define behavior for z_a_ptp_invtry_stk_params with control
+{
+  association Stock;
+}

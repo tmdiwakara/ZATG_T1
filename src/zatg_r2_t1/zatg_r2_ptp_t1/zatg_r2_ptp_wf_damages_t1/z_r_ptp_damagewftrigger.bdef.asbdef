@@ -1,0 +1,33 @@
+managed implementation in class zcl_bp_ptp_damagewftrigger unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DAMAGEWFTRIGGER alias WFTriger
+persistent table zptp_dmg_wf_trig
+lock master
+authorization master ( instance )
+{
+  field ( readonly ) Createdat, Createdby, CreatedbyName, Lastchangedat, Lastchangedby, LastchangedbyName;
+  field ( mandatory ) WFUser;
+  field ( readonly : update ) WFType, DamageCode, MovementType, Plant, StorageLocation;
+
+  create;
+  update;
+  delete;
+
+  validation mandatory_check on save { create; update; }
+
+  mapping for zptp_dmg_wf_trig
+    {
+      WFType            = wf_type;
+      DamageCode        = damage_code;
+      MovementType      = bwart;
+      Plant             = werks;
+      StorageLocation   = lgort;
+      WFUser            = wf_user;
+      ResponsiblePerson = responsible_person;
+      Createdby         = createdby;
+      Createdat         = createdat;
+      Lastchangedby     = lastchangedby;
+      Lastchangedat     = lastchangedat;
+    }
+}

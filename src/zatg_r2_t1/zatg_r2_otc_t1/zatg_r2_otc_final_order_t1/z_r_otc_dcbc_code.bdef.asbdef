@@ -1,0 +1,64 @@
+managed implementation in class ZCL_BP_OTC_DCBC_CODE unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z_R_OTC_DCBC_CODE alias BPCodes_DCBC
+persistent table zotc_dcbc_code
+draft table ZOTC_DCBC_CODED
+etag master LastChangedAt
+lock master total etag Locallastchangedat
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   Lfart,
+   Description,
+   Website,
+   CourierCode;
+
+  field ( readonly )
+   CreatedOn,
+   CreatedBy,
+   CreatedAt,
+   Locallastchangedat,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   Lfart,
+   Description,
+   Website,
+   CourierCode;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZOTC_DCBC_CODE
+  {
+    Lfart = lfart;
+    Description = description;
+    Website = website;
+    CourierCode = courier_code;
+    CourierBp = courier_bp;
+    EcomBscode = ecom_bscode;
+    LospBscode = losp_bscode;
+    BrokBscode = brok_bscode;
+    ExpoCode = expo_code;
+    EcomBname = ecom_bname;
+    DebitCredit = debit_credit;
+    CreatedBy = created_by;
+    CreatedOn = created_on;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    Locallastchangedat = locallastchangedat;
+  }
+}

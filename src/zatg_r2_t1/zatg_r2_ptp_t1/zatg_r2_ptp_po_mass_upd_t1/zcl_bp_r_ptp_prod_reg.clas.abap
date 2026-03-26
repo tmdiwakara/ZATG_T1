@@ -1,0 +1,5 @@
+CLASS zcl_bp_r_ptp_prod_reg DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_ptp_prod_reg.
+ENDCLASS.
+
+CLASS zcl_bp_r_ptp_prod_reg IMPLEMENTATION.
+ENDCLASS.

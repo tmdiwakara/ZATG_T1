@@ -1,0 +1,13 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_OTC_POST_REFUND with control
+{
+    association Payment;
+}
+
+define behavior for Z_A_OTC_POST_REFUND_PAYMENT with control
+{
+    association _PostRefund;
+}

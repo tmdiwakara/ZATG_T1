@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+@UI:{
+    headerInfo:{
+        typeName: 'Tax Posting Parameters',
+        typeNamePlural: 'Tax Posting Parameters',
+        title:{
+            type: #STANDARD,
+            value: 'ContractType'
+        }
+        /*description:{
+            value: 'Tax Posting Parameters'
+        }*/
+    }
+}
+annotate entity Z_C_REFX_TAXPARAMTR with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_RECONTRACTTYPEVH', element: 'REContractType' }, useForValidation: true}]
+  @EndUserText.label: 'Contract Type'
+  ContractType;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @EndUserText.label: 'Posting Parameter Code'
+  PostingParamCode;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_RETAXTYPETEXTVH', element: 'RETaxType' }, useForValidation: true}] 
+  @EndUserText.label: 'Tax Type'
+  TaxType;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_REFX_TAXGROUPTEXTVH', element: 'TaxGroup' }, useForValidation: true}]
+  @EndUserText.label: 'Tax Group'
+  TaxGroup;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 50 }]
+  @EndUserText.label: 'Created By'
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 60 }]
+  @EndUserText.label: 'Created At'
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 70 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 70 }]
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 80 }]
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 80 }]
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+}

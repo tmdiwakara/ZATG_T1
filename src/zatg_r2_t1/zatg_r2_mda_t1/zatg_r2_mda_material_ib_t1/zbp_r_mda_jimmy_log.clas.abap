@@ -1,0 +1,5 @@
+CLASS zbp_r_mda_jimmy_log DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_mda_jimmy_log.
+ENDCLASS.
+
+CLASS zbp_r_mda_jimmy_log IMPLEMENTATION.
+ENDCLASS.

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Approval Matrix for MDP'
+define service Z_UI_RTL_APPROVER_MATRIX_MDP {
+  expose Z_C_RTL_APPROVER_MATRIX_MDP as ApproverMatrixMDP;
+}

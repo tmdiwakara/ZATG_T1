@@ -1,0 +1,67 @@
+managed implementation in class ZCL_BP_ENH_HEADER unique;
+strict ( 2 );
+
+define behavior for Z_R_ENH_HEADER alias EnhHeader
+persistent table zca_enh_header
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  association _EnhDetail { create; }
+
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+  field ( readonly : update ) EnhID;
+
+  mapping for zca_enh_header
+    {
+      Active        = active;
+      BteEvent      = bte_event;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+      ClassName     = classname;
+      EnhBadiID     = enhbadiid;
+      EnhDesc       = enhdes;
+      EnhID         = enhid;
+      EnhSpotName   = enhspotname;
+      MethodName    = methodname;
+      ZExit         = zexit;
+    }
+}
+
+define behavior for Z_I_ENH_DETAIL alias EnhDetail
+persistent table zca_enh_detail
+lock dependent by _EnhHeader
+authorization dependent by _EnhHeader
+{
+  update;
+  delete;
+  field ( readonly ) EnhID;
+  field ( readonly : update ) SeqNo;
+
+  association _EnhHeader;
+
+  mapping for zca_enh_detail
+    {
+      Active        = active;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+      EnhID         = enhid;
+      Flt1          = flt1;
+      Flt2          = flt2;
+      Flt3          = flt3;
+      Flt4          = flt4;
+      Flt5          = flt5;
+      Fltv1         = fltv1;
+      Fltv2         = fltv2;
+      Fltv3         = fltv3;
+      Fltv4         = fltv4;
+      Fltv5         = fltv5;
+      SeqNo         = seqno;
+    }
+}

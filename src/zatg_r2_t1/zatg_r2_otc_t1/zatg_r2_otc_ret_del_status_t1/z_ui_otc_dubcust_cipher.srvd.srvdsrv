@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service Defenition for Cipher Message'
+define service Z_UI_OTC_DUBCUST_CIPHER {
+  expose Z_C_OTC_DC_CIPHER   as CipherTable;
+  expose Z_C_OTC_DC_MESSAGES as RespMessages;
+}

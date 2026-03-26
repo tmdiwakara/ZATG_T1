@@ -1,0 +1,17 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_PPM_ProjCostHeaderData with
+{
+  @EndUserText.label: 'Project'
+  @Consumption.valueHelpDefinition:
+  [{ useForValidation: true, label: '', entity: {   name: 'Z_I_ProjectStdVH' ,  element: 'ProjectExternalID'  }
+  }]
+  ProjectExternalID;
+  @EndUserText.label: 'Report Month'
+  ReportingMonth;
+  @EndUserText.label: 'CutOff Date'
+  CutOffDate;
+  @EndUserText.label: 'Line Items'
+  IsLineItemsRequested;
+
+
+}

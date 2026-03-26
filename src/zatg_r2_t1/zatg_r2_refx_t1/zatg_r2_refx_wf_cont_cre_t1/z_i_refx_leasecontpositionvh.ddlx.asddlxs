@@ -1,0 +1,11 @@
+@Metadata.layer: #CUSTOMER
+@UI.presentationVariant: [{ sortOrder: [{ by: 'PropSeq', direction: #ASC }] }]
+annotate entity Z_I_REFX_LEASECONTPOSITIONVH with
+{
+  @EndUserText.label: 'Position'
+  Postion;
+
+  @UI.hidden: true
+  PropSeq;
+
+}

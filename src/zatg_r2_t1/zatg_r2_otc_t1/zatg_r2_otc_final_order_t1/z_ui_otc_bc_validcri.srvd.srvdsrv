@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_OTC_BC_VALIDCRI'
+define service Z_UI_OTC_BC_VALIDCRI {
+  expose Z_C_OTC_BC_VALIDCRI as BcValid;
+}

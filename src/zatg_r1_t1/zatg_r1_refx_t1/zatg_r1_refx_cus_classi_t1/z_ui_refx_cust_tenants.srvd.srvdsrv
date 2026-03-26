@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Cust tenants'
+define service Z_UI_REFX_CUST_TENANTS {
+  expose Z_C_REFX_CUST_TENANTS as LongtextUpdate;
+}

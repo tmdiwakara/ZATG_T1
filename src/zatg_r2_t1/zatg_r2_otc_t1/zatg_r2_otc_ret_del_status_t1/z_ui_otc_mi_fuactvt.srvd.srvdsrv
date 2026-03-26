@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_OTC_MI_FUACTVT'
+define service Z_UI_OTC_MI_FUACTVT {
+  expose Z_C_OTC_MI_FUACTVT as MI_FU_Activity;
+}

@@ -1,0 +1,18 @@
+managed implementation in class zcl_bp_r_rtr_supplier_soa_l4 unique;
+strict ( 2 );
+
+define behavior for Z_R_RTR_SUPPLIER_SOA_L4 //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( global )
+{
+
+  field ( readonly : update ) FiscalYear, Supplier, DocumentNumber, CompanyCode;
+
+  create;
+  update;
+  delete;
+
+  static action PrintSupplierPdf deep parameter Z_A_RTR_SUPPLIER_FORMIN result [1] Z_A_RTR_SUPPLIER_FORMOUT; // z_a_rtr_cust_cor_formout;
+  static action PrintSupplierExcel deep parameter Z_A_RTR_SUPPLIER_FORMIN result [1] Z_A_RTR_SUPPLIER_FORMOUT; //z_a_rtr_cust_cor_formout;
+}

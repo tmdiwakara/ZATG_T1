@@ -1,0 +1,90 @@
+managed with additional save implementation in class ZCL_BP_R_MDA_MAT_SSN_TAB unique;
+strict;
+with draft;
+
+define behavior for Z_I_MdaMaterialSeasonTab_S alias MaterialSeasoAll
+draft table ZMDA_SEASONM_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _MaterialSeasonTab { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_Mda_MaterialSeasonTab alias MaterialSeasonTab
+persistent table zmda_season_mat
+draft table ZMDA_SEASONMAT_D
+etag master LastChangedAt
+lock dependent by _MaterialSeasoAll
+authorization dependent by _MaterialSeasoAll
+
+{
+  field ( mandatory : create )
+   UploadId,
+   Matnr;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedDate,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   UploadId,
+   Matnr;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyMaterialSeasonTab parameter Z_C_MDA_CopyMaterialSeasonTaP [1];
+
+  mapping for zmda_season_mat
+  {
+    UploadId = UPLOAD_ID;
+    Matnr = MATNR;
+    FshSeasonYearOld = FSH_SEASON_YEAR_OLD;
+    FshSeasonOld = FSH_SEASON_OLD;
+    FshCollectionOld = FSH_COLLECTION_OLD;
+    FshThemeOld = FSH_THEME_OLD;
+    FshSeasonYear = FSH_SEASON_YEAR;
+    FshSeason = FSH_SEASON;
+    FshCollection = FSH_COLLECTION;
+    FshTheme = FSH_THEME;
+    SeasDept = SEAS_DEPT;
+    UploadDate = UPLOAD_DATE;
+    UpdateTime = UPDATE_TIME;
+    UserId = USER_ID;
+    ProcStatus = PROC_STATUS;
+    SeasonUpdateStatus = SEASON_UPDATE_STATUS;
+    SeasonUpdateDate = SEASON_UPDATE_DATE;
+    SeasonUpdateTime = SEASON_UPDATE_TIME;
+    CreatedBy = CREATED_BY;
+    CreatedDate = CREATED_DATE;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _MaterialSeasoAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

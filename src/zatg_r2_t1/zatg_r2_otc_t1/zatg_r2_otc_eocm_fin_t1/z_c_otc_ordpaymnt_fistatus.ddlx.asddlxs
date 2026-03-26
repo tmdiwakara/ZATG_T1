@@ -1,0 +1,35 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'FI Posting Status',
+    typeNamePlural: 'FI Posting Status',
+    title: { type: #STANDARD, value: 'SalesOrder' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'SalesOrder', direction: #ASC }],
+    visualizations: [{type: #AS_LINEITEM}]
+  }]
+}
+
+annotate entity Z_C_OTC_ORDPAYMNT_FISTATUS
+    with 
+{
+   @EndUserText.label: 'SalesOrder'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, importance: #HIGH }]
+  @Consumption.valueHelpDefinition: [{
+    entity: {
+      name: 'I_salesdocumentstdvh',
+      element: 'SalesDocument'
+    }
+  }]
+   SalesOrder ;
+  @EndUserText.label: 'FI Posting Status'
+  @UI.lineItem: [{ position: 30 }]
+  FidocpostStatus;
+    
+  @EndUserText.label: 'Error Message'
+  @UI.lineItem: [{ position: 40 }]
+  FiPostingmsg;
+           
+}

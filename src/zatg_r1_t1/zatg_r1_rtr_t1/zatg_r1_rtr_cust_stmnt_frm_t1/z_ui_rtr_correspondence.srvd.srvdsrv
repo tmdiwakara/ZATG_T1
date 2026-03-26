@@ -1,0 +1,6 @@
+@EndUserText.label: 'Serv Def Customer Correspondence'
+define service Z_UI_RTR_CORRESPONDENCE {
+  expose Z_C_RTR_CUST_CORRESPONDENCE  as PrintCorrespondence;
+  expose Z_CE_RTR_CUST_CORRESPONDENCE as PrintPdf;
+  expose Z_CE_RTR_CUST_STMNT          as CustomerStmnt;
+}

@@ -1,0 +1,29 @@
+unmanaged implementation in class zcl_bp_r_otc_dc_cipher unique;
+//strict ( 2 );
+strict;
+define behavior for Z_R_OTC_DC_CIPHER alias CipherMessage
+//persistent table zotc_dc_cipher
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  //update;
+  //delete;
+  field ( readonly ) DeliveryDocument, WricefNumber, SequenceNumber;
+  association _Messages { create; }  //++ on 18.09.2025 OTC-OB-I0052
+}
+
+//New code addded on 18.09.2025 OTC-OB-I0052
+define behavior for z_i_otc_dc_messages alias RespMessages
+//persistent table zotc_dc_cipher
+lock dependent by _Cipher
+authorization dependent by _Cipher
+//etag master <field_name>
+{
+  //create;
+  //update;
+  //delete;
+  field ( readonly ) DeliveryDocument, WricefNumber, SequenceNumber, ItemSequenceNo;
+  association _Cipher;
+}

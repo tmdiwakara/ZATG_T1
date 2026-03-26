@@ -1,0 +1,7 @@
+CLASS zbp_r_hts_validation DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_hts_validation.
+
+ENDCLASS.
+
+CLASS zbp_r_hts_validation IMPLEMENTATION.
+
+ENDCLASS.

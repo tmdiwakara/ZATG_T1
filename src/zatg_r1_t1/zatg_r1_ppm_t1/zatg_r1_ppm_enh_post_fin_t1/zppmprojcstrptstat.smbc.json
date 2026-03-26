@@ -1,0 +1,37 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain PPM Project Cost Report Status",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_PPM_PROJCSTRPTSTAT_O4",
+    "serviceName": "Z_UI_PPM_PROJCSTRPTSTAT_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "PROJCSTRPTSTATALL",
+    "name": "PPM Project Cost Report Status",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "PROJCSTRPTSTATALL",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "PROJCSTRPTSTAT",
+        "tableType": "gridTable",
+        "selectionMode": "multi",
+        "creationModeName": "creationRow",
+        "createAtEnd": true,
+        "enableFullScreen": true,
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

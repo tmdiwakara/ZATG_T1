@@ -1,0 +1,23 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Template for calling RFC",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZCAT_PTP_PIR_RFC_BG"
+  },
+  "parameters": {
+    "valueRangesParameters": [
+      {
+        "name": "SO_MATNR",
+        "valueRanges": []
+      },
+      {
+        "name": "SO_WERKS",
+        "valueRanges": []
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain Order Payment Details",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_OTC_ORDPAYMNT_O4",
+    "serviceName": "Z_UI_OTC_ORDPAYMNT_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "OrderPaymentDetaAll",
+    "name": "Order Payment Details",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "OrderPaymentDetaAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "OrderPaymentDetails",
+        "selectionMode": "single",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

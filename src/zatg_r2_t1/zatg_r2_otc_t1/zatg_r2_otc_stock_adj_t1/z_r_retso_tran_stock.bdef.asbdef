@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_retso_tran_stock unique;
+strict;
+
+define behavior for Z_R_RETSO_TRAN_STOCK //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  action calling_adobe_form_TS; // calling transfer stock adobe form
+
+  field ( readonly : update ) MaterialDocument;
+
+  create;
+  update;
+  delete;
+}

@@ -1,0 +1,27 @@
+managed implementation in class zcl_bp_refx_taxparamtr unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_TAXPARAMTR alias Taxparameter
+persistent table zrefx_taxparamtr
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) ContractType, PostingParamCode;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  create;
+  update;
+  delete;
+
+mapping for zrefx_taxparamtr
+  {
+    ContractType     = recntype;
+    PostingParamCode = termno;
+    TaxType          = taxtype;
+    TaxGroup         = taxgroup;
+    CreatedBy        = created_by;
+    CreatedAt        = created_at;
+    LastChangedBy    = last_changed_by;
+    LastChangedAt    = last_changed_at;
+  }
+}

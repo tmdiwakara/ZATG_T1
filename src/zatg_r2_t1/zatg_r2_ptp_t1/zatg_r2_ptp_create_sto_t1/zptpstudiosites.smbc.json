@@ -1,0 +1,37 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain PTP Studio Sites",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_PTP_STUDIOSITE_O4",
+    "serviceName": "Z_UI_PTP_STUDIOSITE_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "PtpStudioSitesAll",
+    "name": "PTP Studio Sites",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "PtpStudioSitesAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "PtpStudioSites",
+        "tableType": "gridTable",
+        "selectionMode": "multi",
+        "creationModeName": "creationRow",
+        "createAtEnd": true,
+        "enableFullScreen": true,
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

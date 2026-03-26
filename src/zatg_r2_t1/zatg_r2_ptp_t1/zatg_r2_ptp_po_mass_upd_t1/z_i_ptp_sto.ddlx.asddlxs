@@ -1,0 +1,259 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_I_PTP_STO.ddlx  -------------------------------------------*
+*CDS Description : Stock Transport Order UI Annotations -----------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251021     | DS4K905788        --*
+*Description : UI annotations for STO root view -------------------------*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Stock Transport Order',
+    typeNamePlural: 'Stock Transport Orders',
+    title: { type: #STANDARD, value: 'PurchaseOrder' },
+    description: { type: #STANDARD, value: 'PurchaseOrderType' }
+  },
+  presentationVariant: [{
+    sortOrder: [
+      { by: 'PurchaseOrder', direction: #DESC },
+      { by: 'PurchaseOrderItem', direction: #ASC }
+    ],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate view Z_I_PTP_STO with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Header Information',
+      targetQualifier: 'HeaderData',
+      position: 10
+    },
+    {
+      id: 'ItemInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Item Information',
+      targetQualifier: 'ItemData',
+      position: 20
+    },
+    {
+      id: 'PricingInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Pricing Information',
+      targetQualifier: 'PricingData',
+      position: 30
+    }
+  ]
+
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 10 }]
+  }
+  @EndUserText.label: 'STO Number'
+  PurchaseOrder;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 10 }]
+  }
+  @EndUserText.label: 'Item'
+  PurchaseOrderItem;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #HIGH }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 10 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 20 }]
+  }
+  @EndUserText.label: 'Document Type'
+  PurchaseOrderType;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #HIGH }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 20 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 30 }]
+  }
+  @EndUserText.label: 'Purchasing Organization'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization' }
+  }]
+  PurchasingOrganization;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #MEDIUM }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 30 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 40 }]
+  }
+  @EndUserText.label: 'Purchasing Group'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingGroup', element: 'PurchasingGroup' }
+  }]
+  PurchasingGroup;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #HIGH }],
+    identification: [{ position: 60 }],
+    selectionField: [{ position: 40 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 50 }]
+  }
+  @EndUserText.label: 'Supplying Plant'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Plant', element: 'Plant' }
+  }]
+  SupplyingPlant;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #HIGH }],
+    identification: [{ position: 70 }],
+    selectionField: [{ position: 50 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 20 }]
+  }
+  @EndUserText.label: 'Receiving Plant'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Plant', element: 'Plant' }
+  }]
+  ReceivingPlant;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #HIGH }],
+    identification: [{ position: 80 }],
+    selectionField: [{ position: 60 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 30 }]
+  }
+  @EndUserText.label: 'Material'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_ProductStdVH', element: 'Product' }
+  }]
+  Material;
+
+  @UI: {
+    lineItem: [{ position: 90, importance: #HIGH }],
+    identification: [{ position: 90 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 40 }]
+  }
+  @UI.hidden: true
+  @EndUserText.label: 'Quantity'
+  OrderQuantity;
+
+  @UI: {
+    lineItem: [{ position: 100, importance: #MEDIUM }],
+    identification: [{ position: 100 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 50 }]
+  }
+  @EndUserText.label: 'Unit of Measure'
+  @UI.hidden: true
+  PurchaseOrderQuantityUnit;
+
+  @UI: {
+    lineItem: [{ position: 110, importance: #MEDIUM }],
+    identification: [{ position: 110 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 60 }]
+  }
+  @EndUserText.label: 'Item Category'
+  PurchaseOrderItemCategory;
+
+  @UI: {
+    lineItem: [{ position: 120, importance: #MEDIUM }],
+    identification: [{ position: 120 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 60 }]
+  }
+  @EndUserText.label: 'Supplier Number'
+  SupplierNumber;
+
+  @UI: {
+    lineItem: [{ position: 130, importance: #MEDIUM }],
+    identification: [{ position: 130 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 70 }]
+  }
+  @EndUserText.label: 'Return STO'
+  IsReturnsItem;
+
+  @UI: {
+    lineItem: [{ position: 140, importance: #MEDIUM }],
+    identification: [{ position: 140 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 70 }]
+  }
+  @EndUserText.label: 'Vendor'
+  Supplier;
+
+  @UI: {
+    lineItem: [{ position: 150, importance: #LOW }],
+    identification: [{ position: 150 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 80 }]
+  }
+  @EndUserText.label: 'PO Date'
+  @UI.hidden: true
+  PurchaseOrderDate;
+
+  @UI: {
+    lineItem: [{ position: 160, importance: #LOW }],
+    identification: [{ position: 160 }],
+    fieldGroup: [{ qualifier: 'ItemData', position: 80 }]
+  }
+  @EndUserText.label: 'Description'
+  @UI.hidden: true
+  PurchaseOrderItemText;
+
+  @UI: {
+    lineItem: [{ position: 170, importance: #MEDIUM }],
+    identification: [{ position: 170 }],
+    fieldGroup: [{ qualifier: 'PricingData', position: 10 }]
+  }
+  @EndUserText.label: 'Net Price'
+  @UI.hidden: true
+  NetPriceAmount;
+
+  @UI: {
+    lineItem: [{ position: 180, importance: #LOW }],
+    identification: [{ position: 180 }],
+    fieldGroup: [{ qualifier: 'PricingData', position: 20 }]
+  }
+  @EndUserText.label: 'Currency'
+  @UI.hidden: true
+  DocumentCurrency;
+
+  @UI: {
+    lineItem: [{ position: 190, importance: #LOW }],
+    identification: [{ position: 190 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 90 }]
+  }
+  @EndUserText.label: 'Status'
+  @UI.hidden: true
+  PurchasingProcessingStatus;
+
+  @UI: {
+    lineItem: [{ position: 200, importance: #LOW }],
+    identification: [{ position: 200 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 100 }]
+  }
+  @EndUserText.label: 'Created By'
+  @UI.hidden: true
+  CreatedByUser;
+
+  @UI: {
+    lineItem: [{ position: 210, importance: #LOW }],
+    identification: [{ position: 210 }],
+    fieldGroup: [{ qualifier: 'HeaderData', position: 110 }]
+  }
+  @EndUserText.label: 'Created On'
+  @UI.hidden: true
+  CreationDate;
+
+  @UI.hidden: true
+  CompanyCode;
+
+  @UI.hidden: true
+  OrderPriceUnit;
+}

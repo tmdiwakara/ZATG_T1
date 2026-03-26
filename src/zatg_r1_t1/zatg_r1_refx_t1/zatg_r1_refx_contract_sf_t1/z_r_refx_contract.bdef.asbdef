@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_refx_contract unique;
+strict ( 2 );
+
+define behavior for Z_R_REFX_CONTRACT alias Contract
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  //create;
+ // update;
+ // delete;
+
+   field ( readonly : update )     Intreno   ;
+   static action CreateContract deep parameter Z_A_REFX_CONTRACT result [0..*] Z_A_REFX_CONTRACT_OUT;
+}

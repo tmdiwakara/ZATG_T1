@@ -1,0 +1,73 @@
+managed with additional save implementation in class ZCL_BP_OTC_RETURNPICKUP unique;
+strict;
+with draft;
+
+define behavior for Z_R_OTC_RETURNPICKUP_S alias ReturnPickupAll
+draft table ZOTCRETURNPI_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _ReturnPickup { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_OTC_RETURNPICKUP alias ReturnPickup
+persistent table ZOTCRETURNPICKUP
+draft table ZOTCRETURNPICK_D
+etag master LastChangedAt
+lock dependent by _ReturnPickupAll
+authorization dependent by _ReturnPickupAll
+
+{
+  field ( mandatory : create )
+   Deliverytype;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt;
+
+  field ( readonly : update )
+   Deliverytype;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyReturnPickup parameter Z_A_OTC_COPYRETURNPICKUP [1];
+
+  mapping for ZOTCRETURNPICKUP
+  {
+    Deliverytype = DELIVERYTYPE;
+    Merchantcode = MERCHANTCODE;
+    Cbjnumber = CBJNUMBER;
+    Pickupindicator = PICKUPINDICATOR;
+    Senttofe = SENTTOFE;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+  association _ReturnPickupAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

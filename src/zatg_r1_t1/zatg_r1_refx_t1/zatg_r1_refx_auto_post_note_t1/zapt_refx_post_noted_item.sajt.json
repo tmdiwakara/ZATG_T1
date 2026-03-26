@@ -1,0 +1,31 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "App Job Template for Noted Items",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZAJC_REFX_POST_NOTED_ITEM"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_BUKRS",
+        "value": "1100"
+      },
+      {
+        "name": "P_CHQ",
+        "value": ""
+      },
+      {
+        "name": "P_DUEDAT",
+        "value": "20250704"
+      },
+      {
+        "name": "P_KUNNR",
+        "value": "0000000303"
+      }
+    ]
+  }
+}

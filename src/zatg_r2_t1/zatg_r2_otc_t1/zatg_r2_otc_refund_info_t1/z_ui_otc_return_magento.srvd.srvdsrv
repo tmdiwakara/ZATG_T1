@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for magento return'
+define service Z_UI_OTC_RETURN_MAGENTO {
+  expose Z_C_OTC_RETURN_MAGENTO as returnMagento;
+}

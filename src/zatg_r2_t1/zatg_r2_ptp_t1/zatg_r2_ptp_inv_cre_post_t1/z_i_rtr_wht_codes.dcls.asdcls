@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_I_RTR_WHT_CODES {
+  grant select on Z_I_RTR_WHT_CODES
+  where ( ) = ASPECT pfcg_auth ( 'S_TABU_NAM', ACTVT = '03', TABLE = 'Z_I_RTR_WHT_CODES' );
+}

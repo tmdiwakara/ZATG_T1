@@ -1,0 +1,14 @@
+managed implementation in class zcl_bp_r_otc_post_refund unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_POST_REFUND alias PostRefund
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  create;
+  update;
+  delete;
+  field ( readonly : update )    SalesDocument  ;
+  static action CalculatePostRefund  deep parameter Z_A_OTC_POST_REFUND deep result [0..*] Z_A_OTC_POST_REFUND_OUT;
+}

@@ -1,0 +1,8 @@
+@EndUserText.label: 'Damage WF Related Obj'
+define service Z_UI_PTP_DAMAGEWFRELAT {
+  expose Z_C_PTP_DAMAGEWFTRIGGER      as WFTriggers;
+  expose Z_C_PTP_DAMAGEWFRESOLUTION   as WFResolutions;
+  expose Z_C_PTP_DAMAGEWFTYPE         as WFTypes;
+  expose Z_C_PTP_DAMAGEWFUSER         as WFUser;
+  expose Z_C_PTP_DAMAGEWFDELEGATEUSER as WFDelegateUser;
+}

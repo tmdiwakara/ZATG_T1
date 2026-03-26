@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_MDA_JCERRORCODE_S alias JimmyChooErrorCoAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _JimmyChooErrorCodeT { create; with draft; }
+}
+
+define behavior for Z_C_MDA_JCERRORCODE alias JimmyChooErrorCodeT
+
+{
+  use update;
+  use delete;
+
+  use action CopyJimmyChooErrorCodeT;
+
+  use association _JimmyChooErrorCoAll { with draft; }
+}

@@ -1,0 +1,5 @@
+CLASS zbp_rtl_i_file_upload DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF zrtl_i_file_upload.
+ENDCLASS.
+
+CLASS zbp_rtl_i_file_upload IMPLEMENTATION.
+ENDCLASS.

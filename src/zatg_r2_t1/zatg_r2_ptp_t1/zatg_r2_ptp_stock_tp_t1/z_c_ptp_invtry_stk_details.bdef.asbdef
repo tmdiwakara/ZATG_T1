@@ -1,0 +1,10 @@
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PTP_INVTRY_STK_DETAILS //alias <alias_name>
+{
+  use create;
+  use update;
+
+  use action GetStockData;
+}

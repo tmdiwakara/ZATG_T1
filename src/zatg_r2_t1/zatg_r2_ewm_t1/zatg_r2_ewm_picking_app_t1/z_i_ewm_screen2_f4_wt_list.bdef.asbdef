@@ -1,0 +1,22 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_I_EWM_SCREEN2_F4_WT_LIST alias Screen2F4WtList
+{
+  association _WoDetails;
+  association _WoOrdim;
+  association _WoOrdimtt;
+}
+
+define behavior for Z_I_EWM_SCREEN2_CONFIRM_WT alias Screen2F4ConfirmWt
+{
+}
+
+define behavior for Z_I_EWM_SCREEN2_F4_ORDIM_CNF alias Screen2F4OrdimCnf
+{
+}
+
+define behavior for Z_I_EWM_SCREEN2_F4_ORDIM_CNFT alias Screen2F4OrdimCnft
+{
+}

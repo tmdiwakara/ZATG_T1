@@ -1,0 +1,16 @@
+managed implementation in class zcl_bp_refx_occupancy_history unique;
+strict;
+
+define behavior for Z_R_REFX_Occupancy_History alias OccupancyHistory
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Rooccguid;
+  create;
+  update;
+  delete;
+
+  static action createOccupancyHistory parameter Z_A_REFX_OCCUPANCY_HISTORY;
+
+}

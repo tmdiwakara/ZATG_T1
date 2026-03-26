@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Definition for Price Header'
+define service Z_UI_RET_PRICEHEADER {
+  expose Z_I_RET_PRICEPLAN_CONSOLIDATE as Consolidate;
+  expose Z_C_RET_PRICEHEADER           as Header;
+  expose Z_I_RET_PRICEPLAN_BRAND       as Brand;
+  expose Z_I_RET_PRICEPLAN_SEASON      as Season;
+  expose Z_I_RET_PRICEPLAN_DEPTH       as Depth;
+}

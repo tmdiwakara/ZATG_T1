@@ -1,0 +1,18 @@
+managed implementation in class zcl_r_otc_case_del_status unique;
+strict;
+
+define behavior for Z_R_OTC_CASE_DEL_STATUS
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Deliveryno;
+
+  create;
+  update;
+  delete;
+
+  static action UpdateCaseId parameter Z_A_OTC_CASE_DEL_STATUS result [1] $self;
+
+
+}

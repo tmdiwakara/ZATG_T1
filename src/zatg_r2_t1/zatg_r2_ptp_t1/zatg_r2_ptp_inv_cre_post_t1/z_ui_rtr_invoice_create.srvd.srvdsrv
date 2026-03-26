@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Def For Invoice Creation'
+define service Z_UI_RTR_INVOICE_CREATE {
+  expose Z_CE_RTR_INVOICE_CREATION as InvoiceCreation;
+}

@@ -1,0 +1,72 @@
+managed with unmanaged save implementation in class zbp_r_otc_ounasspurord unique;
+strict ( 1 );
+
+define behavior for z_r_otc_ounasspurord //alias <alias_name>
+//persistent table zotcounassheader
+//with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+  //field ( readonly ) Reqno;
+  //field ( readonly ) PoNum;
+  association _Item { create;  }
+
+  mapping for zotcounassheader
+    {
+      Reqno         = reqno;
+      PoNum         = po_num;
+      FromLoc       = from_loc;
+      ToLoc         = to_loc;
+      InvType       = inv_type;
+      ExpDcDate     = exp_dc_date;
+      Comments      = comments;
+      TsfStatus     = tsf_status;
+      TsfType       = tsf_type;
+      ReqStatus     = req_status;
+      ErrorMsg      = error_msg;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+    }
+
+}
+
+define behavior for Z_I_OUNASSPurordITEM //alias <alias_name>
+//persistent table zotcounassitem
+lock dependent by _header
+authorization dependent by _header
+//etag master <field_name>
+{
+  update;
+  delete;
+  field ( readonly ) Reqno;
+  association _header;
+
+  mapping for zotcounassitem
+    {
+      Reqno         = reqno;
+      PoNum         = po_num;
+      ItemMat       = item_mat;
+      ReqQty        = req_qty;
+      Uom           = uom;
+      TsfPrice      = tsf_price;
+      Currency      = currency;
+      IncUpcharge   = inc_upcharge;
+      TsfQty        = tsf_qty;
+      DeliQty       = deli_qty;
+      CancelQty     = cancel_qty;
+      ShipQty       = ship_qty;
+      ItmStatus     = itm_status;
+      ItmError      = itm_error;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+    }
+
+}

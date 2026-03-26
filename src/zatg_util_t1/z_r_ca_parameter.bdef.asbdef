@@ -1,0 +1,47 @@
+managed implementation in class ZCL_BP_CA_PARAMETER unique;
+strict;
+
+define behavior for Z_R_CA_PARAMETER alias ParameterTable
+persistent table zca_parameter with additional save with full data
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) RicefID, ActionCode, PropSeq;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  create;
+  update;
+  delete;
+
+  static action load_excel_content parameter Z_A_CA_FILE_INFO;
+  action ( features : instance ) assign_customizing_transpt parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  mapping for zca_parameter
+    {
+      ActionCode    = action_code;
+      CreatedAt     = created_at;
+      CreatedBy     = created_by;
+      LastChangedAt = last_changed_at;
+      LastChangedBy = last_changed_by;
+      Owner         = owner;
+      ParaComment   = para_comment;
+      PropName1     = prop_name1;
+      PropName2     = prop_name2;
+      PropName3     = prop_name3;
+      PropName4     = prop_name4;
+      PropName5     = prop_name5;
+      PropSeq       = prop_seq;
+      PropertyData  = property_data;
+      PropertyVal1  = property_val1;
+      PropertyVal2  = property_val2;
+      PropertyVal3  = property_val3;
+      PropertyVal4  = property_val4;
+      PropertyVal5  = property_val5;
+      PropertyDesc1 = property_desc1;
+      PropertyDesc2 = property_desc2;
+      PropertyDesc3 = property_desc3;
+      PropertyDesc4 = property_desc4;
+      PropertyDesc5 = property_desc5;
+      RicefID       = ricef_id;
+    }
+}

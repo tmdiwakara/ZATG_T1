@@ -1,0 +1,17 @@
+managed implementation in class zcl_bp_ship_inv unique;
+strict ;
+
+define behavior for Z_R_SHIP_INV alias shipment
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+ delete;
+  field ( readonly : update )    DeliveryDocument  ;
+
+static action SendShipmentInfo    parameter Z_A_RTR_SHIP_INPUT deep result [0..*] Z_A_RTR_SHIP_MAIN;
+ event sendShipment parameter Z_A_RTR_SHIPMENT_PAY_LOAD;
+}

@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Job template for Einvoice sync",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZJCAT_RTR_INV_DET_SYNC_ATG"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PDATE",
+        "value": ""
+      }
+    ]
+  }
+}

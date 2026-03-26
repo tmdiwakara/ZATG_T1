@@ -1,0 +1,4 @@
+@EndUserText.label: 'Sales Organization details'
+define service Z_UI_OTC_SALESORGINFO {
+  expose Z_I_OTC_SALESORGINFO as SalesOrgInfo;
+}

@@ -1,0 +1,68 @@
+managed implementation in class ZCL_BP_R_OTC_ECOM_CANC unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_ECOMCANCELLATION alias EcomCancellation
+persistent table zotc_ecomcanc
+etag master LastChangedAt
+lock master
+authorization master ( global )
+
+{
+  field ( mandatory : create )
+  OutboundDelivery,
+  SalesOrder,
+  SalesOrderLineItem,
+  ExternalCancelID;
+
+  field ( readonly )
+  CreatedDate,
+  CreatedBy,
+  LocalLastChangedAt,
+  LastChangedAt,
+  LastChangedBy;
+
+  field ( readonly : update )
+  OutboundDelivery,
+  SalesOrder,
+  SalesOrderLineItem,
+  ExternalCancelID;
+
+
+  create;
+  update;
+  delete;
+
+  action cancelEcomOrder;
+  determination setStatus on save { create; }
+  //  determination setCancelRef on save {create;update;field CustomerReference;}
+
+
+  mapping for zotc_ecomcanc
+    {
+      CustomerReference  = customer_reference;
+      SalesOrder         = sales_order;
+      SalesOrderLineItem = line_item;
+      OutboundDelivery   = outbound_delivery;
+      OrderType          = order_type;
+      CancelReference    = cancel_reference;
+      ExternalCancelID   = external_cancel_id;
+      OrderJourneyStatus = order_journey_status;
+      SourceLocation     = source_location;
+      ProductDescription = product_description;
+      OrderQty           = order_qty;
+      OrderQtyUnit       = order_qty_unit;
+      Waerk              = waerk;
+      CancelStatus       = cancel_status;
+      ErrorDescription   = error_description;
+      CancelSource       = cancel_source;
+      CancelSourceName   = cancel_source_name;
+      CancelDate         = cancel_date;
+      CancelReasonCode   = cancel_reason_code;
+      ispartialcancel    = is_partial_cancel;
+      CreatedBy          = created_by;
+      CreatedDate        = created_date;
+      LastChangedBy      = last_changed_by;
+      LastChangedAt      = last_changed_at;
+      LocalLastChangedAt = local_last_changed_at;
+    }
+}

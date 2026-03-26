@@ -1,0 +1,1071 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material Brand',
+    typeNamePlural: 'Material Brands'
+  }
+}
+
+
+
+annotate view Z_C_MDA_MAT_BRAND with
+{
+  @UI.facet: [ {
+    id: 'idIdentification',
+    type: #IDENTIFICATION_REFERENCE,
+    label: 'Material Brand EDI',
+    position: 10
+  } ]
+
+  @UI.lineItem: [ {
+    position: 10 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 10 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Supplier id'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_SUPPLIERIDVH', element: 'SupplierId' }}]
+  @UI.lineItem: [{ criticality: 'CritiSupplierId' }]
+  SupplierId;
+
+  @UI.lineItem: [ {
+    position: 20 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 20 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Vendor Product Number'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_VENDORPRODUCTNUMBERVH', element: 'VendorProductNumber' }}]
+  @UI.lineItem: [{ criticality: 'CritiVendorProductNumber' }]
+  VendorProductNumber;
+
+  @UI.lineItem: [ {
+    position: 30 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 30 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'product Standard ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODUCTSTANDARDIDVH', element: 'ProductStandardID' }}]
+  @UI.lineItem: [{ criticality: 'CritiProductStandardID' }]
+  ProductStandardID;
+
+  @UI.lineItem: [ {
+    position: 40 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 40
+  } ]
+  @EndUserText.label: 'File line-item No.'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_FILELINEITEMNOVH', element: 'FileLineItemNo' }}]
+  FileLineItemNo;
+
+  @UI.lineItem: [ {
+    position: 50 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 50
+  } ]
+  @EndUserText.label: 'Header version number'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_HDRVERSIONNUMVH', element: 'HeaderVersionNumber' }}]
+  HeaderVersionNumber;
+
+  @UI:{ selectionField: [{ position: 60 }],
+  lineItem: [{ position: 60 }, {
+  position: 1,
+  label:'Run Duplicate checks',
+  type: #FOR_ACTION,
+  dataAction: 'Process_Staging',
+  invocationGrouping: #CHANGE_SET,
+  importance: #LOW
+  } ],
+  identification: [{ label: 'Upload Material' }] }
+  @EndUserText.label: 'Product'
+  @Search.defaultSearchElement: true
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODUCTVH', element: 'Product' }}]
+  Product;
+
+  @UI:{ selectionField: [{ position: 70 }],
+    lineItem: [{ position: 70 }, {
+    position: 1,
+    label:'Process Staging',
+    type: #FOR_ACTION,
+    dataAction: 'Process_Staging ',
+    invocationGrouping: #CHANGE_SET,
+    importance: #HIGH
+    } ],
+    identification: [{ label: 'Process Staging Table Data' }] }
+  @EndUserText.label: 'Product Type'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODUCTTYPEVH', element: 'ProductType' }}]
+  ProductType;
+
+
+  @UI.lineItem: [ {
+    position: 80 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 80 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Cross Plant Status'
+  CrossPlantStatus;
+
+  @UI.lineItem: [ {
+    position: 90 ,
+    importance: #MEDIUM,
+    label: ''
+  }
+  ]
+  @UI.identification: [ {
+    position: 90 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Cross Plant Status Validity Date'
+  CrossPlantStatusValidityDate;
+
+  @UI.lineItem: [ {
+    position: 100 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 100 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Product Old ID'
+  @UI.lineItem: [{ criticality: 'CritiProductOldID' }]
+  ProductOldID;
+
+  @UI.lineItem: [ {
+    position: 110 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 110 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Product Group'
+  @UI.lineItem: [{ criticality: 'CritiProductGroup' }]
+  ProductGroup;
+
+  @UI.lineItem: [ {
+    position: 120 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 120 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Net Weight'
+  NetWeight;
+
+  @UI.lineItem: [ {
+    position: 130 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 130 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Wherehouse Storage Condition'
+  WarehouseStorageCondition;
+
+  @UI.lineItem: [ {
+    position: 140 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 140 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Material Category'
+  @UI.lineItem: [{ criticality: 'CritiMaterialCategory' }]
+  MaterialCategory;
+
+  @UI.lineItem: [ {
+    position: 150 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 150 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Country Of Origin'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_COUNTRYOFORIGINVH', element: 'CountryOfOrigin' }}]
+  @UI.lineItem: [{ criticality: 'CritiCountryOfOrigin' }]
+  CountryOfOrigin;
+
+  @UI.lineItem: [ {
+    position: 160 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 160 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'ProdIntl Trade Classification'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODLNTTRDCLASSIVH', element: 'ProdIntlTradeClassification' }}]
+  @UI.lineItem: [{ criticality: 'CritiProdIntlTradeClassi' }]
+  ProdIntlTradeClassification;
+
+  //  @UI.lineItem: [ {
+  //    position: 120 ,
+  //    importance: #MEDIUM,
+  //    label: ''
+  //  } ]
+  //  @UI.identification: [ {
+  //    position: 120 ,
+  //    label: ''
+  //  } ]
+  //  @EndUserText.label: 'product Standard ID'
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODUCTSTANDARDIDVH', element: 'ProductStandardID' }}]
+  //  @UI.lineItem: [{ criticality: 'CriticalityCode' }]
+  //  ProductStandardID;
+
+  @UI.lineItem: [ {
+    position: 170 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 170 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'International Artical Number'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_INTERNAARTICLENMCATVH', element: 'InternationalArticleNumberCat' }}]
+  @UI.lineItem: [{ criticality: 'CritiInternationalArticleNum' }]
+  InternationalArticleNumberCat;
+
+  @UI.lineItem: [ {
+    position: 180 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 180 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Product Description'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_PRODUCTDESCRIPTIONVH', element: 'ProductDescription' }}]
+  @UI.lineItem: [{ criticality: 'CritiProductDescription' }]
+  ProductDescription;
+
+  @UI.lineItem: [ {
+    position: 190 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 190 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Alternative Unit'
+  AlternativeUnit;
+
+  @UI.lineItem: [ {
+    position: 200 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 200 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Quantity Numerator'
+  QuantityNumerator;
+
+  @UI.lineItem: [ {
+    position: 210 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 210 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Quantity Denominator'
+  QuantityDenominator;
+
+  @UI.lineItem: [ {
+    position: 220 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 220 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Product Volume'
+  ProductVolume;
+
+  @UI.lineItem: [ {
+    position: 230 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 230 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Volume Unit'
+  VolumeUnit;
+
+  @UI.lineItem: [ {
+    position: 240 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 240 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Gross Weight'
+  GrossWeight;
+
+  @UI.lineItem: [ {
+    position: 250 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 250 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Weight Unit'
+  WeightUnit;
+
+  @UI.lineItem: [ {
+    position: 260 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 260 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Global Trade Item Number'
+  GlobalTradeItemNumber;
+
+  @UI.lineItem: [ {
+    position: 270 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 270 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Global Trade Item Number Category'
+  GlobalTradeItemNumberCategory;
+
+  @UI.lineItem: [ {
+    position: 280 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 280 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Unit Specific Product Length'
+  UnitSpecificProductLength;
+
+  @UI.lineItem: [ {
+    position: 290 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 290 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Unit Specific  Product Width'
+  UnitSpecificProductWidth;
+
+  @UI.lineItem: [ {
+    position: 300 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 300 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Unit Specific Product Height'
+  UnitSpecificProductHeight;
+
+  @UI.lineItem: [ {
+    position: 310 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 310 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Product Measurement Unit'
+  ProductMeasurementUnit;
+
+  @UI.lineItem: [ {
+    position: 320 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 320 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Base Unit'
+  @UI.lineItem: [{ criticality: 'CritiBaseUnit' }]
+  BaseUnit;
+
+  @UI.lineItem: [ {
+    position: 330 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 330 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Profit Center'
+  ProfitCenter;
+
+  @UI.lineItem: [ {
+    position: 340 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 340 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Serial Number Profile'
+  SerialNumberProfile;
+
+  @UI.lineItem: [ {
+    position: 350 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 350
+  } ]
+  @EndUserText.label: 'Hazardous Product'
+  HazardousProduct;
+
+  @UI.lineItem: [ {
+    position: 360 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 360
+  } ]
+  @EndUserText.label: 'Sales Measure Unit'
+  SalesMeasureUnit;
+
+  @UI.lineItem: [ {
+    position: 370 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 370
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 01'
+  ProductHasAttributeID01;
+
+  @UI.lineItem: [ {
+    position: 380 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 340
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 02'
+  ProductHasAttributeID02;
+
+  @UI.lineItem: [ {
+    position: 390 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 390
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 03'
+  ProductHasAttributeID03;
+
+  @UI.lineItem: [ {
+    position: 400 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 400
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 04'
+  ProductHasAttributeID04;
+
+  @UI.lineItem: [ {
+    position: 410 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 410
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 05'
+  ProductHasAttributeID05;
+
+  @UI.lineItem: [ {
+    position: 420 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 420
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 06'
+  ProductHasAttributeID06;
+
+  @UI.lineItem: [ {
+    position: 430 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 430
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 07'
+  ProductHasAttributeID07;
+
+  @UI.lineItem: [ {
+    position: 440 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 440
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 08'
+  ProductHasAttributeID08;
+
+  @UI.lineItem: [ {
+    position: 450 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 450
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 09'
+  ProductHasAttributeID09;
+
+  @UI.lineItem: [ {
+    position: 460 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 460
+  } ]
+  @EndUserText.label: 'Product Has Attribute ID 10'
+  ProductHasAttributeID10;
+
+  @UI.lineItem: [ {
+    position: 470 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 470
+  } ]
+  @EndUserText.label: 'Size conversion ID'
+  //  @UI.lineItem: [{ criticality: 'CriticalityCode' }]
+  SizeConversionId;
+
+  @UI.lineItem: [ {
+    position: 480 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 480 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Brand ID'
+  @UI.lineItem: [{ criticality: 'CritiBrandID' }]
+  BrandID;
+
+  @UI.lineItem: [ {
+    position: 490 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 490 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Season year'
+  SeasonYear;
+
+  @UI.lineItem: [ {
+    position: 500 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 500 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Season'
+  Season;
+
+  @UI.lineItem: [ {
+    position: 510 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 510 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Collection'
+  Collection_;
+
+  @UI.lineItem: [ {
+    position: 520 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 520 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Theme'
+  Theme;
+
+  @UI.lineItem: [ {
+    position: 530 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 530 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Fashion Attribute 1'
+  FashionAttribute1;
+
+  @UI.lineItem: [ {
+    position: 540 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 540 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Fashion Attribute 2'
+  FashionAttribute2;
+
+  @UI.lineItem: [ {
+    position: 550 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 550 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Fashion Attribute 3'
+  FashionAttribute3;
+
+  @UI.lineItem: [ {
+    position: 560 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 560 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Classification data attribute 1'
+  ClassificationDataAttribute1;
+
+  @UI.lineItem: [ {
+    position: 570 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 570 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Classification data attribute 2'
+  ClassificationDataAttribute2;
+
+  @UI.lineItem: [ {
+    position: 580 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 580 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Classification data attribute 3'
+  ClassificationDataAttribute3;
+
+  @UI.lineItem: [ {
+    position: 590 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 590 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Classification data attribute 4'
+  ClassificationDataAttribute4;
+
+  @UI.lineItem: [ {
+    position: 600 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 600 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Classification data attribute 5'
+  ClassificationDataAttribute5;
+
+  @UI.lineItem: [ {
+    position: 610 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 610 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Color characteristic'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_COLORCHARACTERISTICVH', element: 'ColorCharacteristic' }}]
+  @UI.lineItem: [{ criticality: 'CritiColorCharacteristic' }]
+  ColorCharacteristic;
+
+  @UI.lineItem: [ {
+    position: 620 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 620 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Size Characteristic'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_SIZECHARACTERISTICVH', element: 'SizeCharacteristic' }}]
+  @UI.lineItem: [{ criticality: 'CritiSizeCharacteristic' }]
+  SizeCharacteristic;
+
+  @UI.lineItem: [ {
+    position: 630 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 630
+  } ]
+  @EndUserText.label: 'Color char. code'
+  ColorCharCode;
+
+  @UI.lineItem: [ {
+      position: 640 ,
+      importance: #MEDIUM
+    } ]
+  @UI.identification: [ {
+    position: 640
+  } ]
+  @EndUserText.label: 'Size char. code'
+  SizeCharCode;
+
+  //    @UI.lineItem: [ {
+  //      position: 650 ,
+  //      importance: #MEDIUM,
+  //      label: ''
+  //    } ]
+  //    @UI.identification: [ {
+  //      position: 650 ,
+  //      label: ''
+  //    } ]
+  //  @EndUserText.label: 'Vendor Product Number'
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_VENDORPRODUCTNUMBERVH', element: 'VendorProductNumber' }}]
+  //  @UI.lineItem: [{ criticality: 'CriticalityCode' }]
+  //  VendorProductNumber;
+
+  //  @UI.lineItem: [ {
+  //    position: 610 ,
+  //    importance: #MEDIUM,
+  //    label: ''
+  //  } ]
+  //  @UI.identification: [ {
+  //    position: 610 ,
+  //    label: ''
+  //  } ]
+  //  @EndUserText.label: 'Supplier id'
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_SUPPLIERIDVH', element: 'SupplierId' }}]
+  //  @UI.lineItem: [{ criticality: 'CriticalityCode' }]
+  //  SupplierId;
+
+  @UI.lineItem: [ {
+    position: 650 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 650 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Cost Price'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_C_MDA_MAT_BRAND', element: 'CostPrice' }}]
+  @UI.lineItem: [{ criticality: 'CritiCostPrice' }]
+  CostPrice;
+
+  @UI.lineItem: [ {
+    position: 660 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 660 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Currency'
+  CurrencyKey;
+
+  @UI.lineItem: [ {
+    position: 670 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 670 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Purchasing Organisation'
+  PurchasingOrganisation;
+
+  @UI.lineItem: [ {
+    position: 680 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 680
+  } ]
+  @EndUserText.label: 'Processing status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_STATUSVH', element: 'ProcessingStatus' }}]
+  ProcessingStatus;
+
+  @UI.lineItem: [ {
+    position: 690 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 690
+  } ]
+  @EndUserText.label: 'Processing status Text'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_STATUSVH', element: 'ProcessingStatus' }}]
+  ProcessingStatusText;
+
+  @UI.lineItem: [ {
+    position: 700 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 700 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Processed date'
+  ProcesseDate;
+
+  @UI.lineItem: [ {
+    position: 710 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 710 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Processed time'
+  ProcessedTime;
+
+  @UI.lineItem: [ {
+    position: 720 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 720 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Header date and time'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_HDRDDATETIMEVH', element: 'HeaderDateAandTime' }}]
+  HeaderDateandTime;
+
+  //  @UI.lineItem: [ {
+  //    position: 690 ,
+  //    importance: #MEDIUM
+  //  } ]
+  //  @UI.identification: [ {
+  //    position: 690
+  //  } ]
+  //  @EndUserText.label: 'Header version number'
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_HDRVERSIONNUMVH', element: 'HeaderVersionNumber' }}]
+  //  HeaderVersionNumber;
+
+  //  @UI.lineItem: [ {
+  //    position: 700 ,
+  //    importance: #MEDIUM
+  //  } ]
+  //  @UI.identification: [ {
+  //    position: 700
+  //  } ]
+  //  @EndUserText.label: 'File line-item No.'
+  //  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_FILELINEITEMNOVH', element: 'FileLineItemNo' }}]
+  //  FileLineItemNo;
+
+  @UI.lineItem: [ {
+    position: 730 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 730 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'Generic Material number'
+  GenericMaterialNumber;
+
+  @UI.lineItem: [ {
+    position: 740 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 740
+  } ]
+  @EndUserText.label: 'Configuration class'
+  @UI.lineItem: [{ criticality: 'CritiConfigurationClass' }]
+  ConfigurationClass;
+
+  @UI.lineItem: [ {
+    position: 750 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 750
+  } ]
+  @EndUserText.label: 'Configuration class type'
+  @UI.lineItem: [{ criticality: 'CritiConfigurationClassType' }]
+  ConfigurationClassType;
+
+  @UI.lineItem: [ {
+    position: 760 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 760 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'ATI Color characteristic'
+  AtiColorCharacteristic;
+
+  @UI.lineItem: [ {
+    position: 770 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 770 ,
+    label: ''
+  } ]
+  @EndUserText.label: 'ATI Size Characteristic'
+  AtiSizeCharacteristic;
+
+  @UI.lineItem: [ {
+    position: 780 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 780
+  } ]
+  @EndUserText.label: 'ATI Color char. code'
+  AtiColorCharCode;
+
+  @UI.lineItem: [ {
+    position: 790 ,
+    importance: #MEDIUM
+  } ]
+  @UI.identification: [ {
+    position: 790
+  } ]
+  @EndUserText.label: 'ATI Size char. code'
+  ATISizeCharCode;
+
+  @UI.lineItem: [ {
+    position: 800 ,
+    importance: #MEDIUM,
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 800
+  } ]
+  @EndUserText.label: 'ATI VPN'
+  AtiVpn;
+
+  @UI.hidden: true
+  CritiCountryOfOrigin;
+  @UI.hidden: true
+  CritiProductOldID;
+  @UI.hidden: true
+  CritiProductGroup;
+  @UI.hidden: true
+  CritiMaterialCategory;
+  @UI.hidden: true
+  CritiProdIntlTradeClassi;
+  @UI.hidden: true
+  CritiProductStandardID;
+  @UI.hidden: true
+  CritiInternationalArticleNum;
+  @UI.hidden: true
+  CritiProductDescription;
+  @UI.hidden: true
+  CritiBaseUnit;
+  @UI.hidden: true
+  CritiBrandID;
+  @UI.hidden: true
+  CritiColorCharacteristic;
+  @UI.hidden: true
+  CritiSizeCharacteristic;
+  @UI.hidden: true
+  CritiVendorProductNumber;
+  @UI.hidden: true
+  CritiSupplierId;
+  @UI.hidden: true
+  CritiCostPrice;
+  @UI.hidden: true
+  CritiConfigurationClass;
+  @UI.hidden: true
+  CritiConfigurationClassType;
+}

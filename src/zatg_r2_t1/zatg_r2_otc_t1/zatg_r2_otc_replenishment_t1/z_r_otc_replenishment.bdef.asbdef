@@ -1,0 +1,16 @@
+managed implementation in class zbp_r_otc_replenishment unique;
+strict;
+
+define behavior for Z_R_OTC_REPLENISHMENT //alias <alias_name>
+with unmanaged save
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) Language;
+  create;
+  update;
+  delete;
+
+  static action LoadExcelContent parameter Z_A_CA_FILE_INFO result [0..*] Z_A_MDM_PRODREG_DNLD_RSLT;
+}

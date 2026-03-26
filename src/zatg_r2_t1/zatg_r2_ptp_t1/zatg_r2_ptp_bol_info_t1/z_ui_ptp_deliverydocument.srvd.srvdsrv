@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Delivery Document'
+define service Z_UI_PTP_DELIVERYDOCUMENT {
+  expose Z_C_PTP_DELIVERYDOCUMENT as DeliveryDocument;
+}

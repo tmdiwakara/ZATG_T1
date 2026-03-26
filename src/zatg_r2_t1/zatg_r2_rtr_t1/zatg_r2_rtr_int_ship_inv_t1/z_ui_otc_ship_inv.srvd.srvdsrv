@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for shipment'
+define service Z_UI_OTC_SHIP_INV {
+  expose Z_C_SHIP_INV as shipment;
+}

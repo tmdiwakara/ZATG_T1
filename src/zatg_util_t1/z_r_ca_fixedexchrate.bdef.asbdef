@@ -1,0 +1,31 @@
+managed implementation in class zbp_r_ca_fixedexchrate unique;
+strict ( 2 );
+
+define behavior for Z_R_CA_FIXEDEXCHRATE //alias <alias_name>
+persistent table zca_mfer
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field ( readonly : update ) season, FromCurrency, ToCurrency, ValidFromDate;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+validation check_entries on save {create;}
+
+  mapping for zca_mfer
+    {
+      season        = fsh_season;
+      FromCurrency  = fcurr;
+      ToCurrency    = tcurr;
+      ValidFromDate = gdatu;
+      Exch_rate     = kursp;
+      ValidToDate   = bisdat;
+      CreatedBy     = created_by;
+      CreatedAt     = created_at;
+      LastChangedBy = last_changed_by;
+      LastChangedAt = last_changed_at;
+    }
+}

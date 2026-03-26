@@ -1,0 +1,47 @@
+managed implementation in class zcl_bp_refx_approvalmatrx_fapp unique;
+strict;
+with draft;
+
+define behavior for Z_R_REFX_APPROVALMATRIX_FAPP alias AppMatrx
+persistent table zre_serv_wf
+draft table zre_serv_wf_f_d
+lock master total etag LastChangedBy
+authorization master ( instance )
+{
+  field ( readonly : update )
+  Bukrs,
+  ContractType,
+  Condtype,
+  ApprLevel;
+
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  field ( mandatory : create ) Bukrs, ContractType, ApprLevel;
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+  draft action Activate optimized;
+  draft action Discard;
+
+  mapping for zre_serv_wf
+    {
+      Bukrs         = BUKRS;
+      ContractType  = CONTRACT_TYPE;
+      Condtype      = CONDTYPE;
+      ApprLevel     = APPR_LEVEL;
+      LimitMin      = LIMIT_MIN;
+      LimitMax      = LIMIT_MAX;
+      Localcurr     = LOCALCURR;
+      User1         = USER1;
+      CreatedBy     = CREATED_BY;
+      CreatedAt     = CREATED_AT;
+      LastChangedBy = LAST_CHANGED_BY;
+      LastChangedAt = LAST_CHANGED_AT;
+    }
+
+}

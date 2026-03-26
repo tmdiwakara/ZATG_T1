@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for return'
+define service Z_UI_OTC_RETURN {
+  expose Z_C_OTC_RETURN as return;
+}

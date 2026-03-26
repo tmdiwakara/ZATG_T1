@@ -1,0 +1,5 @@
+CLASS zcl_cs01_user_status_upd DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_i_cs01_user_status_upd.
+ENDCLASS.
+
+CLASS zcl_cs01_user_status_upd IMPLEMENTATION.
+ENDCLASS.

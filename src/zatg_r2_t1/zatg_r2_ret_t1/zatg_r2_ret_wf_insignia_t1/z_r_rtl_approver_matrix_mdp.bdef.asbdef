@@ -1,0 +1,31 @@
+managed implementation in class zcl_bp_rtl_approver_matrix_mdp unique;
+strict ( 2 );
+
+define behavior for Z_R_RTL_APPROVER_MATRIX_MDP alias ApproverMatrix
+persistent table zrtl_event_appr
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) UserId;
+  field ( readonly ) UserName, Level1Approver1Name, Level1Approver2Name, Level1Approver3Name, Level2Approver1Name, Level2Approver2Name, Level2Approver3Name,
+  Createdat, Createdby, CreatedbyName, Lastchangedat, Lastchangedby, LastchangedbyName;
+
+  create;
+  update;
+  delete;
+
+  mapping for zrtl_event_appr
+    {
+      UserId          = user_id;
+      Level1Approver1 = level1_appr1;
+      Level1Approver2 = level1_appr2;
+      Level1Approver3 = level1_appr3;
+      Level2Approver1 = level2_appr1;
+      Level2Approver2 = level2_appr2;
+      Level2Approver3 = level2_appr3;
+      Createdby       = createdby;
+      Createdat       = createdat;
+      Lastchangedby   = lastchangedby;
+      Lastchangedat   = lastchangedat;
+    }
+}

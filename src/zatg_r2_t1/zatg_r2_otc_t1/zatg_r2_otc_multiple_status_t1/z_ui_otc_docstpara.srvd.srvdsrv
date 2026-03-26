@@ -1,0 +1,4 @@
+define service Z_UI_OTC_DOCSTPARA {
+  expose Z_C_OTC_DOCSTPARA_S as ParametersForDocAll;
+  expose Z_C_OTC_DOCSTPARA as ParametersForDocume;
+}

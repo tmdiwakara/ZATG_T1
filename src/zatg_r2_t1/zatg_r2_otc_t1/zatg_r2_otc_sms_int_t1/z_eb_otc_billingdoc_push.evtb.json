@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for billing doc push",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P0402E7188875E84E63B511F007FE5700",
+  "producerVersion": "0001",
+  "boName": "ZBILLINGDOC",
+  "boOperation": "SendBillingDoc",
+  "producerType": "com.atg.event.ZBILLINGDOC.SendBillingDoc.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_BILLING_DOC_PUSH",
+      "entityEventName": "SENDBILLINGDOC"
+    }
+  ]
+}

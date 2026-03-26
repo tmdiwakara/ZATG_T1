@@ -1,0 +1,79 @@
+managed implementation in class ZCL_BP_R_EWM_COMMINV unique;
+strict;
+
+define behavior for Z_R_EWM_COMMINV alias ComInv
+persistent table zewmcomminv
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   InvoiceNo,
+   InvoiceDate,
+   SeqNo;
+//   BoeNum;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   InvoiceNo,
+   InvoiceDate,
+   SeqNo;
+//   BoeNum;
+
+
+  create;
+  update;
+  delete;
+
+  static action CheckAndCreateInv deep parameter Z_A_EWM_DELV_INPUT result [0..*] Z_A_EWM_INVOICE_OUT;
+  static action Printforms parameter z_a_ewm_form_input result[1] z_a_ewm_form_output;
+
+  mapping for ZEWMCOMMINV
+  {
+    InvoiceNo = invoice_no;
+    InvoiceDate = invoice_date;
+    SeqNo = seq_no;
+    BoeNum = boe_num;
+    ShipperName = shipper_name;
+    ShipperAddr = shipper_addr;
+    ConsigneeName = consignee_name;
+    ConsigneeAddrs = consignee_addrs;
+    Contact = contact;
+    ContactNo = contact_no;
+    Shipto = shipto;
+    Incoterm = incoterm;
+    ReforderNo = reforder_no;
+    Article = article;
+    ArticleDesc = article_desc;
+    Vpn = vpn;
+    ProdRegNo = prod_reg_no;
+    Coo = coo;
+    Brand = brand;
+    ExportHscode = export_hscode;
+    ImportHscode = import_hscode;
+    HscodeDescEn = hscode_desc_en;
+    HscodeDescAr = hscode_desc_ar;
+    Barcode = barcode;
+    Qty = qty;
+    SumQty = sum_qty;
+    UnitPrice = unit_price;
+    TotalValAed = total_val_aed;
+    SumValAed = sum_val_aed;
+    Curr = curr;
+    TotWeight = tot_weight;
+    TotCarton = tot_carton;
+    TotPiece = tot_piece;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

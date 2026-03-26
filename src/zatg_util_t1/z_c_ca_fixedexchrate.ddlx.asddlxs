@@ -1,0 +1,79 @@
+@Metadata.layer: #CORE
+annotate view Z_C_CA_FIXEDEXCHRATE with
+{
+  @UI.facet: [
+    {
+      id: 'HeaderInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'Header Information',
+      position: 10,
+      targetQualifier: 'HeaderGroup'
+    },
+     {
+     id: 'SysInfo',
+      purpose: #STANDARD,
+      type: #FIELDGROUP_REFERENCE,
+      label: 'System Information',
+      position: 20,
+      targetQualifier: 'SysGroup'
+    }
+    ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @EndUserText.label: 'Season'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_PTP_F4_SEASON', element: 'season'}, useForValidation: true }]
+  season;
+
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.selectionField: [{ position: 20 }]
+  @EndUserText.label: 'From Currency'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_PTP_FSH_CURRENCY', element: 'Waers'}, useForValidation: true }]
+  FromCurrency;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'To Currency'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_PTP_FSH_CURRENCY', element: 'Waers'}, useForValidation: true }]
+  ToCurrency;
+
+  @UI.lineItem: [{ position: 40 }]
+  @EndUserText.label: 'Exchange Rate'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  Exch_rate;
+
+  @UI.lineItem: [{ position: 50 }]
+  @EndUserText.label: 'Valid From Date'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  ValidFromDate;
+
+  @UI.lineItem: [{ position: 60 }]
+  @EndUserText.label: 'Valid To Date'
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 60 }]
+  ValidToDate;
+
+  @UI.lineItem: [{ position: 70 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  CreatedBy;
+
+  @UI.lineItem: [{ position: 80 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  CreatedAt;
+
+  @UI.lineItem: [{ position: 90 }]
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  LastChangedBy;
+
+  @UI.lineItem: [{ position: 100 }]
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  LastChangedAt;
+}

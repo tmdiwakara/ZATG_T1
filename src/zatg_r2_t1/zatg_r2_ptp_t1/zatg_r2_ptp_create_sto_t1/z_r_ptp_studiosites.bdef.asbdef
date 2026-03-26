@@ -1,0 +1,50 @@
+managed implementation in class ZCL_BP_R_PTP_PARAM_SITES unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_PTP_STUDIOSITES alias StudioSites
+persistent table zptp_param_sites
+//draft table ZPTP_PARAM_SITED
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   CompanyCode,
+   PurchOrg,
+   StoreLocID,
+   StudioLocID;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   CompanyCode,
+   PurchOrg,
+   StoreLocID,
+   StudioLocID;
+
+
+  create;
+  update;
+  delete;
+
+
+  mapping for ZPTP_PARAM_SITES
+  {
+    CompanyCode = company_code;
+    PurchOrg = purch_org;
+    StoreLocID = store_loc_id;
+    StudioLocID = studio_loc_id;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

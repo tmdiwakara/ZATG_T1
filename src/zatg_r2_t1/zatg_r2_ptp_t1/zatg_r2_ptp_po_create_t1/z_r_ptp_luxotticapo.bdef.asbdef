@@ -1,0 +1,18 @@
+managed implementation in class zcl_bp_r_ptp_luxotticapo unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_LuxotticaPO alias LuxotticaPurchaseOrder //alias <alias_name>
+with unmanaged save
+//persistent table ekko
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+ field ( readonly ) PurchaseOrder;
+//  create;
+//  update;
+//  delete;
+
+  static action CreatePurchOrder deep parameter Z_A_PTP_LuxotticaFileIn result [0..*] Z_A_PTP_LuxotticaFileOut;
+
+}

@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event binding for delivery push notification",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P3768FA8C31BC99619F4A8F808CBC0827",
+  "producerVersion": "0001",
+  "boName": "ZDELIVERY",
+  "boOperation": "SendDelivery",
+  "producerType": "com.atg.event.ZDELIVERY.SendDelivery.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_DELIVERY_PUSH",
+      "entityEventName": "SENDDELIVERY"
+    }
+  ]
+}

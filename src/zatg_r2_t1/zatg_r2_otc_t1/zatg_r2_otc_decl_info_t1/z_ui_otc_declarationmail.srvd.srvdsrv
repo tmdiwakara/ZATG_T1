@@ -1,0 +1,5 @@
+define service Z_UI_OTC_DECLARATIONMAIL {
+  expose Z_C_OTC_DECLARATIONMAIL_S as DeclarationEmailAll;
+  expose Z_C_OTC_DECLARATIONMAIL   as DeclarationEmails;
+  expose Z_C_OTC_MNGDECLMAIL       as MangDeclEmails;
+}

@@ -1,0 +1,62 @@
+managed implementation in class ZCL_BP_OTC_BC_VALIDCRI unique;
+strict ( 2 );
+with draft;
+
+define behavior for Z_R_OTC_BC_VALIDCRI alias BcValid
+persistent table zotc_bc_validcri
+draft table ZOTC_BC_VALIDCRD
+etag master LastChangedAt
+lock master total etag Locallastchangedat
+
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   Lfart,
+   Description,
+   Website,
+   DesCountry,
+   CourierCode;
+
+  field ( readonly )
+   CreatedOn,
+   CreatedBy,
+   Locallastchangedat,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   Lfart,
+   Description,
+   Website,
+   DesCountry,
+   CourierCode;
+
+
+  create;
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZOTC_BC_VALIDCRI
+  {
+    Lfart = lfart;
+    Description = description;
+    Website = website;
+    DesCountry = des_country;
+    CourierCode = courier_code;
+    CourierBp = courier_bp;
+    Status = status;
+    CreatedBy = created_by;
+    CreatedOn = created_on;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    Locallastchangedat = locallastchangedat;
+  }
+}

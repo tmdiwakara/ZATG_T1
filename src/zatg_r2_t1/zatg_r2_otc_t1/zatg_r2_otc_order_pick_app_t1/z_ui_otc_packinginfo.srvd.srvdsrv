@@ -1,0 +1,9 @@
+@EndUserText.label: 'Packing Details for Cloud Packing App'
+define service Z_UI_OTC_PACKINGINFO {
+  expose Z_C_OTC_CLOUDPACKING_ECOMORDER as OrderDetails;
+  expose Z_I_OTC_CLOUDPACKING_DELIVERY  as DeliveryDetails;
+  expose Z_I_OTC_CLOUDPACKING_BILLING   as BillingDetails;
+  expose Z_C_OTC_CLOUDPACKING_ITEM      as ItemDetails;
+  expose Z_I_OTC_CLOUDPACKING_ITEM_VAS  as ItemVASDetails;
+  expose Z_I_OTC_CLOUDPACKING_SHIPPING  as ShippingDetails;
+}

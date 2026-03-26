@@ -1,0 +1,10 @@
+projection;
+strict;
+
+define behavior for Z_C_RTR_CUSTOMER_RECEIPT //alias <alias_name>
+{
+  //use create;
+  //use update;
+  //use delete;
+  use action PrintCstRcptPdf;
+}

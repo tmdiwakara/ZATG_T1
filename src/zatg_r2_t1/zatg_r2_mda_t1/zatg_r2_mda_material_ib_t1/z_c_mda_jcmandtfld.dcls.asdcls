@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_MDA_JCMANDTFLD {
+  grant select on Z_C_MDA_JCMANDTFLD
+  where INHERITING CONDITIONS FROM ENTITY Z_I_MDA_JCMANDTFLD;
+}

@@ -1,0 +1,129 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_MDM_STOCKOWN with
+{
+  @UI: { lineItem: [{ position: 10 }],
+        identification: [{ position: 10 }],
+        selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Material Hierarchy Level 6 Code'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_LEVEL6CODE', element: 'HierarchyLevel6Code' }}]
+  @UI.lineItem: [{ criticality: 'HierarchyLevel6Code' }]
+  HierarchyLevel6Code;
+
+  @UI: { lineItem: [{ position: 20 }],
+        identification: [{ position: 20 }],
+        selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Hierarchy Level 6 Description'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_LEVEL6CODEDES', element: 'HierarchyLevel6Desc' }}]
+  @UI.lineItem: [{ criticality: 'HierarchyLevel6Desc' }]
+  HierarchyLevel6Desc;
+
+  @UI: { lineItem: [{ position: 30 }],
+          identification: [{ position: 30 }],
+          selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Material Hierarchy Top node'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_TOPNODE', element: 'HierarchyTopNode' }}]
+  @UI.lineItem: [{ criticality: 'HierarchyTopNode' }]
+  HierarchyTopNode;
+
+  @UI: { lineItem: [{ position: 40 }],
+        identification: [{ position: 40 }],
+        selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Brand ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_BRANDID', element: 'BrandID' }}]
+  @UI.lineItem: [{ criticality: 'BrandID' }]
+  BrandID;
+
+  @UI: { lineItem: [{ position: 50 }],
+        identification: [{ position: 50 }],
+        selectionField: [{ position: 50 }] }
+  @EndUserText.label: 'Brand Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_BRANDNAME', element: 'BrandName' }}]
+  @UI.lineItem: [{ criticality: 'BrandName' }]
+  BrandName;
+
+  @UI: { lineItem: [{ position: 60 }],
+        identification: [{ position: 60 }],
+        selectionField: [{ position: 60 }] }
+  @EndUserText.label: 'Brand Type'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_BRANDTYP', element: 'BrandType' }}]
+//  @UI.lineItem: [{ criticality: 'BrandType' }]
+  BrandType;
+
+  @UI: { lineItem: [{ position: 70 }],
+        identification: [{ position: 70 }],
+        selectionField: [{ position: 70 }] }
+  @EndUserText.label: 'Location'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_LOCATION', element: 'Location' }}]
+  @UI.lineItem: [{ criticality: 'Location' }]
+  Location;
+
+  @UI: { lineItem: [{ position: 80 }],
+        identification: [{ position: 80 }],
+        selectionField: [{ position: 80 }] }
+  @EndUserText.label: 'Vendor Number'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_VENDOR', element: 'VendorNumber' }}]
+  @UI.lineItem: [{ criticality: 'VendorNumber' }]
+  VendorNumber;
+
+  @UI: { lineItem: [{ position: 90 }],
+        identification: [{ position: 90 }],
+        selectionField: [{ position: 90 }] }
+  @EndUserText.label: 'Vendor Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_VENDORNME', element: 'VendorName' }}]
+  @UI.lineItem: [{ criticality: 'VendorName' }]
+  VendorName;
+
+  @UI: { lineItem: [{ position: 100 }],
+        identification: [{ position: 100 }],
+        selectionField: [{ position: 100 }] }
+  @EndUserText.label: 'Stock Ownership Type'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_STKOWNTYP', element: 'StockOwnershipType' }}]
+  @UI.lineItem: [{ criticality: 'StockOwnershipType' }]
+  StockOwnershipType;
+
+  @UI: { lineItem: [{ position: 110 }],
+        identification: [{ position: 110 }],
+        selectionField: [{ position: 110 }] }
+  @EndUserText.label: 'Cluster Mapping'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_CLUSTERMAP', element: 'ClusterMapping' }}]
+  @UI.lineItem: [{ criticality: 'ClusterMapping' }]
+  ClusterMapping;
+
+  @UI: { lineItem: [{ position: 120 }],
+        identification: [{ position: 120 }],
+        selectionField: [{ position: 120 }] }
+  @EndUserText.label: 'Floor Mapping'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_FLOORMAP', element: 'FloorMapping' }}]
+  @UI.lineItem: [{ criticality: 'FloorMapping' }]
+  FloorMapping;
+
+  @UI: { lineItem: [{ position: 130 }],
+        identification: [{ position: 130 }],
+        selectionField: [{ position: 130 }] }
+  @EndUserText.label: 'User ID'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_USER', element: 'UserID' }}]
+  @UI.lineItem: [{ criticality: 'UserID' }]
+  UserID;
+
+  @UI: { lineItem: [{ position: 140 }],
+        identification: [{ position: 140 }],
+        selectionField: [{ position: 140 }] }
+  @EndUserText.label: 'Created Date'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDM_STOCKOWN_DATE', element: 'CreatedDate' }}]
+  @UI.lineItem: [{ criticality: 'CreatedDate' }]
+  CreatedDate;
+  
+  @UI: { lineItem: [{ position: 150 }]
+//        identification: [{ position: 150 }],
+//        selectionField: [{ position: 150 }] 
+        }
+  @EndUserText.label: 'Valid From'
+  validfrom;
+  
+  @UI: { lineItem: [{ position: 160 }]
+//        identification: [{ position: 160 }],
+//        selectionField: [{ position: 160 }] 
+        }
+  @EndUserText.label: 'Valid To'
+  validto;
+}

@@ -1,0 +1,11 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_OUTBDELIVERY alias OutbDelivery
+{
+  use create;
+  use update;
+  use delete;
+
+  use action pick_and_post_goods_issue external 'PickPostGoodsIssue';
+}

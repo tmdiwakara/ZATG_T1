@@ -1,0 +1,74 @@
+managed with additional save implementation in class ZCL_BP_MDGCRATTACH unique;
+strict;
+with draft;
+
+define behavior for Z_R_MDA_MDGCrAttach_S alias MdgChangeRequestAll
+draft table ZTMDA_CR_ATT_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _MdgChangeRequestAtt { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_MDA_MDGCrAttach alias MdgChangeRequestAtt
+persistent table ZTMDA_CR_ATTACH
+draft table ZTMDA_CR_ATTAC_D
+lock dependent by _MdgChangeRequestAll
+authorization dependent by _MdgChangeRequestAll
+
+{
+  field ( mandatory : create )
+   Model,
+   BoundaryApp,
+   DmsDoctyp,
+   Counter;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   Model,
+   BoundaryApp,
+   DmsDoctyp,
+   Counter;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyMdgChangeRequestAtt parameter Z_A_MDA_CopyMDGCrAttach [1];
+
+  mapping for ZTMDA_CR_ATTACH
+  {
+    Model = MODEL;
+    BoundaryApp = BOUNDARY_APP;
+    DmsDoctyp = DMS_DOCTYP;
+    Counter = COUNTER;
+    BoundaryLbl = BOUNDARY_LBL;
+    Mandatory = MANDATORY;
+    NamingKey = NAMING_KEY;
+    Entity    = ENTITY;
+    Prefix    = PREFIX;
+  }
+
+  association _MdgChangeRequestAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

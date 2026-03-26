@@ -1,0 +1,28 @@
+managed implementation in class zcl_bp_ptp_pir_forecast unique;
+strict;
+
+define behavior for Z_R_PTP_PIR_FORECAST alias PIR
+persistent table zpir_forecast
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Plant, Product, PeriodType, Period;
+  create;
+  update;
+  delete;
+
+  static action GeneratePIR parameter Z_A_PTP_GENERATEPIR_PARAM;
+
+  mapping for zpir_forecast
+    {
+      Plant           = werks;
+      PeriodType      = entli;
+      Product         = matnr;
+      Period          = perxx;
+      PlannedQuantity = menge;
+      Createdat       = createdat;
+      Createdby       = createdby;
+      Lastchangedat   = lastchangedat;
+      Lastchangedby   = lastchangedby;
+    }
+}

@@ -1,0 +1,137 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material Assortment',
+    typeNamePlural: 'Material Assortments'
+  }
+}
+annotate view Z_C_MDA_MATERIAL_ASSORTMENT with
+{
+  
+  @UI: { lineItem: [{ position: 10 }],
+          identification: [{ position: 10 }],
+          selectionField: [{ position: 10 }] }
+  @EndUserText.label: 'Material'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_materialVH', element: 'Material' }}]
+  @UI.lineItem: [{ criticality: 'Material' }]
+  Material;
+
+  @UI: { lineItem: [{ position: 20 }],
+         identification: [{ position: 20 }],
+         selectionField: [{ position: 20 }] }
+  @EndUserText.label: 'Assortment'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_assortmentVH', element: 'Assortment' }}]
+  @UI.lineItem: [{ criticality: 'Assortment' }]
+  Assortment;
+  
+  @UI: { lineItem: [{ position: 30 }],
+         identification: [{ position: 30 }],
+         selectionField: [{ position: 30 }] }
+  @EndUserText.label: 'Assortment Module'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_assortmoduVH', element: 'AssortmentModule' }}]
+  @UI.lineItem: [{ criticality: 'AssortmentModule' }]
+  AssortmentModule;
+
+  @UI: { lineItem: [{ position: 40 }],
+         identification: [{ position: 40 }],
+         selectionField: [{ position: 40 }] }
+  @EndUserText.label: 'Module Description'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_mouledescrVH', element: 'ModuleDescription' }}]
+  @UI.lineItem: [{ criticality: 'ModuleDescription' }]
+  ModuleDescription;
+  
+  @UI: { lineItem: [{ position: 50 }],
+         identification: [{ position: 50 }],
+         selectionField: [{ position: 50 }] }
+  @EndUserText.label: 'Vendor Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_vendornameVH', element: 'ExtConceVendorNme' }}]
+  @UI.lineItem: [{ criticality: 'ExtConceVendorNme' }]
+  ExtConceVendorNme;
+
+  @UI: { lineItem: [{ position: 60 }],
+         identification: [{ position: 60 }],
+         selectionField: [{ position: 60 }] }
+  @EndUserText.label: 'Brand Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_brandnameVH', element: 'BrandName' }}]
+  @UI.lineItem: [{ criticality: 'BrandName' }]
+  BrandName;
+  
+  @UI: { lineItem: [{ position: 70 }],
+         identification: [{ position: 70 }],
+         selectionField: [{ position: 70 }] }
+  @EndUserText.label: 'Inventory CheckBox'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_inchboxVH', element: 'InventoryCheckBox' }}]
+  @UI.lineItem: [{ criticality: 'InventoryCheckBox' }]
+  InventoryCheckBox;
+
+  @UI: { lineItem: [{ position: 80 }],
+         identification: [{ position: 80 }],
+         selectionField: [{ position: 80 }] }
+  @EndUserText.label: 'Type Of Listing'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_typlistingVH', element: 'TypeOfListing' }}]
+  @UI.lineItem: [{ criticality: 'TypeOfListing' }]
+  TypeOfListing;
+  
+  @UI: { lineItem: [{ position: 90 }],
+         identification: [{ position: 90 }],
+         selectionField: [{ position: 90 }] }
+  @EndUserText.label: 'Listing Procedures'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_listprocedVH', element: 'ListingProcedures' }}]
+  @UI.lineItem: [{ criticality: 'ListingProcedures' }]
+  ListingProcedures;
+
+  @UI: { lineItem: [{ position: 100 }],
+         identification: [{ position: 100 }],
+         selectionField: [{ position: 100 }] }
+  @EndUserText.label: 'Valid From'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_validfromVH', element: 'ValidFrom' }}]
+  @UI.lineItem: [{ criticality: 'ValidFrom' }]
+  ValidFrom;
+
+  @UI: { lineItem: [{ position: 110 }],
+         identification: [{ position: 110 }],
+         selectionField: [{ position: 110 }] }
+  @EndUserText.label: 'Valid To'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_validtoVH', element: 'ValidTo' }}]
+  @UI.lineItem: [{ criticality: 'ValidTo' }]
+  ValidTo;
+
+  @UI: { lineItem: [{ position: 120 }],
+         identification: [{ position: 120 }],
+         selectionField: [{ position: 120 }] }
+  @EndUserText.label: 'Processing Status'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_processtatVH', element: 'ProcessingStatus' }}]
+  @UI.lineItem: [{ criticality: 'ProcessingStatus' }]
+  ProcessingStatus;
+
+  @UI: { lineItem: [{ position: 130 }],
+         identification: [{ position: 130 }],
+         selectionField: [{ position: 130 }] }
+  @EndUserText.label: 'Processing Time'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_procestimeVH', element: 'ProcessingTime' }}]
+  @UI.lineItem: [{ criticality: 'ProcessingTime' }]
+  ProcessingTime;
+
+  @UI: { lineItem: [{ position: 140 }],
+         identification: [{ position: 140 }],
+         selectionField: [{ position: 140 }] }
+  @EndUserText.label: 'Processing Date'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_procesdateVH', element: 'ProcessingDate' }}]
+  @UI.lineItem: [{ criticality: 'ProcessingDate' }]
+  ProcessingDate;
+
+  @UI: { lineItem: [{ position: 150 }],
+         identification: [{ position: 150 }],
+         selectionField: [{ position: 150 }] }
+  @EndUserText.label: 'User Name'
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'Z_I_MDA_matassort_procesuserVH', element: 'UserId' }}]
+  @UI.lineItem: [{ criticality: 'UserId' }]
+  UserId;
+
+  @UI.hidden: true
+  Vendor;
+  
+  @UI.hidden: true
+  FileType;
+
+}

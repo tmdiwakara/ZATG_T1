@@ -1,0 +1,28 @@
+managed implementation in class zcl_bp_rtr_paymnt_file unique;
+strict ( 2 );
+
+define behavior for Z_R_RTR_PAYMNT_FILE //alias <alias_name>
+persistent table zrtr_pymnt_file
+lock master
+authorization master ( instance )
+{
+
+  field ( readonly : update ) BankName, SequenceNumber;
+  field ( readonly ) CreatedAt, CreatedBy, LastChangedAt, LastChangedBy;
+
+  create;
+  update;
+  delete;
+
+  mapping for zrtr_pymnt_file
+    {
+      BankName       = Bank_Key;
+      SequenceNumber = FILE_SEQ_NO;
+      DataType       = TYPE;
+      DataText       = TEXT;
+      CreatedAt      = created_at;
+      CreatedBy      = created_by;
+      LastChangedAt  = last_changed_at;
+      LastChangedBy  = last_changed_by;
+    }
+}

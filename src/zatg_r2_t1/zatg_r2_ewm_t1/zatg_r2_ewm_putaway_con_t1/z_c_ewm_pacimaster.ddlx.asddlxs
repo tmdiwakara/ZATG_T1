@@ -1,0 +1,63 @@
+@Metadata.layer: #CORE
+annotate entity Z_C_EWM_PACIMASTER with
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  }, {
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+
+  @UI.lineItem: [{ position: 10 }]
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+  ArticleHierarchyLevel;
+
+  @UI.lineItem: [{ position: 20 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+  ArticleHierarchy;
+
+  @UI.lineItem: [{ position: 30 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 30 }]
+  @UI.selectionField: [{ position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_PlantStdVH', element: 'Plant' } }]
+  Site;
+
+  @UI.lineItem: [{ position: 40 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 40 }]
+  @UI.selectionField: [{ position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_Brand', element: 'Brand' } }]
+  Brand;
+
+  @UI.lineItem: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 50 }]
+  PutawayControl;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+  CreatedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+  LastChangedAt;
+
+}

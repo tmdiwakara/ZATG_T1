@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_OTC_ORDPAYITM_S alias OrderPaymentItemAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _OrderPaymentItemDet { create; with draft; }
+}
+
+define behavior for Z_C_OTC_ORDPAYITM alias OrderPaymentItemDet
+
+{
+  use update;
+  use delete;
+
+  use action CopyOrderPaymentItemDet;
+
+  use association _OrderPaymentItemAll { with draft; }
+}

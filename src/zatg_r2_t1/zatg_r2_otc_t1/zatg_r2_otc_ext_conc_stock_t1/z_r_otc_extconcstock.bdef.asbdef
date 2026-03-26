@@ -1,0 +1,15 @@
+managed with additional save implementation in class ZCL_BP_OTC_EXTCONCSTOCK unique;
+strict;
+
+define behavior for Z_R_OTC_EXTCONCSTOCK alias EXTCONCSTOCK
+with unmanaged save
+//persistent table zotcextconcstock
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) sku, soh, Vendor;
+  create;
+  update;
+  delete;
+}

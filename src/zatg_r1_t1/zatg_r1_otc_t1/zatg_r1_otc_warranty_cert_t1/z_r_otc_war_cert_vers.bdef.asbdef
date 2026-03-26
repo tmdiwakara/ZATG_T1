@@ -1,0 +1,64 @@
+managed implementation in class zbp_r_otc_war_cert_vers unique;
+strict ( 2 );
+
+define behavior for Z_R_OTC_WAR_CERT_VERS //alias <alias_name>
+with unmanaged save
+//persistent table zwarranty_header
+lock master
+authorization master ( instance )
+//early numbering
+late numbering
+//etag master <field_name>
+{
+   field ( readonly )
+   WcertNo,
+   Version;
+
+  create;
+  update;
+  delete;
+
+  action myaction;
+
+  static action CreateWarrantyCertficate parameter Z_A_OTC_WAR_HEAD_CREATE result [1] $self;
+
+  association _item { create; }
+
+  mapping for zotcwcertificate_s {
+   additionaltext = addtext;
+       consultant = consultant;
+      location = location;
+      maincontract = mcontractor;
+      subcontract = scontractor;
+      projectname = project;
+      ourref = our_ref;
+      requiredtext = reqtext;
+      version = version_no;
+      wcertdate = wdate;
+      warrantyedate = wedata;
+      warrantysdate = wsdate;
+      warrantymonths = wmonths;
+}
+  }
+
+
+
+define behavior for Z_I_OTC_WAR_CERT_ITEM_VERS //alias <alias_name>
+with unmanaged save
+//persistent table zwarranty_item
+lock dependent by _Head
+authorization dependent by _Head
+late numbering
+//early numbering
+//etag master <field_name>
+{
+  field ( readonly )
+   WcertNo,
+   DelNo,
+   Item,
+   Version;
+
+//  update;
+  delete;
+  association _Head;
+}

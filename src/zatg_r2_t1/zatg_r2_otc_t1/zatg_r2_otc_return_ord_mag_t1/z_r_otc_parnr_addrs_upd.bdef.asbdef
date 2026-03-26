@@ -1,0 +1,17 @@
+managed implementation in class ZCL_OTC_PARTNER_ADDRS_UPDATE unique;
+strict;
+
+define behavior for Z_R_OTC_PARNR_ADDRS_UPD alias PartnerAddress
+with unmanaged save
+
+//persistent table <???>
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) SalesDocument;
+  field ( readonly : update ) PartnerFunction;
+
+  create;
+  update;
+}

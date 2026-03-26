@@ -1,0 +1,20 @@
+abstract;
+strict ( 2 );
+with hierarchy;
+
+define behavior for Z_A_REFX_CONTRACT with control//alias <alias_name>
+{
+
+ association Condition;
+ association Unit;
+}
+
+define behavior for Z_A_REFX_CONTRACT_CONDITION with control //alias <alias_name>
+{
+association _Contract;
+}
+
+define behavior for Z_A_REFX_CONTRACT_UNIT with control //alias <alias_name>
+{
+association _Contract;
+}

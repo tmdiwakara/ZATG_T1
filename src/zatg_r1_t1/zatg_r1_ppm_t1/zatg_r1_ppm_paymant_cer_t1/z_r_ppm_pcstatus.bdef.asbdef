@@ -1,0 +1,50 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Root view for Payment Cert Status---------*
+*------------------------------------------------------------*
+*CDS Name : Z_R_PPM_PCSTATUS --------------------------------*
+*CDS Description :Behv Root view for Payment Cert Status*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+managed implementation in class ZCL_BP_R_PPM_PCSTATUS unique;
+strict ( 2 );
+//with draft;
+
+define behavior for Z_R_PPM_PCSTATUS alias PCStatus
+persistent table zppm_pcstatus
+//draft table ZPPM_PCSTATUS_D
+etag master LastChangedAt
+lock master
+authorization master( global )
+
+{
+  field ( mandatory : create )
+   PcStatus;
+
+  field ( readonly )
+   CreatedAt,
+   CreatedBy,
+   LocalLastChangedAt,
+   LastChangedAt,
+   LastChangedBy;
+
+  field ( readonly : update )
+   PcStatus;
+
+
+  create;
+  update;
+  delete;
+
+  mapping for ZPPM_PCSTATUS
+  {
+    PcStatus = pc_status;
+    Descr = descr;
+    CreatedBy = created_by;
+    CreatedAt = created_at;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

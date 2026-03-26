@@ -1,0 +1,100 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'DeclarationEmails', 
+    typeNamePlural: 'DeclarationEmailss', 
+    title: {
+      type: #STANDARD, 
+      label: 'Declaration Emails', 
+      value: 'Carrier'
+    }
+  }
+}
+annotate view Z_C_OTC_DECLARATIONMAIL with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyDeclarationEmails', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_OTC_DECLARATIONMAIL', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'Declaration Emails', 
+    position: 1 
+  } ]
+   @Consumption.valueHelpDefinition:
+    [{ distinctValues: true , label: 'Customer', entity: {   name: 'Z_I_OTC_CUSTEMAIL_VH' ,   element: 'Customer'  } ,
+    additionalBinding: [{ localElement: 'CaName' , element: 'BusinessPartnerName1' }]
+  }]
+
+  @Consumption.filter.selectionType: #SINGLE
+  @EndUserText.label: 'Customer'
+  @Consumption.filter.mandatory: true
+  Carrier;
+  
+   @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  CaName;
+  
+
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Email;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  @UI.lineItem: [ {
+    position: 5 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  @UI.lineItem: [ {
+    position: 6 
+  } ]
+  LastChangedBy;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  @UI.lineItem: [ {
+    position: 7 
+  } ]
+  LastChangedAt;
+  
+  @UI.identification: [ {
+    position: 8 
+  } ]
+  @UI.lineItem: [ {
+    position: 8 
+  } ]
+  Active;
+}

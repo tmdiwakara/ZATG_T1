@@ -1,0 +1,18 @@
+managed implementation in class zcl_bp_rtr_deliverypicking unique;
+strict ( 2 );
+
+define behavior for Z_R_RTR_DELIVERYPICKING alias DeliveryPick
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) DeliveryNumber, ItemNumber;
+
+  create;
+  update;
+  delete;
+
+  static action createHUNumber parameter Z_A_RTR_HUNUMBERPARAM;
+  static action printDelivery parameter Z_A_RTR_HUNUMBERPARAM;
+
+}

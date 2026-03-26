@@ -1,0 +1,5 @@
+@EndUserText.label: 'enhancement framework'
+define service Z_UI_ENH_FRMWRK {
+  expose Z_C_ENH_HEADER as EnhHeader;
+  expose Z_C_ENH_DETAIL as EnhDetail;
+}

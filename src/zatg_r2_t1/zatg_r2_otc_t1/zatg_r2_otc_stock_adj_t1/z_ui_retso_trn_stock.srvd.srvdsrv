@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for Tranfer Stock'
+define service Z_UI_RETSO_TRN_STOCK {
+  expose Z_C_RETSO_TRAN_STOCK as TransferStockForm;
+}

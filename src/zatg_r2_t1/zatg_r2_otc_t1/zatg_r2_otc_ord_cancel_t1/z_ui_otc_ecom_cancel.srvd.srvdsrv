@@ -1,0 +1,10 @@
+@EndUserText.label: 'Service Def For Ecom Cancellation'
+define service Z_UI_OTC_Ecom_Cancel {
+  expose Z_C_OTC_EcomCancelOrderData as CancelOrderData;
+  expose Z_C_OTC_ECOMCANCELLATION    as CancelOrder;
+  expose Z_C_OTC_ECOM_CANC_LOG       as CancelLog;
+  expose Z_C_OTC_ECOMCANCELORDER     as EComOrderCancel;
+  expose Z_C_OTC_ECOMCANCELORDER_M   as EComOrderCancel_M;
+  expose Z_C_OTC_ECOMCANCELORDER_B   as EComOrderCancel_B;
+  expose Z_I_OTC_ECOMCANCELLOG       as CancelLogData;
+}

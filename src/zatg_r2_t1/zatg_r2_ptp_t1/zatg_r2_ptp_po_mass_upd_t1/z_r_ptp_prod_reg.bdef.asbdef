@@ -1,0 +1,53 @@
+/*-----------------------------------------------------------------------*
+*                      Behavior Definition Template                      *
+*------------------------------------------------------------------------*
+*Root Entity : Z_R_PTP_PROD_REG                                           *
+*Behavior Class : ZCL_BP_R_PTP_PROD_REG                                   *
+*Description : RAP behavior with Excel processing action                  *
+*------------------------------------------------------------------------*/
+managed implementation in class zcl_bp_r_ptp_prod_reg unique;
+strict (2);
+
+define behavior for Z_R_PTP_PROD_REG alias ProductRegistration
+persistent table zprodreg
+authorization master (global)
+lock master
+{
+  // Read access for status display
+  field ( readonly ) Material;
+  field ( readonly ) RegStatusKuwait_MOH;
+  field ( readonly ) RegStatusBahrain_MOH;
+  field ( readonly ) RegStatusOman_MQC;
+  field ( readonly ) RegStatusUAE_DM;
+  field ( readonly ) RegStatusKSA_SABER;
+  field ( readonly ) RegStatusQatar_QOS;
+  field ( readonly ) CreatedBy;
+  field ( readonly ) CreatedAt;
+  field ( readonly ) LastChangedBy;
+  field ( readonly ) LastChangedAt;
+
+  // Static action for Excel upload processing
+  static action ProcessExcel
+    parameter Z_A_PTP_PRODREG_PARAM
+    result [0..*] Z_A_PTP_PRODREG_RESULT;
+
+  // Static action for template download with optional data population
+  static action DownloadTemplate
+    parameter Z_A_PTP_PRODREG_DOWNLOAD
+    result [0..*] Z_A_PTP_PRODREG_DNLD_RSLT;
+
+  mapping for zprodreg
+  {
+    Material        = material;
+    RegStatusKuwait_MOH   = mmsta_kwt_moh;
+    RegStatusBahrain_MOH  = mmsta_bhr_moh;
+    RegStatusOman_MQC     = mmsta_omn_mqc;
+    RegStatusUAE_DM       = mmsta_uae_dm;
+    RegStatusKSA_SABER    = mmsta_ksa_saber;
+    RegStatusQatar_QOS    = mmsta_qa_qos;
+    CreatedBy       = created_by;
+    CreatedAt       = created_at;
+    LastChangedBy   = last_changed_by;
+    LastChangedAt   = last_changed_at;
+  }
+}

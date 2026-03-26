@@ -1,0 +1,70 @@
+managed with additional save implementation in class ZCL_BP_I_RTR_CC_CIT unique;
+strict;
+with draft;
+
+define behavior for Z_I_RTR_CC_CIT_S alias RtrCompanyCodeCiAll
+draft table ZRTR_CC_CIT__D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _RtrCompanyCodeCitGr { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_RTR_CC_CIT alias RtrCompanyCodeCitGr
+persistent table ZRTR_CC_CIT_GRP
+draft table ZRTR_CC_CIT_GR_D
+etag master LastChangedAt
+lock dependent by _RtrCompanyCodeCiAll
+authorization dependent by _RtrCompanyCodeCiAll
+
+{
+  field ( mandatory : create )
+   Bukrs;
+
+  field ( readonly )
+   SingletonID,
+   CreatedBy,
+   CreatedAt,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt;
+
+  field ( readonly : update )
+   Bukrs;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZRTR_CC_CIT_GRP
+  {
+    Bukrs = BUKRS;
+    CitGroup = CIT_GROUP;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LastChangedBy = LAST_CHANGED_BY;
+    LastChangedAt = LAST_CHANGED_AT;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+  }
+
+  association _RtrCompanyCodeCiAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

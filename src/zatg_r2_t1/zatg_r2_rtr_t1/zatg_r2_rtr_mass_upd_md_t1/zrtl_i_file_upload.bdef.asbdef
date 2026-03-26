@@ -1,0 +1,21 @@
+unmanaged implementation in class zbp_rtl_i_file_upload unique;
+strict;
+
+define behavior for ZRTL_I_FILE_UPLOAD //alias upload
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+   action triggerJob result [1] $self;
+     mapping for zrtl_tb_prcpoint
+  {
+    FileId = file_id;
+    Attachment = attachment;
+    process = Process;
+  }
+}

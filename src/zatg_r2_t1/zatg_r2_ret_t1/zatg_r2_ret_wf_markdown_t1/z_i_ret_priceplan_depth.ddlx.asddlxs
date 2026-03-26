@@ -1,0 +1,80 @@
+@Metadata.layer: #CUSTOMER
+annotate entity Z_I_RET_PRICEPLAN_DEPTH with
+{
+  @UI.lineItem: [{ position: 10 }]
+  PricePlanId;
+
+  @UI.lineItem: [{ position: 20 }]
+  EventId;
+
+  @UI.lineItem: [{ position: 30 }]
+  DepthBrand;
+
+  //  @UI.lineItem: [{ position: 40 }]
+  //  Phase;
+
+  @UI.lineItem: [{ position: 50 }]
+  @EndUserText.label: 'Lines on Offer'
+  LinesOnOffer;
+
+  @UI.lineItem: [{ position: 60 }]
+  @EndUserText.label: 'Stock Units of Offer'
+  StockUnitsofOffer;
+
+  @UI.lineItem: [{ position: 70 }]
+  @EndUserText.label: 'Stock Cost of Offer'
+  StockCostofOffer;
+
+  @UI.lineItem: [{ position: 80 }]
+  @EndUserText.label: 'Full Retail of Offer Stock'
+  FullRetailofOfferStock;
+
+  @UI.lineItem: [{ position: 90 }]
+  @EndUserText.label: 'Disc Retail of Offer Stock'
+  DiscRetailofOfferStock;
+
+  @UI.lineItem: [{ position: 100 }]
+  @EndUserText.label: 'Average Discount'
+  AverageDiscount;
+
+  @UI.lineItem: [{ position: 110 }]
+  @EndUserText.label: 'Offer Margin'
+  OfferMargin;
+
+  @UI.lineItem: [{ position: 120 }]
+  @EndUserText.label: 'Min Discount'
+  MinDiscount;
+
+  @UI.lineItem: [{ position: 130 }]
+  @EndUserText.label: 'Max Discount'
+  MaxDiscount;
+
+  @UI.lineItem: [{ position: 140 }]
+  @EndUserText.label: 'No of Lines at Max Discount'
+  NoofLinesatMaxDiscount;
+
+  @UI.lineItem: [{ position: 150 }]
+  @EndUserText.label: 'Percent of Offer at Max Dis'
+  PercentofOfferatMaxDis;
+
+  @UI.lineItem: [{ position: 160 }]
+  @EndUserText.label: 'Total Stock Cost'
+  TotalStockCost;
+
+  @UI.lineItem: [{ position: 170 }]
+  @EndUserText.label: 'Pre Offer Retail Stock'
+  PreOfferRetailStock;
+
+  @UI.lineItem: [{ position: 180 }]
+  @EndUserText.label: 'Pre Offer Stock Margin'
+  PreOfferStockMargin;
+
+  @UI.lineItem: [{ position: 190 }]
+  @EndUserText.label: 'New Retail Stock'
+  NewRetailStock;
+
+  @UI.lineItem: [{ position: 200 }]
+  @EndUserText.label: 'New Stock Margin'
+  NewStockMargin;
+
+}

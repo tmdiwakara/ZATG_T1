@@ -1,0 +1,106 @@
+managed implementation in class zcl_bp_r_ptp_pouploadjob unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_POUPLOADJOB alias Job
+persistent table zptp_poupld_job
+lock master
+authorization master ( instance )
+etag master UpdatedAt
+{
+  field ( readonly ) JobId, CreatedAt, UpdatedAt, LastChangedBy;
+  field ( readonly : update ) FileId, UserId;
+
+  field( numbering : managed) JobId;
+
+  create;
+  update;
+  delete;
+
+  association _PoUploadRows { create; }
+
+  mapping for zptp_poupld_job corresponding
+  {
+    JobId         = job_id;
+    FileId        = file_id;
+    UserId        = user_id;
+    Status        = status;
+    CreatedAt     = created_at;
+    UpdatedAt     = updated_at;
+    LastChangedBy = last_changed_by;
+  }
+}
+
+define behavior for Z_I_PTP_PoUploadRow alias Row
+persistent table zptp_poupld_row
+lock dependent by _Job
+authorization dependent by _Job
+etag master LocalLastChangedAt
+{
+  field ( readonly ) JobId, RowNumber;
+  field ( readonly ) StatusText, StatusCriticality;
+  field ( readonly ) PoNumber, PoItem, MdgResult;
+
+  update;
+  delete;
+
+  association _Job;
+
+  mapping for zptp_poupld_row corresponding
+  {
+    JobId                 = job_id;
+    RowNumber             = row_number;
+    PoNumber              = po_number;
+    PoItem                = po_item;
+    VariantMaterial       = variant_material;
+    MaterialType          = material_type;
+    MerchandiseCategory   = merchandise_category;
+    Brand                 = brand;
+    CountryOfOrigin       = country_of_origin;
+    RemainingShelfLife    = remaining_shelf_life;
+    SerializationRequired = serialization_required;
+    SerialNoProfile       = serial_no_profile;
+    Description           = description;
+    HierarchyLevel1       = hierarchy_level_1;
+    HierarchyLevel2       = hierarchy_level_2;
+    HierarchyLevel3       = hierarchy_level_3;
+    HierarchyLevel4       = hierarchy_level_4;
+    HierarchyLevel5       = hierarchy_level_5;
+    HierarchyLevel6       = hierarchy_level_6;
+    HierarchyLevel7       = hierarchy_level_7;
+    HierarchyLevel8       = hierarchy_level_8;
+    HierarchyLevel9       = hierarchy_level_9;
+    RequirementSegment    = requirement_segment;
+    SeasonYear            = season_year;
+    Season                = season;
+    SeasonCollection      = season_collection;
+    Theme                 = theme;
+    Supplier              = supplier;
+    SupplierVpn           = supplier_vpn;
+    AtiVpn                = ati_vpn;
+    SupplierColor         = supplier_color;
+    SupplierSize          = supplier_size;
+    AtiColor              = ati_color;
+    AtiSize               = ati_size;
+    Ean                   = ean;
+    Assortment            = assortment;
+    NetPrice              = net_price;
+    ManualNetPrice        = manual_net_price;
+    DocumentType          = document_type;
+    PurchaseOrg           = purchase_org;
+    PurchaseGroup         = purchase_group;
+    ItemCategory          = item_category;
+    Plant                 = plant;
+    Quantity              = quantity;
+    ReferencePo           = reference_po;
+    OcReference           = oc_reference;
+    MdgResult             = mdg_result;
+    Status                = status;
+    Phase                 = phase;
+    MessageType           = message_type;
+    Message               = message;
+    FieldName             = field_name;
+    LastChangedBy         = last_changed_by;
+    LastChangedAt         = last_changed_at;
+    LocalLastChangedAt    = local_last_changed_at;
+  }
+}

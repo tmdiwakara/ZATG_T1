@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_RTR_MARKUP_PER {
+  grant select on Z_C_RTR_MARKUP_PER
+  where INHERITING CONDITIONS FROM ENTITY Z_I_RTR_MARKUP_PER;
+}

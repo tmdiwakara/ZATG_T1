@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_NROB" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <ATTRIBUTES>
+    <OBJECT>ZLIFEX_NR</OBJECT>
+    <DOMLEN>ZPTP_LIFEX_NR</DOMLEN>
+    <PERCENTAGE>10.0</PERCENTAGE>
+    <ABAP_LANGUAGE_VERSION>5</ABAP_LANGUAGE_VERSION>
+    <UNAME>TM6751</UNAME>
+    <UDATE>2025-06-07</UDATE>
+    <UTIME>14:11:46</UTIME>
+   </ATTRIBUTES>
+   <TEXT>
+    <LANGU>E</LANGU>
+    <OBJECT>ZLIFEX_NR</OBJECT>
+    <TXT>Container ID number range for IBD creation</TXT>
+    <TXTSHORT>Container ID numb...</TXTSHORT>
+   </TEXT>
+  </asx:values>
+ </asx:abap>
+</abapGit>

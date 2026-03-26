@@ -1,0 +1,89 @@
+/*-----------------------------------------------------------*
+*------------------CDS-View Change Tracking------------------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_OTC_THRSHLD_QTY                              *
+*CDS Description : Metadata Annotation for threshold Qty     *
+*------------------------------------------------------------*
+*Created/Changed by        |  Date      |Change#/Transport   *
+*Rishabh Agarwal (TM6751)  |  20250616  | DS4K902128         *
+*Description : Initial Development                           *
+*------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+    headerInfo: {
+        typeName: 'Threshold Qty',
+        typeNamePlural: 'Threshold Qtys',
+        title: {
+            type: #STANDARD, value: 'Article'
+        },
+        description: { value: 'Site' }
+    }
+ }
+annotate entity Z_C_OTC_THRSHLD_QTY with
+{
+  @UI.facet: [
+         {
+             id: 'Threshold Qty',
+             purpose: #HEADER,
+             type: #HEADERINFO_REFERENCE,
+             position: 10,
+             targetQualifier: 'Article'
+         },
+          {
+            label: 'Record Information',
+            id: 'GeneralInfo',
+            type: #COLLECTION,
+            position: 10
+       },
+
+       {
+  //            label: 'General',
+            id: 'Article',
+            type: #IDENTIFICATION_REFERENCE,
+            purpose: #STANDARD,
+            parentId: 'GeneralInfo',
+            position: 10
+        } ]
+
+
+  @EndUserText.label: 'Article'
+  @UI.selectionField: [{ position: 10 } ]
+  @UI.identification: [{ position: 10 }]
+  @UI.lineItem: [{ position: 10, label: 'Article', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_ProductStdVh', element: 'Product'} }]
+  Article;
+
+  @EndUserText.label: 'Site'
+  @UI.selectionField: [{ position: 20 } ]
+  @UI.identification: [{ position: 20 }]
+  @UI.lineItem: [{ position: 20, label: 'Site', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_PLANTSTDVH', element: 'Plant'} }]
+  Site;
+
+  @EndUserText.label: 'Marketplace Vendor'
+  @UI.selectionField: [{ position: 30 } ]
+  @UI.identification: [{ position: 30 }]
+  @UI.lineItem: [{ position: 30, label: 'Marketplace Vendor', importance: #HIGH  }]
+  @Consumption.filter:{ mandatory:false, selectionType: #RANGE }
+  @Consumption.valueHelpDefinition: [{ entity: { name: 'I_Supplier', element: 'Supplier'} }]
+  MarketplaceVendor;
+
+  @EndUserText.label: 'Threshold Qty'
+  @UI.identification: [{ position: 40 }]
+  @UI.lineItem: [{ position: 40, label: 'Threshold Qty', importance: #HIGH  }]
+  ThresholdQty;
+
+  @EndUserText.label: 'Changed By'
+  @UI.selectionField: [{ position: 50 } ]
+  @UI.identification: [{ position: 50 }]
+  @UI.lineItem: [{ position: 50, label: 'Changed By', importance: #HIGH  }]
+  Lastchangedby;
+
+  @EndUserText.label: 'Changed At'
+  @UI.identification: [{ position: 60 }]
+  @UI.lineItem: [{ position: 60, label: 'Changed At', importance: #HIGH  }]
+  Lastchangedon;
+
+}

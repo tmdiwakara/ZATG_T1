@@ -1,0 +1,10 @@
+projection;
+strict ( 1 );
+
+define behavior for Z_C_PTP_OPEN_PO //alias <alias_name>
+{
+  use create;
+  use action LoadExcelContent;
+//  use update;
+//  use delete;
+}

@@ -1,0 +1,81 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'HTS Codes', 
+    typeNamePlural: 'HTS Codes'
+  }
+}
+annotate view Z_C_MDA_HTSCODES with
+{
+   @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'HTS Codes', 
+    position: 10 
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: 'HTS Code'
+  } ]
+  @UI.lineItem: [ {
+    position: 1 ,
+    label: 'HTS Sync',
+    type: #FOR_ACTION ,  
+    dataAction: 'SyncInfoAction', 
+    invocationGrouping: #CHANGE_SET 
+  } ,{
+  label: 'HTS Code', 
+    position: 10 , 
+    importance: #MEDIUM 
+     } ]
+         @UI.selectionField: [{position: 10}]
+     
+  @Consumption.valueHelpDefinition: 
+  [{ label: 'HTS Code', entity: {   name: 'Z_I_MDA_HTSCodeVH' ,  element: 'HTSCode'  }     }] 
+  @EndUserText.label: 'HTS Code'
+  HTSCode;
+  
+  @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: 'HTS Description'
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: 'HTS Description'
+  } ]
+  HTSDesc;
+  
+  @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: 'Created At'
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: 'Created At'
+  } ]
+    @UI.selectionField: [{position: 20}]
+  
+  @Consumption.valueHelpDefinition: 
+  [{  entity: {   name: 'Z_I_MDA_HTSCodeVH' ,  element: 'CreatedAt'  }     }] 
+  
+  @Consumption.filter.selectionType: #INTERVAL
+  CreatedAt;
+  
+  @UI.lineItem: [ {
+    position: 40 , 
+    importance: #MEDIUM, 
+    label: 'Updated At'
+  } ]
+  @UI.identification: [ {
+    position: 40 , 
+    label: 'Updated At'
+  } ]
+//    @UI.selectionField: [{position: 30}]
+ 
+//  @Consumption.valueHelpDefinition: 
+//  [{  entity: {   name: 'Z_C_MDA_HTSCodeVH' ,  element: 'UpdatedAt'  }     }] 
+//   @EndUserText.label: 'Updated At'
+  UpdatedAt;
+}

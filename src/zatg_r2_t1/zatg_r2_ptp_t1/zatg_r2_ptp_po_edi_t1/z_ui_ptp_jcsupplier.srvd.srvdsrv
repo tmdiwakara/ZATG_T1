@@ -1,0 +1,4 @@
+define service Z_UI_PTP_JCSUPPLIER {
+  expose Z_C_PTP_JCSUPPLIER_S as JimmyChooSupplieAll;
+  expose Z_C_PTP_JCSUPPLIER as JimmyChooSupplierTa;
+}

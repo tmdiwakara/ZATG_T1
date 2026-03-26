@@ -1,0 +1,7 @@
+@EndUserText.label: 'Price Point Service Def'
+define service ZRTL_SD_PRICE_POINT {
+  expose ZRTL_I_FILE_UPLOAD        as Upload_Excel;
+  expose ZRTL_I_PP_Create_Template as Create_PricePlan_Template;
+  expose ZRTL_I_PP_CHANGE_TEMPLATE as Change_PricePlan_Template;
+  expose zrtl_pp_response          as Send_Response;
+}

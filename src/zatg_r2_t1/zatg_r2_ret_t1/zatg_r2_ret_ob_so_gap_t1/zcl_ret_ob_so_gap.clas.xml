@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_CLAS" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <VSEOCLASS>
+    <CLSNAME>ZCL_RET_OB_SO_GAP</CLSNAME>
+    <LANGU>E</LANGU>
+    <DESCRIPT>Class to send SD,Sales,Inventory,Loc to GAP</DESCRIPT>
+    <STATE>1</STATE>
+    <CLSCCINCL>X</CLSCCINCL>
+    <FIXPT>X</FIXPT>
+    <UNICODE>5</UNICODE>
+   </VSEOCLASS>
+   <DESCRIPTIONS_SUB>
+    <SEOSUBCOTX>
+     <CMPNAME>UPDATE_BATCH_GAP</CMPNAME>
+     <SCONAME>IV_CURRENT_BATCH</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field of 9 digits</DESCRIPT>
+    </SEOSUBCOTX>
+    <SEOSUBCOTX>
+     <CMPNAME>UPDATE_BATCH_GAP</CMPNAME>
+     <SCONAME>IV_FILE_COUNT</SCONAME>
+     <LANGU>E</LANGU>
+     <DESCRIPT>Character field of 9 digits</DESCRIPT>
+    </SEOSUBCOTX>
+   </DESCRIPTIONS_SUB>
+  </asx:values>
+ </asx:abap>
+</abapGit>

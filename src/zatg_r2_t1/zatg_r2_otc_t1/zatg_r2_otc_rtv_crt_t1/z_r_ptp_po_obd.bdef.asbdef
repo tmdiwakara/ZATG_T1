@@ -1,0 +1,16 @@
+managed implementation in class zbp_r_ptp_po_obd unique;
+strict ( 2 );
+
+define behavior for z_r_ptp_po_obd alias PurchaseOrder
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  field ( readonly : update ) PurchaseOrder;
+  create;
+  update;
+  delete;
+
+  event Approved parameter Z_A_PTP_PO_OBD_PARAM;
+}

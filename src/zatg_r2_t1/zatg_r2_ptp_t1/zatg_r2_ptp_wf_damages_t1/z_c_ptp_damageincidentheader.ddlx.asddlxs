@@ -1,0 +1,287 @@
+@Metadata.layer: #CUSTOMER
+
+@UI.headerInfo: {
+  typeName:       'Incident',
+  typeNamePlural: 'Incidents',
+  title:          { type: #STANDARD, value: 'IncidentID' },
+  description:    { type: #STANDARD, value: 'IncidentType' }
+}
+
+@UI.presentationVariant: [{
+    sortOrder: [{ by: 'IncidentID', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }],
+    requestAtLeast: [ 'IsSubmitToNext', 'IsAddFromDocument', 'AttachmentMode', 'IncidentDetails' ]
+ }]
+
+annotate entity Z_C_PTP_DAMAGEINCIDENTHEADER with
+{
+  @UI.facet: [
+  {
+    id: 'headerInfo1',
+    purpose: #HEADER,
+    type: #FIELDGROUP_REFERENCE,
+    position: 10,
+    targetQualifier: 'headerInfo1'
+  },
+  {
+    id: 'headerInfo2',
+    purpose: #HEADER,
+    type: #FIELDGROUP_REFERENCE,
+    position: 20,
+    targetQualifier: 'headerInfo2'
+  },
+  { id: 'GeneralInfo',
+  purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+  },
+   {
+    id: 'inc_detail',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Incident in Detail',
+    position: 20,
+    targetQualifier: 'inc_detail'
+   },
+    {
+    id: 'resolution',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Action / Assignment',
+    position: 30,
+    targetQualifier: 'resolution'
+   },
+  {
+    id: 'Items',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Incident Items',
+    position: 40,
+    targetElement: '_Item'
+   },
+   //Attachments 50
+   {
+    id: 'e_mail',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Send E-Mail Notifications',
+    position: 60,
+    targetElement: '_VendorEmail'
+   },
+   {
+    id: 'history',
+    purpose: #STANDARD,
+    type: #LINEITEM_REFERENCE,
+    label: 'Incident History',
+    position: 70,
+    targetElement: '_History'
+   }
+  ]
+
+  @UI.lineItem: [{ position: 10 }, { position: 30, type: #FOR_ACTION, label: 'Mark as Close', dataAction: 'MarkasComplete', invocationGrouping: #CHANGE_SET },
+  { position: 20, type: #FOR_ACTION, label: 'Submit to Next', dataAction: 'SubmitToNext', invocationGrouping: #CHANGE_SET, iconUrl: 'sap-icon://open-command-field', emphasized: true }
+  //{ position: 10, type: #FOR_ACTION, label: 'Report', dataAction: 'ReportPreview' } MOVED to FIORI
+  //{ position: 10, type: #FOR_ACTION, label: 'Advanced Search', dataAction: 'AdvancedSearch' }
+  ]
+  @EndUserText.label: 'Incident ID'
+  @UI.selectionField: [{ position: 10 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 10 }]
+  //@UI.identification: [{ position: 10, importance: #HIGH, type: #FOR_ACTION, label: 'Mark as Close', dataAction: 'MarkasComplete', invocationGrouping: #CHANGE_SET  }] // REFRESH ISSUE
+  IncidentID;
+
+  @EndUserText.label: 'Incident Type'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 20 }]
+  IncidentType_V;
+
+  @UI.selectionField: [{ position: 20 }]
+  @UI.lineItem: [{ position: 30 }]
+  @EndUserText.label: 'Incident Type'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGEWFTYPEVH', element: 'WFType' }, useForValidation: true}]
+  IncidentType;
+
+  @UI.lineItem: [{ position: 40 }]
+  @EndUserText.label: 'Priority'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo2', position: 30 }]
+  @Consumption.filter.hidden: true
+  Priority_V;
+
+  @UI.lineItem: [{ position: 20, criticality: 'IncidentStatus_Code', criticalityRepresentation: #WITH_ICON }]
+  @EndUserText.label: 'Status'
+  @UI.selectionField: [{ position: 50 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 30, criticality: 'IncidentStatus_Code', criticalityRepresentation: #WITH_ICON }]
+  IncidentStatus;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'No. of Items'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo2', position: 10 }]
+  ItemCount;
+
+  @EndUserText.label: 'Incident Title'
+  @UI.fieldGroup: [{ qualifier: 'headerInfo2', position: 20 }]
+  IncidentTitle_V;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Incident Title'
+  IncidentTitle;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Incident Details'
+  IncidentDetails;
+
+  @UI.hidden: true
+  @EndUserText.label: 'Damage Code'
+  @UI.selectionField: [{ position: 30 }]
+  DamageCode;
+
+  @EndUserText.label: 'Priority'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 10, emphasized: true }]
+  @UI.selectionField: [{ position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGEWFPRIORITYVH', element: 'Priority' }, useForValidation: true }]
+  Priority;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Purchase Organization'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_PURCHASEORGVH', element: 'ResponsiblePurchaseOrg' }, useForValidation: true }]
+  PurchaseOrg;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Company Code'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_CompanyCodeStdVH', element: 'CompanyCode' }, useForValidation: true }]
+  CompanyCode;
+
+  @UI.selectionField: [{ position: 30 }]
+  @EndUserText.label: 'Plant'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 50 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_PLANTSTDVH', element: 'Plant' }, useForValidation: true }]
+  Plant;
+
+  @UI.hidden: true
+  CompanyCodeName;
+
+  @UI.hidden: true
+  PurchasingOrganizationName;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Purchasing Group'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'I_SrcgProjQtnPurchasingGroupVH', element: 'PurchasingGroup' } }]
+  PurchasingGroup;
+
+  @UI.hidden: true
+  PurchasingGroupName;
+
+  @UI.hidden: true
+  PlantName;
+
+  @UI.hidden: true
+  Supplier;
+
+  @UI.hidden: true
+  SupplierName;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Storage Location'
+  Lgort;
+
+  @UI.lineItem: [{ position: 60 }]
+  @EndUserText.label: 'Responsible Team'
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'headerInfo1', position: 40 }]
+  RespTeam_V;
+
+  @UI.lineItem: [{ position: 70 }]
+  @EndUserText.label: 'Responsible Person'
+  @UI.selectionField: [{ position: 60 }]
+  @UI.fieldGroup: [{ qualifier: 'headerInfo2', position: 40 }]
+  @Consumption.valueHelpDefinition: [{ entity:{name: 'Z_I_PTP_DMGRESPONSIBLEPERSN_VL', element: 'ResponsiblePerson'}, useForValidation: true }]
+  RespPerson_V;
+
+  @EndUserText.label: 'Resolution'
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'resolution', position: 10 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DAMAGEWFRESOLUTIONVH', element: 'Resolution' }, useForValidation: true}]
+  Resolution;
+
+  @EndUserText.label: 'Responsible Team'
+  @Consumption.filter.hidden: true
+  @UI.fieldGroup: [{ qualifier: 'resolution', position: 20 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DMGRESPONSIBLETEAMVH', element: 'ResponsibleTeam' }, useForValidation: true,
+                           additionalBinding: [{ element: 'IncidentType', localElement: 'IncidentType', usage: #FILTER }] }]
+  RespTeam;
+
+  @UI.selectionField: [{ position: 60 }]
+  @EndUserText.label: 'Responsible Person'
+  @UI.fieldGroup: [{ qualifier: 'resolution', position: 30 }]
+  @Consumption.filter.hidden: true
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_PTP_DMGRESPONSIBLEPERSNVH', element: 'ResponsiblePerson' }, useForValidation: true,
+    additionalBinding: [{ element: 'RespPersonEmail', localElement: 'RespPersonEmail', usage: #RESULT },
+                        { element: 'IncidentType', localElement: 'IncidentType', usage: #FILTER_AND_RESULT },
+                        { element: 'ResponsibleTeam', localElement: 'RespTeam', usage: #FILTER_AND_RESULT }]
+  }]
+  RespPerson;
+
+  @EndUserText.label: 'Notify'
+  @UI.fieldGroup: [{ qualifier: 'resolution', position: 40 }]
+  RespPersonEmail;
+
+  @UI.hidden: true
+  RespPersonName;
+
+  @UI.selectionField: [{ position: 200 }]
+  @UI.lineItem: [{ position: 90 }]
+  @EndUserText.label: 'Created By'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 100 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_CA_I_USERVH', element: 'UserID' }, useForValidation: true}]
+  CreatedBy;
+
+  @UI.hidden: true
+  CreatedByName;
+
+  @UI.lineItem: [{ position: 100 }]
+  @EndUserText.label: 'Created At'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 110 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  CreatedAt;
+
+  @EndUserText.label: 'Last Changed By'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 120 }]
+  @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_CA_I_USERVH', element: 'UserID' }}]
+  LastChangedBy;
+
+  @UI.hidden: true
+  LastChangedByName;
+
+  @EndUserText.label: 'Last Changed At'
+  @UI.fieldGroup: [{ qualifier: 'GeneralGroup', position: 130 }]
+  @Consumption.filter.selectionType: #INTERVAL
+  LastChangedAt;
+
+  @EndUserText.label: 'Incident Source'
+  IncidentSource;
+
+  @UI.hidden: true
+  RespPersonStatus;
+
+  @UI.hidden: true
+  UserAction;
+
+  @UI.hidden: true
+  IsSubmitToNext;
+
+  @UI.hidden: true
+  IsAddFromDocument;
+
+  @UI.hidden: true
+  AttachmentMode;
+
+  @UI.hidden: true
+  IncidentStatus_Code;
+
+  @UI.hidden: true
+  SessionUser;
+}

@@ -1,0 +1,160 @@
+@Metadata.layer: #CORE
+@UI:{
+headerInfo:{
+typeName: 'Item',
+typeNamePlural: 'Items',
+title:{
+type: #STANDARD,
+value: 'EnhID'
+},
+description:{
+value: 'SeqNo'
+}
+}
+}
+annotate entity Z_C_ENH_DETAIL with
+{
+  @UI:{
+  facet: [{
+      id: 'GeneralInfo',
+        purpose: #STANDARD,
+  type: #FIELDGROUP_REFERENCE,
+  label: 'General Information',
+  position: 10,
+  targetQualifier: 'GeneralGroup'
+   },
+   {
+   id: 'Filters',
+   purpose: #STANDARD,
+   type: #FIELDGROUP_REFERENCE,
+   label: 'Filters',
+   position: 20,
+   targetQualifier: 'FilterInfo'
+   }]
+  }
+
+  @Consumption.filter.hidden: true
+  @UI:{
+  fieldGroup: [{ qualifier: 'GeneralGroup', position: 10 }]
+  }
+  @EndUserText.label: 'ENH ID #'
+  EnhID;
+
+  @Consumption.filter.hidden: true
+  @UI:{
+    lineItem: [{ position: 10 }],
+    fieldGroup: [{ qualifier: 'GeneralGroup', position: 20 }]
+  }
+  @EndUserText.label: 'Seq. No.'
+  SeqNo;
+
+  @Consumption.filter.hidden: true
+  @UI:{
+  lineItem: [{ position: 20 }],
+  fieldGroup: [{ qualifier: 'GeneralGroup', position: 30 }]
+  }
+  @EndUserText.label: 'Active'
+  Active;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created At'
+  @UI:{
+  lineItem: [{ position: 140 }]
+  }
+  CreatedAt;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Created By'
+  @UI:{
+    lineItem: [{ position: 130 }]
+  }
+  CreatedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed At'
+  LastChangedAt;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Last Changed By'
+  LastChangedBy;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter 01'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 10 }],
+  lineItem: [{ position: 30 }]
+  }
+  Flt1;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter Value 01'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 20 }],
+  lineItem: [{ position: 40 }]
+  }
+  FltV1;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter 02'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 30 }],
+  lineItem: [{ position: 50 }]
+  }
+  Flt2;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter Value 02'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 40 }],
+  lineItem: [{ position: 60 }]
+  }
+  FltV2;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter 03'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 50 }],
+  lineItem: [{ position: 70 }]
+  }
+  Flt3;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter Value 03'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 60 }],
+  lineItem: [{ position: 80 }]
+  }
+  FltV3;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter 04'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 70 }],
+  lineItem: [{ position: 90 }]
+  }
+  Flt4;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter Value 04'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 80 }],
+  lineItem: [{ position: 100 }]
+  }
+  FltV4;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter 05'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 90 }],
+  lineItem: [{ position: 110 }]
+  }
+  Flt5;
+
+  @Consumption.filter.hidden: true
+  @EndUserText.label: 'Filter Value 05'
+  @UI:{
+  fieldGroup: [{ qualifier: 'FilterInfo', position: 100 }],
+  lineItem: [{ position: 120 }]
+  }
+  FltV5;
+}

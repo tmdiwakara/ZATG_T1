@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for billing doc determination'
+define service Z_UI_OTC_BILLING_DOC_RET {
+  expose Z_R_OTC_BILLING_DOC_RET as BillingDocDet;
+}

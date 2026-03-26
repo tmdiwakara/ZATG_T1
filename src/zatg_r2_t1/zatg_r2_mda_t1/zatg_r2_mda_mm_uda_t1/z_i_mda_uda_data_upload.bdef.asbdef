@@ -1,0 +1,10 @@
+unmanaged implementation in class zcl_mda_uda_data_upload unique;
+strict;
+
+define behavior for Z_I_MDA_UDA_DATA_UPLOAD alias UdaUpload
+lock master
+authorization master ( instance )
+{
+  create;
+  field ( readonly ) uuid;
+}

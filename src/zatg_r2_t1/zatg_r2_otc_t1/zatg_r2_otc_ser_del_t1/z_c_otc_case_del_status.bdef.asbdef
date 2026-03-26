@@ -1,0 +1,11 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_CASE_DEL_STATUS alias CaseDelStatus
+{
+  use create;
+  use update;
+  use delete;
+
+  use action UpdateCaseId;
+}

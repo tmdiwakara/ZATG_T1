@@ -1,0 +1,24 @@
+managed implementation in class zcl_bp_r_purchaseorder unique;
+strict ( 2 );
+
+define behavior for Z_R_PurchaseOrder alias PurchaseOrder
+with unmanaged save with full data
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+
+  field ( readonly : update ) PurchaseOrder;
+  create;
+  update;
+  delete;
+
+
+  //  action Action_StatusChange;
+
+
+  event Approved parameter Z_A_APPROVED;
+  event CreateChanged parameter Z_A_PO_PARAM;
+  event CreateChangedSTO parameter Z_A_PO_PARAM;
+
+}

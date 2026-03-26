@@ -1,0 +1,34 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Maintain PPM Payment Certificate Status",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "serviceConfiguration": {
+    "serviceBinding": "Z_UI_PPM_PAYMENTCERT_O4",
+    "serviceName": "Z_UI_PPM_PAYMENTCERT_O4",
+    "serviceVersion": "0001",
+    "rootEntitySet": "PpmPaymentCertifAll",
+    "name": "PPM Payment Certificate Status",
+    "configurationGroup": "",
+    "skipRootEntity": true
+  },
+  "appConfiguration": {
+    "listReport": {},
+    "objectPages": [
+      {
+        "entitySet": "PpmPaymentCertifAll",
+        "variantManagement": "control"
+      }
+    ],
+    "tableSettings": [
+      {
+        "entitySet": "PpmPaymentCert",
+        "tableType": "gridTable",
+        "creationModeName": "creationRow",
+        "rowCountMode": "auto"
+      }
+    ]
+  }
+}

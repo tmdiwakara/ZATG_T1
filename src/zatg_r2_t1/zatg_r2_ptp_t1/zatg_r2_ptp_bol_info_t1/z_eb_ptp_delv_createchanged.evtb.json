@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Event Binding",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P4EB9ABA117562E18EB48B2CDA314A794",
+  "producerVersion": "0001",
+  "boName": "zdeliverydocument",
+  "boOperation": "CreateChanged",
+  "producerType": "com.atg.event.zdeliverydocument.CreateChanged.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_PTP_DELIVERYDOCUMENT",
+      "entityEventName": "CREATECHANGED"
+    }
+  ]
+}

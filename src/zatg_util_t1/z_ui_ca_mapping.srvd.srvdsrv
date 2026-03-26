@@ -1,0 +1,6 @@
+define service Z_UI_CA_MAPPING {
+  expose Z_C_CA_MAPPING_S           as MappingS;
+  expose Z_C_CA_MAPPING             as Mapping;
+  expose Z_I_CA_MAPPING_SYNC        as MappingHeader;
+  expose Z_I_CA_MAPPING_SYNC_VALUES as MappingValues;
+}

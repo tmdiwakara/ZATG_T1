@@ -1,0 +1,18 @@
+unmanaged implementation in class zcl_ptp_journal_entry_lookup unique;
+strict(2);
+
+define behavior for Z_I_PTP_JOURNAL_ENTRY_LOOKUP alias JournalEntryLookup
+//late numbering
+lock master
+authorization master ( instance )
+//etag master <field_name>
+{
+  create;
+  update;
+  delete;
+
+  field (readonly) SalesDocument, SalesDocumentItem;
+  static function getJournalEntry parameter Z_A_JOURNAL_ENTRY_INPUT result [1] $self;
+
+  static action getJournalEntryData parameter Z_A_JOURNAL_ENTRY_INPUT result [1] $self;
+}

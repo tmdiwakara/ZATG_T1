@@ -1,0 +1,88 @@
+managed with additional save implementation in class ZCL_BP_OTC_ORDPAYITM unique;
+strict;
+with draft;
+
+define behavior for Z_R_OTC_ORDPAYITM_S alias OrderPaymentItemAll
+draft table ZOTC_ORDPAYI_D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _OrderPaymentItemDet { create ( features : instance ); with draft; }
+}
+
+define behavior for Z_I_OTC_ORDPAYITM alias OrderPaymentItemDet
+persistent table ZOTC_ORDPAYITM
+draft table ZOTC_ORDPAYITM_D
+lock dependent by _OrderPaymentItemAll
+authorization dependent by _OrderPaymentItemAll
+
+{
+  field ( mandatory : create )
+   SalesOrder,
+   OrderType,
+   SalesOrg,
+   TranscnType,
+   PaymentSeq,
+   PaymentType,
+   CancellationId;
+
+  field ( readonly )
+   SingletonID,
+   Createdby,
+   Createdat,
+   Changedby,
+   Changedat;
+
+  field ( readonly : update )
+   SalesOrder,
+   OrderType,
+   SalesOrg,
+   TranscnType,
+   PaymentSeq,
+   PaymentType,
+   CancellationId;
+
+
+  update( features : global );
+  delete( features : global );
+
+  factory action ( features : instance ) CopyOrderPaymentItemDet parameter Z_A_OTC_ORDPAYITM [1];
+
+  mapping for ZOTC_ORDPAYITM
+  {
+    SalesOrder = SALES_ORDER;
+    OrderType = ORDER_TYPE;
+    SalesOrg = SALES_ORG;
+    TranscnType = TRANSCN_TYPE;
+    PaymentSeq = PAYMENT_SEQ;
+    PaymentType = PAYMENT_TYPE;
+    CancellationID = zz1_cancelation_id;
+    TranscnFname = TRANSCN_FNAME;
+    TranscnFval = TRANSCN_FVAL;
+    Createdby = CREATEDBY;
+    Createdat = CREATEDAT;
+    Changedby = CHANGEDBY;
+    Changedat = CHANGEDAT;
+  }
+
+  association _OrderPaymentItemAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}

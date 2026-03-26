@@ -1,0 +1,3 @@
+define service Z_UI_OTC_EXTCONCSTOCK {
+  expose Z_C_OTC_EXTCONCSTOCK as EXTCONCSTOCK;
+}

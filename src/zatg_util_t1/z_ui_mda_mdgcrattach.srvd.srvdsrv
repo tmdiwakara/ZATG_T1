@@ -1,0 +1,4 @@
+define service Z_UI_MDA_MDGCRATTACH {
+  expose Z_C_MDA_MDGCRATTACH_S as MdgChangeRequestAll;
+  expose Z_C_MDA_MDGCRATTACH as MdgChangeRequestAtt;
+}

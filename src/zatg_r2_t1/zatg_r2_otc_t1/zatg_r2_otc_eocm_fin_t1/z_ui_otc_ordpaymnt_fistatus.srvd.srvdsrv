@@ -1,0 +1,4 @@
+@EndUserText.label: 'FI Document Posting Status'
+define service Z_UI_OTC_ORDPAYMNT_FISTATUS {
+  expose Z_C_OTC_ORDPAYMNT_FISTATUS as FiMessageLog;
+}

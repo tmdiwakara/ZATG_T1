@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Custom Event for Mapping Info",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P742F72707FB4FD12F6426F79CF99EFF9",
+  "producerVersion": "0001",
+  "boName": "ZMAPPING",
+  "boOperation": "SYNCCHANGES",
+  "producerType": "com.atg.event.ZMAPPING.SYNCCHANGES.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_I_CA_MAPPING_S",
+      "entityEventName": "SYNCCHANGES"
+    }
+  ]
+}

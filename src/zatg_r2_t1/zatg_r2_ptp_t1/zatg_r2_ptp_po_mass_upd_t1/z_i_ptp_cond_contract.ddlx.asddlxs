@@ -1,0 +1,158 @@
+/*-----------------------------------------------------------------------*
+*                       CDS-View Change Tracking                         *
+*------------------------------------------------------------------------*
+*CDS Name : Z_I_PTP_COND_CONTRACT.ddlx  ---------------------------------*
+*CDS Description : Condition Contract UI Annotations --------------------*
+*------------------------------------------------------------------------*
+*Created/Changed by                 | ----Date------| Change#/Transport--*
+*A.A. Vidura                        |  20251026     | DS4K905788        --*
+*Description : UI annotations for Condition Contract root view ----------*
+*------------------------------------------------------------------------*/
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Condition Contract',
+    typeNamePlural: 'Condition Contracts',
+    title: { type: #STANDARD, value: 'ConditionContract' },
+    description: { type: #STANDARD, value: 'Supplier' }
+  },
+  presentationVariant: [{
+    sortOrder: [{ by: 'ConditionContract', direction: #DESC }],
+    visualizations: [{ type: #AS_LINEITEM }]
+  }]
+}
+annotate view Z_I_PTP_COND_CONTRACT
+    with 
+{
+  @UI: {
+    lineItem: [{ position: 10, importance: #HIGH }],
+    identification: [{ position: 10 }],
+    selectionField: [{ position: 10 }]
+  }
+  @EndUserText.label: 'Condition Contract'
+  ConditionContract;
+
+  @UI: {
+    lineItem: [{ position: 20, importance: #HIGH }],
+    identification: [{ position: 20 }],
+    selectionField: [{ position: 20 }]
+  }
+  @EndUserText.label: 'Vendor'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Supplier_VH', element: 'Supplier' }
+  }]
+  Supplier;
+
+  @UI: {
+    lineItem: [{ position: 30, importance: #HIGH }],
+    identification: [{ position: 30 }],
+    selectionField: [{ position: 30 }]
+  }
+  @EndUserText.label: 'Valid From'
+  CndnContrValidFrom;
+
+  @UI: {
+    lineItem: [{ position: 40, importance: #HIGH }],
+    identification: [{ position: 40 }],
+    selectionField: [{ position: 40 }]
+  }
+  @EndUserText.label: 'Valid To'
+  CndnContrValidTo;
+
+  @UI: {
+    lineItem: [{ position: 50, importance: #MEDIUM }],
+    identification: [{ position: 50 }],
+    selectionField: [{ position: 50 }]
+  }
+  @EndUserText.label: 'Purchase Organization'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingOrganization', element: 'PurchasingOrganization' }
+  }]
+  PurchasingOrganization;
+
+  @UI: {
+    lineItem: [{ position: 60, importance: #MEDIUM }],
+    identification: [{ position: 60 }],
+    selectionField: [{ position: 60 }]
+  }
+  @EndUserText.label: 'Purchase Group'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_PurchasingGroup', element: 'PurchasingGroup' }
+  }]
+  PurchasingGroup;
+
+  @UI: {
+    lineItem: [{ position: 70, importance: #MEDIUM }],
+    identification: [{ position: 70 }]
+  }
+  @EndUserText.label: 'Company Code'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_CompanyCode', element: 'CompanyCode' }
+  }]
+  CompanyCode;
+
+  @UI: {
+    lineItem: [{ position: 80, importance: #MEDIUM }],
+    identification: [{ position: 80 }],
+    selectionField: [{ position: 70 }]
+  }
+  @EndUserText.label: 'Contract Type'
+  CndnContrType;
+
+  @UI: {
+    lineItem: [{ position: 90, importance: #MEDIUM }],
+    identification: [{ position: 90 }]
+  }
+  @EndUserText.label: 'Customer'
+  @Consumption.valueHelpDefinition: [{
+    entity: { name: 'I_Customer_VH', element: 'Customer' }
+  }]
+  Customer;
+
+  @UI: {
+    lineItem: [{ position: 100, importance: #LOW }],
+    identification: [{ position: 100 }]
+  }
+  @EndUserText.label: 'Currency'
+  CndnContrCurrency;
+
+  @UI: {
+    lineItem: [{ position: 110, importance: #MEDIUM }],
+    identification: [{ position: 110 }],
+    selectionField: [{ position: 80 }]
+  }
+  @EndUserText.label: 'Is Inactive'
+  CndnContrIsInactive;
+
+  @UI: {
+    lineItem: [{ position: 120, importance: #LOW }],
+    identification: [{ position: 120 }]
+  }
+  @EndUserText.label: 'Created By'
+  @UI.hidden: true
+  CreatedByUser;
+
+  @UI: {
+    lineItem: [{ position: 130, importance: #LOW }],
+    identification: [{ position: 130 }]
+  }
+  @EndUserText.label: 'Created On'
+  @UI.hidden: true
+  CreationDate;
+
+  @UI: {
+    lineItem: [{ position: 140, importance: #LOW }],
+    identification: [{ position: 140 }]
+  }
+  @EndUserText.label: 'Changed By'
+  @UI.hidden: true
+  LastChangedByUser;
+
+  @UI: {
+    lineItem: [{ position: 150, importance: #LOW }],
+    identification: [{ position: 150 }]
+  }
+  @EndUserText.label: 'Changed On'
+  @UI.hidden: true
+  LastChangedDate;
+}

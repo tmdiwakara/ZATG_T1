@@ -1,0 +1,11 @@
+projection;
+strict ;
+
+define behavior for Z_C_SHIP_INV alias shipment
+{
+  use create;
+  use update;
+  use delete;
+  use action SendShipmentInfo;
+
+}

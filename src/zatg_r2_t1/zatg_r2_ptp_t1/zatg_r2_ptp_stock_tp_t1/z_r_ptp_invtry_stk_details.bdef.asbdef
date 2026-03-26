@@ -1,0 +1,19 @@
+managed implementation in class zcl_r_bp_ptp_invtry_stk unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_INVTRY_STK_DETAILS
+with unmanaged save with full data
+lock master
+authorization master ( global )
+{
+
+  create;
+  update;
+
+  field ( readonly : update ) Material;
+  field ( readonly ) Plant;
+  field ( readonly ) Vendor;
+
+  static action GetStockData deep parameter Z_A_PTP_INVTRY_STK_INPUT result [1..*] Z_A_PTP_INVTRY_STK_OUT;
+
+}

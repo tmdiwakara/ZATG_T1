@@ -1,0 +1,27 @@
+projection;
+strict;
+use draft;
+
+define behavior for Z_C_REFX_APPROVALMATRIX_S alias ApprovalMatrixAll
+
+{
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+  use action SelectCustomizingTransptReq;
+
+  use association _ApprovalMatrix { create; with draft; }
+}
+
+define behavior for Z_C_REFX_APPROVALMATRIX alias ApprovalMatrix
+
+{
+  use update;
+  use delete;
+
+  use action CopyApprovalMatrix;
+
+  use association _ApprovalMatrixAll { with draft; }
+}

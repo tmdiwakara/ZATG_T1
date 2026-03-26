@@ -1,0 +1,5 @@
+@EndUserText.label: 'Service definition for transfer orders'
+define service Z_api_otc_transfer_orders {
+  expose Z_R_OTC_TRANSFER_ORDERS;
+  expose Z_I_OTC_TRANSFER_ORDERS_HU;
+}

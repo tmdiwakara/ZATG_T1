@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service deinition for Return Order Image URL Parameters'
+define service Z_UI_OTC_RET_IMGURL_PARAM {
+  expose Z_R_OTC_RET_IMGURL_PARAM as ImageURLParameters;
+}

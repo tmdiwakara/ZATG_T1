@@ -1,0 +1,125 @@
+/*-----------------------------------------------------------*
+*CDS : Behv Consumption view for Payment Cert Update---------*
+*------------------------------------------------------------*
+*CDS Name : Z_C_PPM_PaymentCertifUpdate ---------------------*
+*CDS Description :Behv Consumption view for Payment Cert Read*
+*------------------------------------------------------------*
+*Created/Changed by | ----Date----|Change#/Transport---------*
+*Vidura Amarakoon (TM6532)  |  20250601  | DS4K901950--------*
+*Description : Initial Development --------------------------*/
+projection;
+strict ( 2 );
+
+define behavior for Z_C_PPM_PaymentCertifUpdate //alias <alias_name>
+{
+  field ( readonly )
+    PCNumber,
+    Project,
+    WBSElement,
+    PurchaseOrder,
+    PurchaseOrderItem,
+    Supplier,
+    SupplierName,
+  //  PCText,
+    ProjectDescription,
+    WBSDescription,
+    PurchaseOrderItemText,
+//    PCMonth,
+//    PCType,
+    PCOgVal,
+    PCVarAd,
+    PCVarOm,
+//    PCTotVal,
+//    PCWipAm,
+//    PCVarAd1,
+//    PCVaRom1,
+//    PCMatOns,
+//    PCMatRec,
+//    PCTotComp,
+//    PCAdvPym,
+//    PCAdvPymRec,
+//    PCLessRet,
+//    PCRevRet,
+//    PCContDed,
+//    PCNetCer,
+//    PCTax,
+//    PCTotPay,
+    PCVarNo,
+    PCPayTerm,
+ //   PCCrTpl,
+ //   PCWrkCpm,
+ //   PCPaySec,
+//    PCAdvPayChq,
+//    PCAdvPayBng,
+ //   PCQc,
+ //   PCPerBnk,
+    PCPoc,
+  //  PCStatus,
+  //  PCCrtd,
+//    PCAmndPayTerm,
+ //   PCPaymenB2B,
+ //   PCPaymenUrg,
+//    PCPcOgWip,
+//    PCPcOgVad,
+//    PCPcOgVom,
+//    PCPcOgMtOn,
+//    PCPcOgMtRec,
+//    PCPcOgAdvPy,
+//    PCPcOgAdvRec,
+//    PCPcTxtWip,
+//    PCPcTxtVad,
+//    PCPcTxtVom,
+//    PCPcTxtMtOn,
+//    PCPcTxtMtRec,
+//    PCPctxtAdvPy,
+//    PCPcTxtAdvRec,
+    //PCCtrIns,
+    //PCPaySecD,
+    //PCAdvPayBngD,
+//    PCCdWipAm,
+//    PCCdVarAd1,
+//    PCCdVarOm1,
+//    PCCdmatOns,
+//    PCCdMatRec,
+//    PCCdTotComp,
+//    PCCdAdvPym,
+//    PCCdAdvPymRec,
+//    PCCdLessRet,
+//    PCCdRevRet,
+//    PCCdContDed,
+//    PCCdNetCer,
+//    PCCdTax,
+//    PCCdTotPay,
+    PCAddr,
+ //   DocumentCurrency,
+    Currency,
+    //PerformancePeriodStartDate,
+    //PerformancePeriodEndDate,
+    WorkInProgress,
+    VariationsAddition,
+    VarrationsOmission,
+    MaterialOnsite,
+    MaterialOnsiteRecovered,
+    TotalWorkCmpleted,
+    AdvancePayment,
+    AdvancePaymentRecovery,
+    RetentionHeldToDate,
+    ReleaseRetention,
+    ContraCharges,
+    NetAmountCertified,
+    VAT,
+    TotalPayable,
+    PaymentDetails,
+    OriginalContract,
+    PreviousCumulative,
+    CumulativeToDate,
+    Cvrrent,
+    Remarks;
+
+//    field(readonly : update)
+//    DocumentCurrency;
+
+  use update;
+  use action DownloadFormPdf;
+  use action TriggerWorkflow;
+}

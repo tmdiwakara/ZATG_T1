@@ -1,0 +1,9 @@
+projection;
+strict;
+
+define behavior for Z_C_OTC_EXTCONCSTOCK alias EXTCONCSTOCK
+{
+  // use create;
+  // use update;
+  // use delete;
+}

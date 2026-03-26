@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service definition for Z_C_MDA_MAT_BRAND'
+define service Z_UI_MDA_MAT_BRAND {
+  expose Z_C_MDA_MAT_BRAND as MaterialBand;
+}

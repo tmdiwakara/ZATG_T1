@@ -1,0 +1,71 @@
+managed implementation in class zcl_bp_r_mda_material_season unique;
+strict ( 2 );
+
+define behavior for Z_R_MDA_Material_Season alias MaterialSeason
+persistent table zmda_season_mat
+etag master LocalLastChangedAt
+lock master
+authorization master( global )
+
+{
+  // Field Controls
+  field ( readonly )
+   CreatedBy,
+   CreatedDate,
+   LastChangedBy,
+   LastChangedAt,
+   LocalLastChangedAt,
+   ProcessingStatusText,
+   SeasonUpdateStatusText,
+   OverallStatus;
+
+
+  field ( mandatory : create )
+   MaterialNumber,
+   NewSeasonYear,
+   NewSeason;
+
+  field ( readonly : update )
+   MaterialNumber,
+   UploadId,
+   OldSeasonYear,
+   OldSeason,
+   OldCollection,
+   OldTheme;
+
+  // CRUD Operations
+  create;
+  // Custom Actions
+  static action processExcel parameter Z_A_MDA_ProcessExcelIn result [1] Z_A_MDA_ProcessExcelOut;
+
+
+  // Field Mapping
+  mapping for zmda_season_mat
+  {
+    UploadId = upload_id;
+    MaterialNumber = matnr;
+    OldReqSegment = fsh_sgt_old;// MDA-W0001 - FSD ammendment, add RequirementSegment
+    OldSeasonYear = fsh_season_year_old;
+    OldSeason = fsh_season_old;
+    OldCollection = fsh_collection_old;
+    OldTheme = fsh_theme_old;
+    NewReqSegment = fsh_sgt;// MDA-W0001 - FSD ammendment, add RequirementSegment
+    NewSeasonYear = fsh_season_year;
+    NewSeason = fsh_season;
+    NewCollection = fsh_collection;
+    NewTheme = fsh_theme;
+    Department = seas_dept;
+    UploadDate = upload_date;
+    UploadTime = update_time;
+    UserId = user_id;
+    ProcessingStatus = proc_status;
+    SeasonUpdateStatus = season_update_status;
+    SeasonUpdateDate = season_update_date;
+    SeasonUpdateTime = season_update_time;
+    CreatedBy = created_by;
+    CreatedDate = created_date;
+    LastChangedBy = last_changed_by;
+    LastChangedAt = last_changed_at;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

@@ -1,0 +1,19 @@
+managed implementation in class ZCL_BP_RET_PROMO_MKD_SUM unique;
+strict ( 2 );
+
+define behavior for Z_R_RET_PROMO_MARKDOWN_SUMMARY alias PromoMarkdownSummary
+with unmanaged save
+lock master
+authorization master ( instance )
+{
+  field ( readonly ) EventID, RowIndex;
+  create;
+  update;
+  delete;
+
+  function get_Consoli_Data result [0..*] Z_A_RET_PRICEPLAN_CONSOLIDATE;
+  function get_Brand_Data result [0..*] Z_A_RET_PRICEPLAN_BRAND;
+  function get_Season_Data result [0..*] Z_A_RET_PRICEPLAN_SEASON;
+  function get_Depth_Data result [0..*] Z_A_RET_PRICEPLAN_DEPTH;
+
+}

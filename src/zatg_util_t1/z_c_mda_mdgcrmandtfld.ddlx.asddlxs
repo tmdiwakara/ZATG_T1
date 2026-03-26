@@ -1,0 +1,90 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'MdgCrMandatoryField', 
+    typeNamePlural: 'MdgCrMandatoryFields', 
+    title: {
+      type: #STANDARD, 
+      label: 'MDG CR Mandatory fields', 
+      value: 'Model'
+    }
+  }
+}
+annotate view Z_C_MDA_MdgCrMandtFld with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  }, 
+  {
+    type: #FOR_ACTION, 
+    dataAction: 'CopyMdgCrMandatoryField', 
+    label: 'Copy Selected Entry', 
+    invocationGrouping: #CHANGE_SET
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_MDA_MdgCrMandtFld', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'MDG CR Mandatory fields', 
+    position: 1 
+  } ]
+  Model;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  Crtype;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  @UI.lineItem: [ {
+    position: 3 
+  } ]
+  Entity;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  @UI.lineItem: [ {
+    position: 4 
+  } ]
+  Field;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  @UI.lineItem: [ {
+    position: 5 
+  } ]
+  FieldDesc;
+  
+  @UI.identification: [ {
+    position: 6 
+  } ]
+  @UI.lineItem: [ {
+    position: 6 
+  } ]
+  Crstep;
+  
+  @UI.identification: [ {
+    position: 7 
+  } ]
+  Createdby;
+  
+  @UI.identification: [ {
+    position: 8 
+  } ]
+  Createdat;
+  
+  @UI.identification: [ {
+    position: 9 
+  } ]
+  Locallastchangedat;
+}

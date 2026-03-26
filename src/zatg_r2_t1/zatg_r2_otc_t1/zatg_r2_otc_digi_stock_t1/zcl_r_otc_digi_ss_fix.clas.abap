@@ -1,0 +1,5 @@
+CLASS zcl_r_otc_digi_ss_fix DEFINITION PUBLIC ABSTRACT FINAL FOR BEHAVIOR OF z_r_otc_digi_ss_fix.
+ENDCLASS.
+
+CLASS zcl_r_otc_digi_ss_fix IMPLEMENTATION.
+ENDCLASS.

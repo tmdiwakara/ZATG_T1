@@ -1,0 +1,5 @@
+@EndUserText.label: 'Display Stock based on BOE/LGP numbe'
+define service Z_api_ewm_custom_stock_rep {
+  expose Z_C_EWM_CUSTOM_HEAD;
+  expose Z_C_EWM_CUSTOM_ITEM;
+}

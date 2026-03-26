@@ -1,0 +1,14 @@
+abstract;
+strict ( 2 );
+//with hierarchy;
+
+define behavior for Z_A_OTC_WAR_HEAD_CREATE  //alias <alias_name>
+{
+//association _Deliveries;
+}
+//
+//define behavior for Z_A_OTC_WAR_HEAD_DEL_DOCS //alias <alias_name>
+//
+//{
+//association _WarrCert;
+//}

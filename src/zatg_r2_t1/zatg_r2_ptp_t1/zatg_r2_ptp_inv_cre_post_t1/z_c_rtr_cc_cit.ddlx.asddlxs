@@ -1,0 +1,52 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'RtrCompanyCodeCitGr', 
+    typeNamePlural: 'RtrCompanyCodeCitGrs', 
+    title: {
+      type: #STANDARD, 
+      label: 'RTR Company Code CIT Groups', 
+      value: 'Bukrs'
+    }
+  }
+}
+annotate view Z_C_RTR_CC_CIT with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'Z_I_RTR_CC_CIT', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'RTR Company Code CIT Groups', 
+    position: 1 
+  } ]
+  Bukrs;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  CitGroup;
+  
+  @UI.identification: [ {
+    position: 3 
+  } ]
+  CreatedBy;
+  
+  @UI.identification: [ {
+    position: 4 
+  } ]
+  CreatedAt;
+  
+  @UI.identification: [ {
+    position: 5 
+  } ]
+  LocalLastChangedAt;
+}

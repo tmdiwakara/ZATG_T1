@@ -1,0 +1,4 @@
+@EndUserText.label: 'Service Definition for so push'
+define service Z_UI_OTC_SO_PUSH {
+  expose Z_C_OTC_SO_PUSH as sopush;
+}

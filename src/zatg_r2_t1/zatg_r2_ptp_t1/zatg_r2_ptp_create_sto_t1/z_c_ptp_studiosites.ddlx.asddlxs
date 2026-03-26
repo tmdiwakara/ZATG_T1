@@ -1,0 +1,61 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'StudioSites', 
+    typeNamePlural: 'StudioSitess'
+  }
+}
+annotate view Z_C_PTP_STUDIOSITES with
+{
+  @UI.facet: [ {
+    id: 'idIdentification', 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'StudioSites', 
+    position: 10 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 , 
+    importance: #MEDIUM, 
+    label: 'Company Code'
+  } ]
+  @UI.identification: [ {
+    position: 1 , 
+    label: 'Company Code'
+  } ]
+  CompanyCode;
+  @UI.lineItem: [ {
+    position: 10 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 10 , 
+    label: ''
+  } ]
+  PurchOrg;
+  
+  @UI.lineItem: [ {
+    position: 20 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 20 , 
+    label: ''
+  } ]
+  StoreLocID;
+  
+  @UI.lineItem: [ {
+    position: 30 , 
+    importance: #MEDIUM, 
+    label: ''
+  } ]
+  @UI.identification: [ {
+    position: 30 , 
+    label: ''
+  } ]
+  StudioLocID;
+  
+  @UI.hidden: true
+  LastChangedAt;
+}

@@ -1,0 +1,4 @@
+@EndUserText.label: 'Head Office/ Retail Invoice Creation'
+define service ZAPI_ARAPINVOICECREATION {
+  expose Z_CE_RTR_INVOICE_CREATION as ZCE_ARAPInvoiceCreation;
+}

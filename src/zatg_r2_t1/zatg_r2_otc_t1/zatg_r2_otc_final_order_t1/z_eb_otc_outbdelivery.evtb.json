@@ -1,0 +1,21 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Outbound Delivery PGI Event",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "producerNamespace": "com.atg.event",
+  "producer": "P58F9523F9CB8EEFF89F1BD9571960974",
+  "producerVersion": "0001",
+  "boName": "ZOUTBOUNDDELIVERY",
+  "boOperation": "GIStatusChange",
+  "producerType": "com.atg.event.ZOUTBOUNDDELIVERY.GIStatusChange.v*",
+  "events": [
+    {
+      "eventVersion": "0001",
+      "entityName": "Z_R_OTC_OUTBDELIVERY",
+      "entityEventName": "GISTATUSCHANGE"
+    }
+  ]
+}

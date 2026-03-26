@@ -1,0 +1,19 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Job Template for MDM Stockown MARC",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZJCAT_MDM_STOCKOWN"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PDATE",
+        "value": ""
+      }
+    ]
+  }
+}

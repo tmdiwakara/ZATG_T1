@@ -1,0 +1,85 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "Phy Inv Job Template",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "catalogName": "ZAJC_RET_INV_SNPSHT"
+  },
+  "parameters": {
+    "singleValueParameters": [
+      {
+        "name": "P_PIRFDT",
+        "value": ""
+      },
+      {
+        "name": "P_PLCTDT",
+        "value": ""
+      }
+    ],
+    "valueRangesParameters": [
+      {
+        "name": "P_LGORT",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_MATNR",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_MGROUP",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_MTYPES",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_STBINS",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      },
+      {
+        "name": "P_WERKS",
+        "valueRanges": [
+          {
+            "sign": "include",
+            "option": "equals",
+            "low": ""
+          }
+        ]
+      }
+    ]
+  }
+}

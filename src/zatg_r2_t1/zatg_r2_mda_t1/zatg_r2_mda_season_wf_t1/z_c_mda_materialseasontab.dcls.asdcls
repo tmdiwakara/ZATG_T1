@@ -1,0 +1,5 @@
+@MappingRole: true
+define role Z_C_Mda_MaterialSeasonTab {
+  grant select on Z_C_Mda_MaterialSeasonTab
+  where INHERITING CONDITIONS FROM ENTITY Z_I_Mda_MaterialSeasonTab;
+}

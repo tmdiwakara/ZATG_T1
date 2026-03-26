@@ -1,0 +1,26 @@
+managed implementation in class zcl_bp_ptp_damagewfresolution unique;
+strict ( 2 );
+
+define behavior for Z_R_PTP_DAMAGEWFRESOLUTION alias WFResl
+persistent table zptp_wf_dmg_resl
+lock master
+authorization master ( instance )
+{
+  field ( readonly : update ) Resolution;
+  field ( readonly ) Createdat, Createdby, CreatedbyName, Lastchangedat, Lastchangedby, LastchangedbyName;
+  //create { default function fill_defaults; }
+  create;
+  update;
+  delete;
+
+  mapping for zptp_wf_dmg_resl
+    {
+      Resolution     = resolution;
+      ResolutionDesc = resolution_desc;
+      Inactive       = inactive;
+      Createdby      = createdby;
+      Createdat      = createdat;
+      Lastchangedby  = lastchangedby;
+      Lastchangedat  = lastchangedat;
+    }
+}

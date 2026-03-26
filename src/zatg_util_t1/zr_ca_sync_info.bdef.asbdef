@@ -1,0 +1,63 @@
+managed implementation in class ZCL_BP_CA_SYNC_INFO unique;
+strict ( 2 );
+with draft;
+
+define behavior for ZR_CA_SYNC_INFO alias SyncInfo
+persistent table zca_sync_info
+with additional save
+draft table ZCA_D_SYNC_INFO
+etag master Lastchangedat
+lock master total etag Locallastchangedat
+authorization master( instance )
+
+{
+  field ( mandatory : create )
+   Wricef,
+   Object,
+   EventType;
+
+  field ( readonly )
+   Createdat,
+   Createdby,
+   Locallastchangedat,
+   Lastchangedat,
+   Lastchangedby;
+
+  field ( readonly : update )
+   Wricef,
+   Object,
+   EventType;
+
+
+  create;
+  update;
+  delete;
+
+  action SynInfo;
+  event  SyncInfoEvent parameter ZD_A_SYNC_EVENT;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for ZCA_SYNC_INFO
+  {
+    Wricef = wricef;
+    Object = object;
+    EventType = event_type;
+    LastSyncDate = last_sync_date;
+    LastSyncTime = last_sync_time;
+    SubType = sub_type;
+    Status = status;
+    NoRecords = no_records;
+    Executiontime = executiontime;
+    MessageText = message_text;
+    Createdby = createdby;
+    Createdat = createdat;
+    Lastchangedby = lastchangedby;
+    Lastchangedat = lastchangedat;
+    Locallastchangedat = locallastchangedat;
+  }
+}

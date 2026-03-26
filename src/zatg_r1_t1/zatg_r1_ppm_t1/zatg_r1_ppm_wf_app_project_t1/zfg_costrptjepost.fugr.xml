@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<abapGit version="v1.0.0" serializer="LCL_OBJECT_FUGR" serializer_version="v1.0.0">
+ <asx:abap xmlns:asx="http://www.sap.com/abapxml" version="1.0">
+  <asx:values>
+   <AREAT>Cost Report Journal Entry Post</AREAT>
+   <INCLUDES>
+    <SOBJ_NAME>LZFG_COSTRPTJEPOSTTOP</SOBJ_NAME>
+    <SOBJ_NAME>SAPLZFG_COSTRPTJEPOST</SOBJ_NAME>
+   </INCLUDES>
+   <FUNCTIONS>
+    <item>
+     <FUNCNAME>ZFM_COSTRPTJEPOST</FUNCNAME>
+     <REMOTE_CALL>R</REMOTE_CALL>
+     <SHORT_TEXT>Cost Report JE Post</SHORT_TEXT>
+     <IMPORT>
+      <RSIMP>
+       <PARAMETER>EV_REPORT_INFO</PARAMETER>
+       <TYP>Z_R_PPM_WFPROJECTCOSTRPT</TYP>
+      </RSIMP>
+     </IMPORT>
+     <EXPORT>
+      <RSEXP>
+       <PARAMETER>ET_RETURN_MSG</PARAMETER>
+       <TYP>ZMSGINFO_TT</TYP>
+      </RSEXP>
+      <RSEXP>
+       <PARAMETER>EV_JOURNALENTRY</PARAMETER>
+       <TYP>I_JOURNALENTRYTP</TYP>
+      </RSEXP>
+     </EXPORT>
+     <DOCUMENTATION>
+      <RSFDO>
+       <PARAMETER>EV_REPORT_INFO</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>ET_RETURN_MSG</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+      <RSFDO>
+       <PARAMETER>EV_JOURNALENTRY</PARAMETER>
+       <KIND>P</KIND>
+      </RSFDO>
+     </DOCUMENTATION>
+    </item>
+   </FUNCTIONS>
+  </asx:values>
+ </asx:abap>
+</abapGit>

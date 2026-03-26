@@ -1,0 +1,4 @@
+define service Z_UI_PTP_EMAILDIST {
+  expose Z_C_PTP_EMAILDIST_S as PtpEmailDistribuAll;
+  expose Z_C_PTP_EMAILDIST as PtpEmailDistributio;
+}

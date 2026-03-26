@@ -1,0 +1,67 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: {
+    typeName: 'Material Inspection Follow-Up Activity', 
+    typeNamePlural: 'Material Inspection Follow-Up Activity'
+  }
+}
+annotate entity Z_C_OTC_MI_FUACTVT
+    with 
+{
+  @UI.facet: [
+  {
+    id: 'HeaderInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'Header Information',
+    position: 10,
+    targetQualifier: 'HeaderGroup'
+  },{
+   id: 'SysInfo',
+    purpose: #STANDARD,
+    type: #FIELDGROUP_REFERENCE,
+    label: 'System Information',
+    position: 30,
+    targetQualifier: 'SysGroup'
+  }
+  ]
+  
+    @UI.lineItem: [{ position: 10 }]
+    @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 10 }]
+    @UI.selectionField: [{ position: 10 }]
+    @Consumption.valueHelpDefinition: [{ entity:{ name: 'Z_I_OTC_FU_ACTVTCODVH', element: 'ReturnsFollowUpActivity' }, 
+    additionalBinding: [{ localElement: 'FuCodeDescription' , element: 'ReturnsFollowUpActivityDesc' }], useForValidation: true}]
+    @EndUserText.label: 'Follow-Up Activity Code'
+    FuCode;
+    
+    @UI.lineItem: [{ position: 20 }]
+    @UI.fieldGroup: [{ qualifier: 'HeaderGroup', position: 20 }]
+    @EndUserText.label: 'Follow-Up Activity Description'
+    FuCodeDescription;
+    
+    @UI.lineItem: [{ position: 30 }]
+    @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 10 }]
+    @EndUserText.label: 'Created By'    
+    CreatedBy;
+       
+    @UI.lineItem: [{ position: 40 }]
+    @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 20 }]
+    @EndUserText.label: 'Created At'    
+    CreatedAt;
+
+    @UI.lineItem: [{ position: 50 }]
+    @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 30 }]
+    @EndUserText.label: 'Last Changed By'      
+    LastChangedBy;
+    
+    @UI.lineItem: [{ position: 60 }]
+    @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 40 }]
+    @EndUserText.label: 'Last Changed At'       
+    LastChangedAt;
+
+    @UI.lineItem: [{ position: 70 }]
+    @UI.fieldGroup: [{ qualifier: 'SysGroup', position: 50 }]
+    @EndUserText.label: 'Local Last Changed At'        
+    Locallastchangedat;
+    
+}
