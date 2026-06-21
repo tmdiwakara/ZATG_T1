@@ -1,4 +1,0 @@
-@EndUserText.label: 'Service Definition for File Upload'
-define service Z_UI_CA_FILEUPLOAD {
-  expose Z_C_CA_FILE_UPLOAD as Files;
-}

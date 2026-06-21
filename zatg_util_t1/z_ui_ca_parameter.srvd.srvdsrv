@@ -1,6 +1,0 @@
-@EndUserText.label: 'Ser. Definition for Parameter'
-define service Z_UI_CA_PARAMETER {
-  expose Z_C_CA_PARAMETER               as ParameterTable;
-  expose Z_I_CA_PARAMETER_EXCEL         as CAParameterExcel;
-  expose Z_C_CA_OPNCUSTOMIZINGREQUESTVH as TransportVH;
-}

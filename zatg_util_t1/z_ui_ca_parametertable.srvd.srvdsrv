@@ -1,4 +1,0 @@
-define service Z_UI_CA_PARAMETERTABLE {
-  expose Z_C_CA_PARAMETERTABLE_S as ParameterTableAll;
-  expose Z_C_CA_PARAMETERTABLE as ParameterTable;
-}
